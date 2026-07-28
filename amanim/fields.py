@@ -12,7 +12,7 @@ quadrupole's equipotential is the saddle. Nothing is special-cased to 1/r².
 
 Everything here is brand-agnostic: colours are arguments, never imported.
 
-    from physviz.fields import coulomb_field, vector_field_arrows, field_lines
+    from amanim import coulomb_field, vector_field_arrows, field_lines
     E = coulomb_field([([-1, 0], +1), ([1, 0], -1)])      # a dipole
     arrows = vector_field_arrows(E, color="#4A7FA5")
 """

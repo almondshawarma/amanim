@@ -1,12 +1,11 @@
-# manim-physviz
+# amanim
 
 Brand-agnostic **technique** for physics animation in [Manim](https://www.manim.community/):
 genuinely-calculated fields, equipotentials, Feynman-diagram primitives, natural
-motion, and (soon) Blender compositing tracks.
+motion, and a Blender/Resolve compositing bridge.
 
-> **Name is provisional** — check PyPI (`manim-physics` already exists and is
-> different) before publishing. Candidates: `manim-fieldwork`, `manim-chalk`,
-> `manim-physkit`.
+`amanim` = aman + manim. Distribution and import name are both `amanim`.
+> Check PyPI before publishing (`manim-physics` is a *different*, pre-existing project).
 
 ## Why this exists
 
@@ -26,13 +25,13 @@ Two principles:
 | Layer | Lives in | Brand-coupled? |
 |---|---|---|
 | Tokens (colours, fonts, timings) | `brand.py` (private, per project) | — |
-| **Technique** (this repo) | `physviz/` | **No** |
+| **Technique** (this repo) | `amanim/` | **No** |
 | Glue (`BaseScene`, binds tokens → technique) | `theme.py` (per project) | Yes |
 
 A scene imports both and passes tokens into technique:
 
 ```python
-from physviz import coulomb_field, vector_field_arrows, glow
+from amanim import coulomb_field, vector_field_arrows, glow
 from theme import THEME                       # your private tokens
 
 E = coulomb_field([([-1.5, 0], +1), ([1.5, 0], +1),   # the four-rod
@@ -62,6 +61,10 @@ code.
 - **`feynman.py`** — `fermion`, `boson` (sine propagator), `vertex`.
 - **`motion.py`** — `bounce_out`, `bounce_y` (analytic gravity+restitution),
   `motion_trail`, `roll_in_potential` (numeric damped descent on any V).
+- **`compositing.py`** — the Blender/Resolve bridge. `world_point_track` exports the
+  per-frame screen position + apparent size of a fixed world point across a
+  `MovingCamera` move to CSV, so a Blender plate can be tracked onto a Manim render.
+  amanim writes the handoff; a pipeline (mbr) reads it — no code dependency.
 
 **Planned (the eventual extent):**
 
@@ -74,11 +77,8 @@ code.
   arrows), and presets (`beta_decay`, Compton, …).
 - `motion.py` → `drop_in` (squash-and-stretch bouncer), `orbit` (Kepler),
   `pendulum`, `spring`, `along_path` with easing.
-- `compositing.py` (**new, novel**) → `world_point_track`: export the screen-space
-  position + apparent size of a fixed world point across a `MovingCamera` move to
-  CSV, for keyframing a Blender plate onto a Manim shot (generalises the
-  `globe_track.csv` exporter); plus Manim↔Blender camera-pose matching from the
-  mbr-pipeline.
+- `compositing.py` → add Manim↔Blender camera-pose matching (export the scene's
+  camera to a `scene_spec.yaml` camera block) alongside the shipped `world_point_track`.
 - `scene_bases.py` → un-branded titled/eyebrow scene mixins (font/colour as args),
   a `face_on → tilt` 3D-reveal helper, HUD-fixed-to-frame helpers for
   `MovingCameraScene`.
@@ -94,7 +94,7 @@ pip install -e ".[contours]"     # editable; contours extra pulls matplotlib
 ## Migration note (honest)
 
 Harvest, don't architect. The Paul-trap video scenes keep their local copies of
-these helpers until each module here is stable; move a scene onto `physviz` only
+these helpers until each module here is stable; move a scene onto `amanim` only
 once its function has settled. Don't let packaging eat the deadline.
 
 ## License

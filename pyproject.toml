@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "manim-physviz"                 # PROVISIONAL — check PyPI before publishing
+name = "amanim"                        # aman + manim; check PyPI before publishing
 version = "0.1.0"
 description = "Brand-agnostic Manim technique: genuinely-calculated fields, equipotentials, Feynman diagrams, natural motion, and Blender compositing tracks."
 readme = "README.md"
@@ -17,9 +17,9 @@ contours = ["matplotlib>=3.7"]
 dev = ["pytest"]
 
 # Registers as a Manim plugin so `manim --plugins` lists it (optional; plain
-# `from physviz import ...` works without this).
+# `from amanim import ...` works without this).
 [project.entry-points."manim.plugins"]
-physviz = "physviz"
+amanim = "amanim"
 
 [tool.hatch.build.targets.wheel]
-packages = ["physviz"]
+packages = ["amanim"]

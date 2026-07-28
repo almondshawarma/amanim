@@ -1,8 +1,8 @@
 """
-physviz — brand-agnostic Manim technique.
+amanim — brand-agnostic Manim technique (aman + manim).
 
 Genuinely-calculated fields, equipotentials, Feynman-diagram primitives, natural
-motion, and (soon) Blender compositing tracks. Never imports brand tokens; every
+motion, and a Blender/Resolve compositing bridge. Never imports brand tokens; every
 colour and font is an argument, so the look stays yours while the technique is
 shareable.
 """
@@ -14,6 +14,7 @@ from .fields import (
 from .glow import glow, breathe
 from .feynman import fermion, boson, vertex
 from .motion import bounce_out, bounce_y, motion_trail, roll_in_potential, house_ease
+from .compositing import world_point_track, project_world_point, smoothstep
 
 __version__ = "0.1.0"
 
@@ -23,4 +24,5 @@ __all__ = [
     "vector_field_arrows", "field_lines", "ring_seeds", "charge_seeds", "equipotentials",
     "glow", "breathe", "fermion", "boson", "vertex",
     "bounce_out", "bounce_y", "motion_trail", "roll_in_potential", "house_ease",
+    "world_point_track", "project_world_point", "smoothstep",
 ]
