@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "amanim"                        # aman + manim; check PyPI before publishing
-version = "0.1.0"
+version = "0.2.0"
 description = "Brand-agnostic Manim technique: genuinely-calculated fields, equipotentials, Feynman diagrams, natural motion, and Blender compositing tracks."
 readme = "README.md"
 license = { text = "MIT" }

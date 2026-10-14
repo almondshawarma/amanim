@@ -60,6 +60,61 @@ def motion_trail(mob, color=WHITE, width: float = 3.0, opacity: float = 0.4,
                       stroke_opacity=opacity, dissipating_time=dissipating_time)
 
 
+def _as_field(f):
+    """A field given as None (zero), a constant vector, f(r), or f(r, t) → f(r, t)."""
+    if f is None:
+        return lambda r, t: np.zeros(3)
+    if not callable(f):
+        c = np.asarray(f, dtype=float).reshape(-1)
+        c = np.array([c[0], c[1], 0.0]) if c.shape == (2,) else c
+        return lambda r, t: c
+    try:
+        f(np.zeros(3), 0.0)
+        return f
+    except TypeError:
+        return lambda r, t: np.asarray(f(r), dtype=float)
+
+
+def lorentz_path(q_over_m: float, E=None, B=None, r0=(0.0, 0.0, 0.0), v0=(1.0, 0.0, 0.0), *,
+                 dt: float = 0.002, steps: int = 5000, stop=None):
+    """A charged particle's real trajectory through fields: dv/dt = (q/m)(E + v×B),
+    dr/dt = v, integrated with RK4. Calculate what you teach: a velocity selector,
+    a cyclotron orbit, a beam bending in a magnet all come from this one function.
+
+    `E` and `B` are each None (zero), a constant 3-vector, f(r), or f(r, t), in
+    whatever units the scene uses; only `q_over_m` and the fields' product matter.
+    B along z is out of the screen (manim's right-handed axes: x right, y up).
+    `stop(r, v, t)` ends the path early (it reached a screen, it left the plates).
+
+    Returns (positions, velocities, times): arrays of shape (n, 3), (n, 3), (n,).
+    """
+    Ef, Bf = _as_field(E), _as_field(B)
+
+    def deriv(r, v, t):
+        return v, q_over_m * (Ef(r, t) + np.cross(v, Bf(r, t)))
+
+    r = np.array(r0, dtype=float).reshape(-1)
+    r = np.array([r[0], r[1], 0.0]) if r.shape == (2,) else r
+    v = np.array(v0, dtype=float).reshape(-1)
+    v = np.array([v[0], v[1], 0.0]) if v.shape == (2,) else v
+    t = 0.0
+    rs, vs, ts = [r.copy()], [v.copy()], [t]
+    for _ in range(steps):
+        k1r, k1v = deriv(r, v, t)
+        k2r, k2v = deriv(r + dt / 2 * k1r, v + dt / 2 * k1v, t + dt / 2)
+        k3r, k3v = deriv(r + dt / 2 * k2r, v + dt / 2 * k2v, t + dt / 2)
+        k4r, k4v = deriv(r + dt * k3r, v + dt * k3v, t + dt)
+        r = r + dt / 6 * (k1r + 2 * k2r + 2 * k3r + k4r)
+        v = v + dt / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)
+        t += dt
+        rs.append(r.copy())
+        vs.append(v.copy())
+        ts.append(t)
+        if stop is not None and stop(r, v, t):
+            break
+    return np.array(rs), np.array(vs), np.array(ts)
+
+
 def roll_in_potential(potential, x0, y0, *, dt: float = 0.012, gamma: float = 2.0,
                       steps: int = 900, eps: float = 1e-4):
     """Damped descent m·a = −∇V − γ·v on a landscape V(x, y). Returns the (x, y)

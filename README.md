@@ -58,9 +58,18 @@ code.
   reveal).
 - **`glow.py`** — `glow` (tunable `spread`: fat bloom for a spark, thin rim for a
   planet), `breathe` (dt-updater pulse that runs through other plays).
-- **`feynman.py`** — `fermion`, `boson` (sine propagator), `vertex`.
+- **`feynman.py`** — `fermion` (arrow at the *middle*, textbook-style; `antiparticle=True`
+  reverses it; `arrow="end"` for the old look), `photon` (wiggle snapped to whole
+  half-waves so it meets its vertices on axis), `boson` (sine by cycle count), `vertex`.
+- **`waves.py`** — `sine_path`: a sine along any segment with a *physical* wavelength
+  (`snap=False` keeps it exact, e.g. a Compton λ′ = 1.6 λ₀ is drawn 1.6× longer), and a
+  `phase` to animate it travelling.
 - **`motion.py`** — `bounce_out`, `bounce_y` (analytic gravity+restitution),
-  `motion_trail`, `roll_in_potential` (numeric damped descent on any V).
+  `motion_trail`, `roll_in_potential` (numeric damped descent on any V), and
+  **`lorentz_path`**: a charged particle's trajectory from dv/dt = (q/m)(E + v×B),
+  RK4, with fields constant, f(r), or f(r, t) — velocity selectors, cyclotron orbits,
+  beam bending. Tested against the analytic parabola, E/B selection, and the
+  cyclotron radius (`tests/test_physics.py`).
 - **`compositing.py`** — the Blender/Resolve bridge. `world_point_track` exports the
   per-frame screen position + apparent size of a fixed world point across a
   `MovingCamera` move to CSV, so a Blender plate can be tracked onto a Manim render.
@@ -70,9 +79,9 @@ code.
 
 - `fields.py` → `dipole_field`/`multipole`, `potential_surface` (Surface coloured
   by value), field-magnitude heatmap, a **time-dependent field** wrapper (the
-  oscillating RF quadrupole), and a **Lorentz tracer** integrating `q(E + v×B)`
-  (cyclotron + trap orbits — straight to TAMUTRAP).
-- `feynman.py` → `gluon` (coil), distinct `photon`, dashed ghost, a
+  oscillating RF quadrupole) — which `lorentz_path` already accepts as f(r, t), so
+  RF trap orbits are one field function away.
+- `feynman.py` → `gluon` (coil), dashed ghost, a
   **`FeynmanDiagram`** layout builder (vertices + legs + auto-labels + momentum
   arrows), and presets (`beta_decay`, Compton, …).
 - `motion.py` → `drop_in` (squash-and-stretch bouncer), `orbit` (Kepler),
