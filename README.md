@@ -72,13 +72,18 @@ code.
   cyclotron radius (`tests/test_physics.py`).
 - **`threed.py`** — 3D views you compute instead of guess: `oblique_view(normal)` (a plane shows
   as a plane), `edge_on_view(normal, line_dir)` (the one view where their right angle is drawn
-  as 90°), `orbit_to` (an orbit that stops on a computed view), `apparent_angle`, `facing`. Cheap
+  as 90°), `oblique_view(normal, show=[...])` (and these vectors drawn clearly), `clear_view(*vectors)`
+  (no two stacked on one screen line), `orbit_to` (an orbit that stops on a computed view), `nudge`
+  (move a facing label on screen), `apparent_angle`, `facing`. Cheap
   VMobject shapes for a moving 3D camera: `plane_patch` (with the grid that makes a tilt read),
   `line_through`, `right_angle_3d`, `vec3` (a Line with a crossed tip: ~1/440 of Arrow3D's render
   cost), `axes_3d`, `split_parallelogram`, `wireframe`/`height_wireframe` (instead of a Surface),
   `vector_field_3d`. Tested as geometry against ManimCE's ThreeDCamera (`tests/test_threed.py`).
 - **`palette.py`** — `contrast_ratio` (WCAG), `delta_e` (CIEDE2000, tested against Sharma et al.),
   `confusable`: which colour roles can carry different things on screen.
+- **`circuits.py`** — `resistor`, `cell` (harvested from mnemosyne's mesh-matrix clip), `wire`,
+  `branch_currents` (solve a resistor network from its incidence matrix: AᵀCA x = AᵀCb), and
+  `flow_dots` (dots that move along a wire at a speed ∝ the current through it).
 - **`compositing.py`** — the Blender/Resolve bridge. `world_point_track` exports the
   per-frame screen position + apparent size of a fixed world point across a
   `MovingCamera` move to CSV, so a Blender plate can be tracked onto a Manim render.
