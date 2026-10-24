@@ -71,23 +71,25 @@ def depth_plate(mob, *, blur: float = 0.06, layers: int = 8, opacity: float = 0.
     return g
 
 
-def pulse(clock: ValueTracker, *, rate: float = 1.0, depth: float = 0.4, phase: float = 0.0):
-    """An updater that pulses a mobject's brightness: every part's own opacity is scaled by a factor that swings
+def pulse(mob, clock: ValueTracker, *, rate: float = 1.0, depth: float = 0.4, phase: float = 0.0):
+    """An updater that pulses `mob`'s brightness: every part's own opacity is scaled by a factor that swings
     between 1 − depth and 1, `rate` times a second of `clock`. Each layer keeps its share, so a glow's falloff
     (bright middle, faint rim) survives the pulse. Give neighbours different `phase`s and they shimmer instead of
     blinking together.
 
-        spark.add_updater(pulse(clock, rate=0.8, depth=0.5, phase=k))
+    The opacities are read from `mob` *now*, when the updater is made. Reading them on the first update instead
+    breaks under FadeIn: the first update sees opacity 0, and the pulse holds the mobject invisible forever (the
+    electrons in the first Faraday draft). Parts are matched by position, so a redrawn mobject (always_redraw)
+    keeps its shares too.
+
+        spark.add_updater(pulse(spark, clock, rate=0.8, depth=0.5, phase=k))
     """
-    base: dict[int, tuple[float, float]] = {}
+    base = [(f.get_fill_opacity(), f.get_stroke_opacity()) for f in mob.family_members_with_points()]
 
     def upd(m) -> None:
-        parts = m.family_members_with_points()
-        if not base:
-            base.update({id(f): (f.get_fill_opacity(), f.get_stroke_opacity()) for f in parts})
         k = 1 - depth * 0.5 * (1 - np.sin(2 * np.pi * rate * clock.get_value() + phase))
-        for f in parts:
-            fill, stroke = base.get(id(f), (f.get_fill_opacity(), f.get_stroke_opacity()))
+        for i, f in enumerate(m.family_members_with_points()):
+            fill, stroke = base[i] if i < len(base) else (f.get_fill_opacity(), f.get_stroke_opacity())
             f.set_fill(opacity=fill * k)
             f.set_stroke(opacity=stroke * k)
     return upd

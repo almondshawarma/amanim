@@ -57,10 +57,20 @@ def test_reveal_flashes_a_vertex_only_when_a_line_arrives():
 def test_pulse_keeps_each_layer_s_share():
     clock = ValueTracker(0.0)
     g = VGroup(Circle().set_fill(opacity=0.4), Circle().set_fill(opacity=0.1))
-    upd = pulse(clock, rate=1.0, depth=0.5)
+    upd = pulse(g, clock, rate=1.0, depth=0.5)
     upd(g)
     a, b = g[0].get_fill_opacity(), g[1].get_fill_opacity()
     assert a / b == pytest.approx(4.0)
     clock.set_value(0.75)                                                 # sin at its minimum: the dimmest moment
     upd(g)
     assert g[0].get_fill_opacity() == pytest.approx(0.4 * 0.5)
+
+
+def test_pulse_survives_a_fade_in():
+    # FadeIn starts a mobject at opacity 0; a pulse that read its opacities then would keep it invisible forever
+    clock = ValueTracker(0.25)                                            # sin at its peak: full brightness
+    g = VGroup(Circle().set_fill(opacity=0.4))
+    upd = pulse(g, clock, depth=0.5)
+    g.set_fill(opacity=0.0)                                               # what FadeIn does first
+    upd(g)
+    assert g[0].get_fill_opacity() == pytest.approx(0.4)
