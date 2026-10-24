@@ -18,6 +18,11 @@ from .motion import (
     bounce_out, bounce_y, motion_trail, roll_in_potential, lorentz_path, house_ease,
 )
 from .compositing import world_point_track, project_world_point, smoothstep
+from .threed import (
+    View, view_direction, view_from, project, apparent_angle, facing, oblique_view, edge_on_view, orbit_to,
+    plane_basis, plane_patch, line_through, right_angle_3d, vec3, axes_3d, split_parallelogram, wireframe,
+    height_wireframe, vector_field_3d, grid_points,
+)
 
 __version__ = "0.2.0"
 
@@ -28,4 +33,7 @@ __all__ = [
     "glow", "breathe", "sine_path", "fermion", "photon", "boson", "vertex",
     "bounce_out", "bounce_y", "motion_trail", "roll_in_potential", "lorentz_path", "house_ease",
     "world_point_track", "project_world_point", "smoothstep",
+    "View", "view_direction", "view_from", "project", "apparent_angle", "facing", "oblique_view", "edge_on_view",
+    "orbit_to", "plane_basis", "plane_patch", "line_through", "right_angle_3d", "vec3", "axes_3d", "split_parallelogram",
+    "wireframe", "height_wireframe", "vector_field_3d", "grid_points",
 ]
