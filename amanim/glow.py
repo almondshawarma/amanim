@@ -58,8 +58,10 @@ def depth_plate(mob, *, blur: float = 0.06, layers: int = 8, opacity: float = 0.
     centre. Large faint math behind the action, drifting slower than the foreground, is how Arithmetes' ManimGL work
     reads as deep space; ManimGL blurs with a shader. Vectors, not a rendered image, because ImageMobject is broken
     with Pillow 12 in Manim 0.21, and these stay soft at any resolution. Drift it slower than the foreground for
-    parallax. Cost: `layers` + 1 copies, so keep the plate's text short."""
+    parallax. Cost: `layers` + 1 copies, so keep the plate's text short. The group is marked `backdrop = True`, so a
+    layout check can tell set dressing from text meant to be read (mnemosyne's mn_style skips it)."""
     g = VGroup()
+    g.backdrop = True
     each = opacity / layers * 2.2              # overlapping copies add up to about `opacity` where they agree
     for k in range(layers):
         a = 2 * np.pi * k / layers
