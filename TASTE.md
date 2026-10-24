@@ -166,7 +166,7 @@ Glow sets the hierarchy, so it varies by role:
 
 When a thing turns, choose where it starts so it stays readable the whole way.
 - **Evidence:** the Faraday clip's polarization plane turns 88°.
-  - From the chosen camera, a vertical start would go nearly edge-on (facing 0.16) by the exit.
+  - From the chosen camera, a vertical start would go edge-on (facing 0.04) by the exit.
   - The start tilt is computed (−78°) to keep facing ≥ 0.70 throughout, and the scene asserts it.
 - **In amanim:** `threed.facing`, and a scan of the start angle in the scene.
 
