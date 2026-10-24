@@ -110,8 +110,8 @@ code.
 - `scene_bases.py` → un-branded titled/eyebrow scene mixins (font/colour as args),
   a `face_on → tilt` 3D-reveal helper, HUD-fixed-to-frame helpers for
   `MovingCameraScene`.
-- `plots.py` → stylised `Axes` presets, phase-space, and a **Mathieu stability
-  diagram** (the a–q plane) — accelerator-specific.
+- `plots.py` → the Paul trap's combined diagram (radial and axial (a, q) both stable, a_z = −2a_r,
+  q_z = −2q_r), and a Bode plot.
 
 ## Install
 
