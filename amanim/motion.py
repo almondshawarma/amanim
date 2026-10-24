@@ -18,6 +18,13 @@ from manim import TracedPath, WHITE, rate_functions
 house_ease = rate_functions.ease_in_out_sine
 
 
+def settle(t: float, sharpness: float = 6.0) -> float:
+    """Fast out, long settle: an exponential ease-out normalised to end exactly at 1. Motion-design work (Arithmetes,
+    Knowable) moves this way: most of the travel happens at once and the rest drifts in, where 3b1b's `smooth` is
+    symmetric. Higher `sharpness` gets there sooner (6: 95% of the way by t = 0.5)."""
+    return float((1 - np.exp(-sharpness * t)) / (1 - np.exp(-sharpness)))
+
+
 def bounce_out(t: float) -> float:
     """Classic CSS ease-out-bounce, for *arrivals* (a title dropping into place)."""
     n, d = 7.5625, 2.75

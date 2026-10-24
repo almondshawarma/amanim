@@ -49,7 +49,7 @@ code.
 
 ## Modules
 
-**Shipped (v0.1):**
+**Shipped (v0.3):**
 
 - **`fields.py`** — `coulomb_field`, `gravity_field`, `coulomb_potential`,
   `quadrupole_field`; visualizers `vector_field_arrows` (grid, length+opacity ∝ |E|),
@@ -57,14 +57,30 @@ code.
   (matplotlib contours, flat *or* lifted to height for the "map = surface skeleton"
   reveal).
 - **`glow.py`** — `glow` (tunable `spread`: fat bloom for a spark, thin rim for a
-  planet), `breathe` (dt-updater pulse that runs through other plays).
-- **`feynman.py`** — `fermion` (arrow at the *middle*, textbook-style; `antiparticle=True`
-  reverses it; `arrow="end"` for the old look), `photon` (wiggle snapped to whole
-  half-waves so it meets its vertices on axis), `boson` (sine by cycle count), `vertex`.
+  planet), `halo` (a glow around any stroke: wider, fainter copies behind it),
+  `depth_plate` (a background layer out of focus, in vectors: faint copies spread over a
+  disc, for deep-space parallax), `breathe` (dt-updater pulse that runs through other plays).
+- **`post.py`** — the look, as a pass over finished frames: multi-scale **bloom** (bright
+  parts count as brighter than white, `gain`, so thin strokes glow), lateral chromatic
+  aberration, vignette, film grain, and a cool lift of the blacks. Looks: `ETHEREAL`, `SOFT`,
+  `NONE`. `python -m amanim.post in.mp4 out.mp4 --look ethereal` (or a PNG); about 0.1 s a
+  frame at 720p. Pure numpy, tested on synthetic frames. Cairo can't add light, so this is
+  where the glow of ManimGL-shader work (Arithmetes) comes from here; a scene asks for it
+  with `"look": "ethereal"` in mnemosyne's CLIP block.
+- **`feynman.py`** — lines: `fermion` (arrow at the *middle*, textbook-style;
+  `antiparticle=True` reverses it), `photon` (wiggle snapped to whole half-waves), `boson`
+  (sine by cycle count), `gluon` (a coil: a prolate trochoid, both ends on the axis for any
+  `phase`), `scalar` (dashed: the Higgs), `vertex`. A builder: **`diagram`** (named vertices
+  and edges; external legs labelled past their free ends, internal lines on the outside),
+  with `reveal()` (drawn in time order, each line from its earlier end, a `flash` at each
+  vertex as it's reached) and `flow(clock)` (sparks ride fermion lines forward in time,
+  antiparticles too, and photon/gluon lines travel), all on one ValueTracker. `ride` and
+  `spark` for points of light along any path.
 - **`waves.py`** — `sine_path`: a sine along any segment with a *physical* wavelength
   (`snap=False` keeps it exact, e.g. a Compton λ′ = 1.6 λ₀ is drawn 1.6× longer), and a
   `phase` to animate it travelling.
-- **`motion.py`** — `bounce_out`, `bounce_y` (analytic gravity+restitution),
+- **`motion.py`** — `bounce_out`, `bounce_y` (analytic gravity+restitution), `settle` (fast out, long
+  settle: the motion-design ease, against 3b1b's symmetric `smooth`),
   `motion_trail`, `roll_in_potential` (numeric damped descent on any V), and
   **`lorentz_path`**: a charged particle's trajectory from dv/dt = (q/m)(E + v×B),
   RK4, with fields constant, f(r), or f(r, t) — velocity selectors, cyclotron orbits,
@@ -100,9 +116,10 @@ code.
   by value), field-magnitude heatmap, a **time-dependent field** wrapper (the
   oscillating RF quadrupole) — which `lorentz_path` already accepts as f(r, t), so
   RF trap orbits are one field function away.
-- `feynman.py` → `gluon` (coil), dashed ghost, a
-  **`FeynmanDiagram`** layout builder (vertices + legs + auto-labels + momentum
-  arrows), and presets (`beta_decay`, Compton, …).
+- `feynman.py` → curved propagators (loops, a self-energy bubble), momentum arrows, ghost lines, and
+  presets (`beta_decay`, Compton, pair annihilation, …).
+- `post.py` → depth of field from a depth layer, and a faster bloom (it's numpy; a GPU or
+  ManimGL shader route is the bigger step).
 - `motion.py` → `drop_in` (squash-and-stretch bouncer), `orbit` (Kepler),
   `pendulum`, `spring`, `along_path` with easing.
 - `compositing.py` → add Manim↔Blender camera-pose matching (export the scene's

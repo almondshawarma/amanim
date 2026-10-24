@@ -30,6 +30,45 @@ def glow(center, color=WHITE, radius: float = 0.3, layers: int = 7,
     return g
 
 
+def halo(mob, color=None, *, layers: int = 4, width: float = 7.0, max_op: float = 0.22) -> VGroup:
+    """A glow around any stroked mobject (a line, a curve, text), made of `layers` wider, fainter copies of its
+    strokes, widest and faintest outermost. Put it behind the mobject (`VGroup(halo(m), m)`); on a dark background it
+    reads as light spilling off the stroke. Cairo can't add light, so this is the in-scene fake; amanim.post's bloom
+    is the real thing and stacks with it.
+
+    Fills (an arrowhead, a dot) get the same treatment through a matching stroke."""
+    g = VGroup()
+    for i in range(layers, 0, -1):
+        f = i / layers
+        c = mob.copy().clear_updaters()
+        for sub in c.family_members_with_points():
+            col = color if color is not None else (sub.get_stroke_color() if sub.get_stroke_width() > 0
+                                                   else sub.get_fill_color())
+            sub.set_stroke(col, width=sub.get_stroke_width() + width * f + (2.0 if sub.get_fill_opacity() > 0
+                                                                              else 0.0),
+                           opacity=max_op * (1 - f) ** 1.3 + max_op * 0.08)
+            sub.set_fill(opacity=0)
+        g.add(c)
+    return g
+
+
+def depth_plate(mob, *, blur: float = 0.06, layers: int = 8, opacity: float = 0.3) -> VGroup:
+    """A background layer out of focus, in vectors: `layers` faint copies of `mob` spread around a disc of radius
+    `blur` (scene units), the way an out-of-focus lens spreads each point into a disc, plus a fainter one at the
+    centre. Large faint math behind the action, drifting slower than the foreground, is how Arithmetes' ManimGL work
+    reads as deep space; ManimGL blurs with a shader. Vectors, not a rendered image, because ImageMobject is broken
+    with Pillow 12 in Manim 0.21, and these stay soft at any resolution. Drift it slower than the foreground for
+    parallax. Cost: `layers` + 1 copies, so keep the plate's text short."""
+    g = VGroup()
+    each = opacity / layers * 2.2              # overlapping copies add up to about `opacity` where they agree
+    for k in range(layers):
+        a = 2 * np.pi * k / layers
+        c = mob.copy().clear_updaters().shift(blur * np.array([np.cos(a), np.sin(a), 0.0]))
+        g.add(c.set_opacity(each))
+    g.add(mob.copy().clear_updaters().set_opacity(each * 0.6))
+    return g
+
+
 def breathe(clock: ValueTracker, base_height: float, amp: float = 0.06,
             rate: float = 4.8):
     """Return a dt-driven updater that gently pulses a mobject's size. Because it's
