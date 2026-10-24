@@ -24,11 +24,10 @@ Brand-agnostic: every colour is an argument.
 
 from __future__ import annotations
 
-from typing import Callable, Sequence
+from collections.abc import Callable, Sequence
 
 import numpy as np
 from manim import RIGHT, UP, WHITE, Axes, MathTex, Polygon, ValueTracker, VGroup, VMobject, always_redraw
-
 
 # ── axes and live graphs ──────────────────────────────────────────────────────
 
@@ -72,7 +71,7 @@ def rk4(F: Callable[[np.ndarray, float], Sequence[float]], x0: Sequence[float], 
     xs = np.empty((n + 1, len(x0)))
     xs[0] = np.asarray(x0, dtype=float)
     ts = t0 + h * np.arange(n + 1)
-    f = lambda x, t: np.asarray(F(x, t), dtype=float)  # noqa: E731
+    f = lambda x, t: np.asarray(F(x, t), dtype=float)
     for i in range(n):
         x, t = xs[i], ts[i]
         k1 = f(x, t)

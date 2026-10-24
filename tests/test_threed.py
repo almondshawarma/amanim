@@ -191,7 +191,7 @@ def test_oblique_view_can_also_keep_vectors_readable():
     plain, shown = oblique_view(n), oblique_view(n, show=[x, x - xn, xn])
     off = angle(view_direction(shown), n)
     assert min(off, np.pi - off) == pytest.approx(54 * DEGREES, abs=1e-9)     # still shows the plane as a plane
-    keep = lambda view: np.linalg.norm(project(x, view)) / np.linalg.norm(x)  # noqa: E731
+    keep = lambda view: np.linalg.norm(project(x, view)) / np.linalg.norm(x)
     assert keep(shown) > 1.5 * keep(plain)                                   # 0.64 against 0.40
     assert 10 * DEGREES <= shown.phi <= 85 * DEGREES
 

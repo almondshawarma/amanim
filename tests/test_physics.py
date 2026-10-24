@@ -8,7 +8,7 @@ from amanim import fermion, lorentz_path, photon, sine_path
 
 def test_lorentz_in_E_alone_is_the_textbook_parabola():
     # q/m = 2, E = 3 ŷ, v0 = 4 x̂: y(t) = ½(q/m)E t², x(t) = 4t
-    rs, vs, ts = lorentz_path(2.0, E=(0, 3, 0), v0=(4, 0, 0), dt=0.001, steps=500)
+    rs, _vs, ts = lorentz_path(2.0, E=(0, 3, 0), v0=(4, 0, 0), dt=0.001, steps=500)
     assert np.allclose(rs[:, 1], 0.5 * 2 * 3 * ts ** 2, atol=1e-9)
     assert np.allclose(rs[:, 0], 4 * ts, atol=1e-9)
 
@@ -22,7 +22,7 @@ def test_crossed_fields_pass_only_the_speed_E_over_B():
 
 def test_a_uniform_B_gives_a_circle_of_the_cyclotron_radius():
     # r = v / (|q/m| B) = 2 / (1 · 0.5) = 4; after a half turn the particle is 2r away
-    rs, vs, ts = lorentz_path(1.0, B=(0, 0, 0.5), v0=(2, 0, 0), dt=0.001, steps=int(np.pi / 0.5 / 0.001))
+    rs, vs, _ts = lorentz_path(1.0, B=(0, 0, 0.5), v0=(2, 0, 0), dt=0.001, steps=int(np.pi / 0.5 / 0.001))
     assert np.isclose(np.linalg.norm(rs[-1] - rs[0]), 8.0, atol=1e-2)
     assert np.allclose(np.linalg.norm(vs, axis=1), 2.0, atol=1e-6)   # B does no work
 
@@ -46,7 +46,7 @@ def test_a_wave_keeps_its_wavelength_unless_snapped():
 
 
 def test_fermion_arrow_sits_mid_line_and_flips_for_antiparticles():
-    line, head = fermion((0, 0), (2, 0))
+    _line, head = fermion((0, 0), (2, 0))
     assert np.isclose(head.get_center()[0], 1.0, atol=0.05)
     tip = max(head.get_vertices(), key=lambda p: p[0])
     _, back = fermion((0, 0), (2, 0), antiparticle=True)

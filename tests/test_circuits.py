@@ -11,7 +11,7 @@ def test_branch_currents_match_the_mesh_solution():
     # mnemosyne's mesh-matrix circuit: R1 = 2 (left), R2 = 4 (right), R3 = 2 (middle), E1 = E2 = 10, + at the top.
     # Nodes: 0 bottom, 1 top. Edges, each oriented bottom -> top: left (E1, R1), middle (R3), right (E2, R2).
     A = [[-1, 1], [-1, 1], [-1, 1]]
-    x, y = branch_currents(A, conductance=[1 / 2, 1 / 2, 1 / 4], sources=[10, 0, 10])
+    _x, y = branch_currents(A, conductance=[1 / 2, 1 / 2, 1 / 4], sources=[10, 0, 10])
     # Mesh analysis gives I1 = 2 (clockwise, up the left) and I2 = -1 (clockwise, down the right).
     assert y == pytest.approx([2, -3, 1])          # up the left 2 A, down the middle 3 A, up the right 1 A
     assert np.asarray(A, float).T @ y == pytest.approx([0, 0])   # KCL at both nodes

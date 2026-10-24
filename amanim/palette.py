@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import itertools
 import math
-from typing import Iterable, Mapping
+from collections.abc import Iterable, Mapping
 
 
 def _hex(c) -> str:

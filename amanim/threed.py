@@ -32,11 +32,11 @@ Brand-agnostic: every colour is an argument.
 
 from __future__ import annotations
 
-from typing import Callable, NamedTuple, Sequence
+from collections.abc import Callable, Sequence
+from typing import NamedTuple
 
 import numpy as np
-from manim import (DEGREES, ORIGIN, PI, WHITE, Arrow, Arrow3D, DashedLine, Line, Polygon, VGroup,
-                   VMobject)
+from manim import DEGREES, ORIGIN, PI, WHITE, Arrow, Arrow3D, DashedLine, Line, Polygon, VGroup, VMobject
 
 Vec = Sequence[float] | np.ndarray
 
@@ -85,7 +85,7 @@ def view_from(direction: Vec) -> View:
 def screen_axes(view: View | Sequence[float]) -> tuple[np.ndarray, np.ndarray]:
     """The world directions that point right and up on screen in this view
     (orthographic; ManimCE's perspective only scales them a little)."""
-    phi, theta = view[0], view[1]
+    theta = view[1]
     right = np.array([-np.sin(theta), np.cos(theta), 0.0])
     up = np.cross(view_direction(view), right)
     return right, up

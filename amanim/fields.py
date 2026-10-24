@@ -19,10 +19,10 @@ Everything here is brand-agnostic: colours are arguments, never imported.
 
 from __future__ import annotations
 
-from typing import Callable, Sequence
+from collections.abc import Callable, Sequence
 
 import numpy as np
-from manim import VGroup, VMobject, Arrow, WHITE
+from manim import WHITE, Arrow, VGroup, VMobject
 
 Point = Sequence[float]
 Field = Callable[[np.ndarray], np.ndarray]

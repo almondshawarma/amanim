@@ -23,3 +23,16 @@ amanim = "amanim"
 
 [tool.hatch.build.targets.wheel]
 packages = ["amanim"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# int(round(x)) stays: on numpy 1.x, round() of a numpy float is still a numpy float.
+# I001: imports are wrapped by hand into compact lists, which ruff's sorter would explode one name per line.
+ignore = ["RUF046", "I001"]
+
+[tool.ruff.lint.per-file-ignores]
+# The exports are grouped by module, in the order the docstring reads; sorting them would scatter the groups.
+"amanim/__init__.py" = ["RUF022"]

@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from manim import TracedPath, WHITE, rate_functions
+from manim import WHITE, TracedPath, rate_functions
 
 house_ease = rate_functions.ease_in_out_sine
 

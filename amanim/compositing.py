@@ -15,7 +15,8 @@ from __future__ import annotations
 
 import csv
 import pathlib
-from typing import Callable, Sequence
+from collections.abc import Callable, Sequence
+from itertools import pairwise
 
 import numpy as np
 
@@ -53,7 +54,7 @@ def _interp_camera(keys: Sequence[CameraKey], t: float, ease: Callable[[float], 
     if t >= keys[-1][0]:
         _, c, w = keys[-1]
         return c, w
-    for (ta, ca, wa), (tb, cb, wb) in zip(keys, keys[1:]):
+    for (ta, ca, wa), (tb, cb, wb) in pairwise(keys):
         if ta <= t <= tb:
             a = ease((t - ta) / (tb - ta)) if tb > ta else 0.0
             c = (ca[0] + (cb[0] - ca[0]) * a, ca[1] + (cb[1] - ca[1]) * a)

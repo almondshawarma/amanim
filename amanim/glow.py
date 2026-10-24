@@ -10,7 +10,7 @@ volumetrics (godrays with depth) hand the shot to Blender.
 from __future__ import annotations
 
 import numpy as np
-from manim import VGroup, Circle, ValueTracker, WHITE
+from manim import WHITE, Circle, ValueTracker, VGroup
 
 
 def glow(center, color=WHITE, radius: float = 0.3, layers: int = 7,

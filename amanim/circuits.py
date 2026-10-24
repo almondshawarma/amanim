@@ -19,7 +19,7 @@ Brand-agnostic: every colour is an argument.
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 from manim import WHITE, Dot, Line, MathTex, ValueTracker, VGroup, VMobject

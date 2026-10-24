@@ -16,7 +16,7 @@ ValueTracker for a travelling wave.
 from __future__ import annotations
 
 import numpy as np
-from manim import VMobject, TAU, WHITE
+from manim import TAU, WHITE, VMobject
 
 
 def _p3(p) -> np.ndarray:
