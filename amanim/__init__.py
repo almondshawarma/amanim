@@ -26,6 +26,7 @@ from .threed import (
 )
 from .palette import contrast_ratio, delta_e, confusable, luminance
 from .circuits import resistor, cell, wire, flow_dots, branch_currents
+from .plots import plot_axes, live_graph, rk4, phase_portrait, mathieu_trace, mathieu_stable, mathieu_diagram
 
 __version__ = "0.2.0"
 
@@ -42,4 +43,5 @@ __all__ = [
     "wireframe", "height_wireframe", "vector_field_3d", "grid_points",
     "contrast_ratio", "delta_e", "confusable", "luminance",
     "resistor", "cell", "wire", "flow_dots", "branch_currents",
+    "plot_axes", "live_graph", "rk4", "phase_portrait", "mathieu_trace", "mathieu_stable", "mathieu_diagram",
 ]

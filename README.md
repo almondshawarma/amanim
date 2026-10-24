@@ -84,6 +84,11 @@ code.
 - **`circuits.py`** — `resistor`, `cell` (harvested from mnemosyne's mesh-matrix clip), `wire`,
   `branch_currents` (solve a resistor network from its incidence matrix: AᵀCA x = AᵀCb), and
   `flow_dots` (dots that move along a wire at a speed ∝ the current through it).
+- **`plots.py`** — `plot_axes` (a quiet Axes preset with its labels), `live_graph` (f(x, *params) redrawn
+  from ValueTrackers), `rk4` and `phase_portrait` (solved trajectories, not sketches), and the **Mathieu
+  stability diagram**: `mathieu_trace`/`mathieu_stable` (Floquet: |trace| < 2 over one drive period, a whole
+  grid integrated at once) and `mathieu_diagram` (the stable region as filled polygons). Tested against the
+  series for the region's edges (q ≈ 0.908 at a = 0; a0, b1 in q) and 2 cos(π√a) with no drive.
 - **`compositing.py`** — the Blender/Resolve bridge. `world_point_track` exports the
   per-frame screen position + apparent size of a fixed world point across a
   `MovingCamera` move to CSV, so a Blender plate can be tracked onto a Manim render.
