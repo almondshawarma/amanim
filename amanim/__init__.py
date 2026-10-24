@@ -19,11 +19,13 @@ from .motion import (
 )
 from .compositing import world_point_track, project_world_point, smoothstep
 from .threed import (
-    View, view_direction, view_from, project, apparent_angle, facing, oblique_view, edge_on_view, orbit_to,
+    View, view_direction, view_from, project, nudge, apparent_angle, facing, oblique_view, edge_on_view, clear_view,
+    orbit_to,
     plane_basis, plane_patch, line_through, right_angle_3d, vec3, axes_3d, split_parallelogram, wireframe,
     height_wireframe, vector_field_3d, grid_points,
 )
 from .palette import contrast_ratio, delta_e, confusable, luminance
+from .circuits import resistor, cell, wire, flow_dots, branch_currents
 
 __version__ = "0.2.0"
 
@@ -34,8 +36,10 @@ __all__ = [
     "glow", "breathe", "sine_path", "fermion", "photon", "boson", "vertex",
     "bounce_out", "bounce_y", "motion_trail", "roll_in_potential", "lorentz_path", "house_ease",
     "world_point_track", "project_world_point", "smoothstep",
-    "View", "view_direction", "view_from", "project", "apparent_angle", "facing", "oblique_view", "edge_on_view",
+    "View", "view_direction", "view_from", "project", "nudge", "apparent_angle", "facing", "oblique_view", "edge_on_view",
+    "clear_view",
     "orbit_to", "plane_basis", "plane_patch", "line_through", "right_angle_3d", "vec3", "axes_3d", "split_parallelogram",
     "wireframe", "height_wireframe", "vector_field_3d", "grid_points",
     "contrast_ratio", "delta_e", "confusable", "luminance",
+    "resistor", "cell", "wire", "flow_dots", "branch_currents",
 ]
