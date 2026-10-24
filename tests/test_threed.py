@@ -158,3 +158,46 @@ def test_confusable_finds_an_alias():
     from amanim import confusable
     pairs = confusable({"flow": "#4A7FA5", "warn": "#4A7FA5", "good": "#5cc08a"})
     assert pairs[0][:2] == ("flow", "warn") and pairs[0][2] == 0
+
+
+def test_clear_view_spreads_the_basis_like_an_isometric_drawing():
+    from amanim import clear_view
+    from amanim.threed import _screen_angle
+    view = clear_view(*np.eye(3))
+    flat = [project(e, view) for e in np.eye(3)]
+    # Isometric is the best possible: the three axes drawn 60° apart as lines (120° as arrows).
+    assert min(_screen_angle(a, b) for i, a in enumerate(flat) for b in flat[i + 1:]) > 50 * DEGREES
+
+
+def test_clear_view_unstacks_columns_a_nice_angle_stacks():
+    from amanim import clear_view
+    from amanim.threed import _screen_angle
+    A = np.array([[1.0, 0.5, 0.0], [0.0, 1.2, 0.4], [0.3, 0.0, 1.0]])
+    guessed = View(65 * DEGREES, -40 * DEGREES)        # the gallery's first try: A e1 and A e2 nearly one line
+    cols = list(A.T)
+
+    def spread(view):
+        flat = [project(c, view) for c in cols]
+        return min(_screen_angle(a, b) for i, a in enumerate(flat) for b in flat[i + 1:])
+
+    assert spread(guessed) < 15 * DEGREES
+    assert spread(clear_view(*np.eye(3), *cols)) > 30 * DEGREES
+
+
+def test_oblique_view_can_also_keep_vectors_readable():
+    # Node space of the four-subspaces clip: the plain oblique view draws x = (2, 0, 1) as a stub.
+    n, x = np.array([1.0, 1.0, 1.0]), np.array([2.0, 0.0, 1.0])
+    xn = (x @ n) / (n @ n) * n
+    plain, shown = oblique_view(n), oblique_view(n, show=[x, x - xn, xn])
+    off = angle(view_direction(shown), n)
+    assert min(off, np.pi - off) == pytest.approx(54 * DEGREES, abs=1e-9)     # still shows the plane as a plane
+    keep = lambda view: np.linalg.norm(project(x, view)) / np.linalg.norm(x)  # noqa: E731
+    assert keep(shown) > 1.5 * keep(plain)                                   # 0.64 against 0.40
+    assert 10 * DEGREES <= shown.phi <= 85 * DEGREES
+
+
+def test_nudge_moves_a_point_on_screen_and_nowhere_else():
+    from amanim import nudge
+    for view in (View(30 * DEGREES, -32 * DEGREES), View(82 * DEGREES, -84 * DEGREES)):
+        p = np.array([1.0, 1.0, 1.0])
+        assert np.allclose(project(p + nudge(view, right=0.3, up=-0.4), view) - project(p, view), [0.3, -0.4])

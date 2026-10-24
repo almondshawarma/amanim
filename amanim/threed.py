@@ -98,6 +98,14 @@ def project(v: Vec, view: View | Sequence[float]) -> np.ndarray:
     return np.array([v @ right, v @ up])
 
 
+def nudge(view: View | Sequence[float], right: float = 0.0, up: float = 0.0) -> np.ndarray:
+    """The world offset that moves a camera-facing label ``right`` and ``up`` on screen
+    in this view (times the camera's zoom). For a label on its own line: x_n lies
+    along N(A), so ``x_n``'s label goes at ``xn + nudge(view, up=-0.4)``, beside the line."""
+    r, u = screen_axes(view)
+    return right * r + up * u
+
+
 def apparent_angle(u: Vec, v: Vec, view: View | Sequence[float]) -> float:
     """The angle between ``u`` and ``v`` as drawn in this view, in radians.
     Equal to their true angle only when both lie in the screen plane."""
@@ -113,17 +121,41 @@ def facing(normal: Vec, view: View | Sequence[float]) -> float:
     return float(abs(_unit(normal) @ view_direction(view)))
 
 
-def oblique_view(normal: Vec, angle: float = 54 * DEGREES, toward: Vec = TOWARD) -> View:
+def oblique_view(normal: Vec, angle: float = 54 * DEGREES, toward: Vec = TOWARD, show: Sequence[Vec] = (),
+                 phi_range: tuple[float, float] = (10 * DEGREES, 85 * DEGREES)) -> View:
     """A view ``angle`` off the plane's normal: the plane shows as a plane.
 
     At 54° the plane is drawn at cos 54° ≈ 0.6 of its size and the normal line at
     sin 54° ≈ 0.8 of its length, so both read. Of all the views at that angle it
     returns the one closest to ``toward`` (the usual 3D-axes view), on the side of
-    the plane ``toward`` is on."""
+    the plane ``toward`` is on.
+
+    ``show``: vectors that must also read (the x being split, the Ax it lands on).
+    Then it returns the view on that cone that draws them clearest, as
+    ``clear_view`` scores it, with the camera above (phi in ``phi_range``) and on
+    ``toward``'s side of the axes (within about 70° of it). A view
+    picked for the plane alone can look nearly along such a vector and draw it as
+    a stub."""
     n = _unit(normal)
     t = _unit(toward)
     if n @ t < 0:
         n = -n
+    if show:
+        vs = [np.asarray(v, dtype=float).reshape(3) for v in show]
+        u = _any_perpendicular(n)
+        w2 = np.cross(n, u)
+        best, best_score = None, -np.inf
+        for side in (n, -n):
+            for psi in np.linspace(0, 2 * PI, 144, endpoint=False):
+                view = view_from(np.cos(angle) * side + np.sin(angle) * (np.cos(psi) * u + np.sin(psi) * w2))
+                # Camera above, and on the usual side of the axes: a clear view from behind them reads backwards.
+                if not phi_range[0] <= view.phi <= phi_range[1] or view_direction(view) @ t < 0.3:
+                    continue
+                score = _clarity(vs, view) + 1e-3 * float(view_direction(view) @ t)
+                if score > best_score:
+                    best, best_score = view, score
+        if best is not None:
+            return best
     w = t - (t @ n) * n
     w = _unit(w) if np.linalg.norm(w) > 1e-9 else _any_perpendicular(n)
     return view_from(np.cos(angle) * n + np.sin(angle) * w)
@@ -148,6 +180,51 @@ def edge_on_view(normal: Vec, line_dir: Vec | None = None, toward: Vec = TOWARD)
         if d @ t < 0:
             d = -d
     return view_from(d)
+
+
+def clear_view(*vectors: Vec, toward: Vec = TOWARD, phi_range: tuple[float, float] = (20 * DEGREES, 80 * DEGREES),
+               steps: int = 72) -> View:
+    """The view where the vectors' drawn directions are most spread out: no two
+    collapse onto one screen line, and none is seen end-on.
+
+    For a matrix acting on space, pass the basis and the columns, so both the cube
+    and what it becomes read in one view (a nice-looking angle can stack two
+    columns on one line and flatten the parallelepiped). It maximizes the smallest
+    angle between any two drawn directions, weighted by how much of each vector's
+    length survives; ties go to the view nearest ``toward``. A grid search, so it is
+    exact to a few degrees; keep phi in ``phi_range`` (from above, not overhead)."""
+    vs = [np.asarray(v, dtype=float).reshape(3) for v in vectors]
+    if len(vs) < 2:
+        raise ValueError("clear_view needs at least two vectors")
+    t = _unit(toward)
+    best, best_score = View(0.0, 0.0), -np.inf
+    for phi in np.linspace(phi_range[0], phi_range[1], steps // 4 + 1):
+        for theta in np.linspace(-PI, PI, steps, endpoint=False):
+            view = View(float(phi), float(theta))
+            score = _clarity(vs, view) + 1e-3 * float(view_direction(view) @ t)
+            if score > best_score:
+                best, best_score = view, score
+    return best
+
+
+def _clarity(vs: list[np.ndarray], view: View) -> float:
+    """How well a view draws these vectors: the smallest angle between two of them on screen (as lines), scaled down
+    when any keeps under 60% of its length. One vector: just how much of its length it keeps."""
+    flat = [project(v, view) for v in vs]
+    keep = min(float(np.linalg.norm(f) / np.linalg.norm(v)) for f, v in zip(flat, vs))
+    if len(vs) == 1:
+        return keep
+    spread = min(_screen_angle(a, b) for i, a in enumerate(flat) for b in flat[i + 1:])
+    return spread * min(1.0, keep / 0.6)
+
+
+def _screen_angle(a: np.ndarray, b: np.ndarray) -> float:
+    """The angle between two drawn directions as lines (0 to 90°): a and −a are the same line."""
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    if na < 1e-9 or nb < 1e-9:
+        return 0.0
+    c = abs(float(a @ b)) / (na * nb)
+    return float(np.arccos(min(1.0, c)))
 
 
 def orbit_to(theta_now: float, theta_goal: float, turns: int = 0, direction: int = 1) -> float:
