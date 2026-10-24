@@ -46,7 +46,9 @@ class Look:
     lift: tuple[float, float, float] = (0.0, 0.0, 0.0)   # added to the blacks (a cool lift reads as space)
 
 
-ETHEREAL = Look(lift=(0.006, 0.010, 0.022))
+# Tuned on mnemosyne's Compton clip: at a lower threshold or more gain, small text (a SMALL readout) smears into
+# its own glow. These keep glyphs crisp while lines and points of light still bloom.
+ETHEREAL = Look(threshold=0.68, knee=0.2, bloom=0.75, gain=2.2, lift=(0.006, 0.010, 0.022))
 SOFT = Look(bloom=0.5, levels=5, aberration=0.0, vignette=0.2, grain=0.006)
 NONE = Look(bloom=0.0, aberration=0.0, vignette=0.0, grain=0.0)
 LOOKS = {"ethereal": ETHEREAL, "soft": SOFT, "none": NONE}
