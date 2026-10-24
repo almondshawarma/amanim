@@ -131,6 +131,51 @@ A photon that travels is a packet with flat ends, not an endless wave, so it rea
 Its speed is computed: in mnemosyne's Compton clip, the recoiling electron moves at β = 0.66 of the photon's speed.
 - **In amanim:** `wave_packet` and `scattering.compton_*`.
 
+## 12. Physics never waits for the animation
+
+Things that move physically (light above all) move on a clock at their own speed. The end of an animation never
+stops them, and a caption never freezes them.
+- **Evidence:** study mode on mnemosyne's first `compton-light` showed both failures.
+  - At 3.7 s the photon reached the electron, sat on it while a caption faded in, and vanished in one frame.
+  - At 6.8 s the scattered photon stopped dead at the end of its linear move.
+
+  The fixed version drives `travel` with an updater and lets things leave the frame.
+- **In Manim:** a ValueTracker with `add_updater(lambda m, dt: m.increment_value(v * dt))`, then waits and notes
+  around it.
+
+## 13. Bind what touches
+
+A wave that meets something is tied to it at a node, like a rope tied to a wall. A packet flows *into* what absorbs
+it and *out of* what emits it, never overlapping and disappearing.
+- **Evidence:** Aman, watching the first Compton remake: the photons' ends flapped at the vertices.
+- **In amanim:** `sine_path(pin=)` and photons in a `diagram` (pinned only at vertices), and
+  `wave_packet(absorb_at=, emit_from=)`.
+
+## 14. Glow by role, and pulse the thing to watch
+
+Glow sets the hierarchy, so it varies by role:
+- **The subject (the light) is brightest,** with a full halo.
+- **Actors (electrons) are medium,** pulsing out of phase with each other, so the group shimmers instead of blinking.
+- **Structure (field lines, the column) is dim and steady.**
+- **The one quantity to read (the exit polarization) pulses,** so the eye goes back to it.
+- **Text never blooms hard.**
+- **Evidence:** the Faraday clip.
+- **In amanim:** `halo` at different `max_op`, `pulse(mob, clock, phase=)`, and ETHEREAL's threshold.
+
+## 15. Compute the start state for the view, not only the view
+
+When a thing turns, choose where it starts so it stays readable the whole way.
+- **Evidence:** the Faraday clip's polarization plane turns 88°.
+  - From the chosen camera, a vertical start would go nearly edge-on (facing 0.16) by the exit.
+  - The start tilt is computed (−78°) to keep facing ≥ 0.70 throughout, and the scene asserts it.
+- **In amanim:** `threed.facing`, and a scan of the start angle in the scene.
+
+## 16. Overlap transitions
+
+The next shot builds while the last one fades: no empty frame between ideas.
+- **Evidence:** the first Compton remake had 0.8 s of nothing before its diagrams.
+- **In Manim:** `LaggedStart(FadeOut(old), build(new), lag_ratio≈0.3)`.
+
 ## Open questions
 
 - **Engine:** is ManimCE with the post pass enough, or is ManimGL (real shaders, depth of field, a GPU camera)

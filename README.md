@@ -63,7 +63,8 @@ code.
 - **`glow.py`** — `glow` (tunable `spread`: fat bloom for a spark, thin rim for a
   planet), `halo` (a glow around any stroke: wider, fainter copies behind it),
   `depth_plate` (a background layer out of focus, in vectors: faint copies spread over a
-  disc, for deep-space parallax), `breathe` (dt-updater pulse that runs through other plays).
+  disc, for deep-space parallax), `pulse(mob, clock)` (a brightness pulse that keeps each
+  layer's share; out-of-phase pulses make a group shimmer), `breathe` (dt-updater size pulse).
 - **`post.py`** — the look, as a pass over finished frames: multi-scale **bloom** (bright
   parts count as brighter than white, `gain`, so thin strokes glow), lateral chromatic
   aberration, vignette, film grain, and a cool lift of the blacks. Looks: `ETHEREAL`, `SOFT`,
@@ -89,6 +90,17 @@ code.
   `compton_recoil` (φ and |p_e|/|p₀|), `compton_energies`. Tested against conservation of
   energy and momentum at five angles and three wavelengths. Harvested from mnemosyne's
   Compton clip.
+- **`plasma.py`** — cold-plasma waves along B (Chen §4.18): `plasma_frequency`,
+  `cyclotron_frequency`, `n_rl` / `n_squared_rl` (R and L indices), `cutoffs`;
+  **Faraday rotation** exact (`faraday_angle`) and in the λ² limit (`faraday_angle_hf`,
+  `rotation`, `C_RM` = 2.63×10⁻¹³ from CODATA); fields as half R plus half L
+  (`linear_from_phases`, `accumulated_phase` through vacuum → plasma → vacuum,
+  `circular_parts`). Tested against the textbook anchors (8.98√n_e Hz, 28.0 GHz/T), the
+  cutoffs and resonance, the λ² limit, a tokamak FIR beam (≈21°), and against
+  `lorentz_path` for which way the electrons gyrate. Mnemosyne's Faraday clip runs on it.
+- Waves are **tied to what they touch**: `sine_path(pin=)` puts a node at a pinned end (a
+  rope tied to a wall), and `wave_packet(absorb_at=, emit_from=)` lets a packet flow into or
+  out of a point.
 - **`motion.py`** — `bounce_out`, `bounce_y` (analytic gravity+restitution), `settle` (fast out, long
   settle: the motion-design ease, against 3b1b's symmetric `smooth`),
   `motion_trail`, `roll_in_potential` (numeric damped descent on any V), and
