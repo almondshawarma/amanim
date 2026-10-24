@@ -7,6 +7,9 @@ motion, and a Blender/Resolve compositing bridge.
 `amanim` = aman + manim. Distribution and import name are both `amanim`.
 > Check PyPI before publishing (`manim-physics` is a *different*, pre-existing project).
 
+**[TASTE.md](TASTE.md)** is the other half: what makes this work look right, learned by taking apart animations
+Aman admires (credited, timestamped), and which amanim function does each thing.
+
 ## Why this exists
 
 Two principles:
