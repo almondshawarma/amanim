@@ -131,3 +131,30 @@ def test_vec3_points_where_it_should_in_every_style():
     with pytest.raises(ValueError):
         vec3(v, style="nope")
 
+
+# ---------- palette arithmetic (amanim.palette), against published reference values ----------
+
+def test_contrast_ratio_matches_wcag():
+    from amanim import contrast_ratio
+    assert contrast_ratio("#000000", "#ffffff") == pytest.approx(21)
+    assert contrast_ratio("#777777", "#ffffff") == pytest.approx(4.48, abs=0.01)
+
+
+def test_delta_e_matches_sharmas_test_data():
+    from amanim.palette import delta_e, delta_e_lab, lab
+    # Pairs 1, 7, 17, 25, and 34 of Sharma, Wu & Dalal (2005), Table 1: Lab in, CIEDE2000 out.
+    for lab1, lab2, expected in (((50, 2.6772, -79.7751), (50, 0, -82.7485), 2.0425),
+                                 ((50, 0, 0), (50, -1, 2), 2.3669),
+                                 ((50, 2.5, 0), (73, 25, -18), 27.1492),
+                                 ((60.2574, -34.0099, 36.2677), (60.4626, -34.1751, 39.4387), 1.2644),
+                                 ((90.8027, -2.0831, 1.4410), (91.1528, -1.6435, 0.0447), 1.4441)):
+        assert delta_e_lab(lab1, lab2) == pytest.approx(expected, abs=1e-4)
+    assert lab("#ffffff") == pytest.approx((100, 0, 0), abs=0.02)
+    assert delta_e("#123456", "#123456") == 0
+    assert delta_e("#E88C2A", "#B5651D") < delta_e("#E88C2A", "#4A7FA5")
+
+
+def test_confusable_finds_an_alias():
+    from amanim import confusable
+    pairs = confusable({"flow": "#4A7FA5", "warn": "#4A7FA5", "good": "#5cc08a"})
+    assert pairs[0][:2] == ("flow", "warn") and pairs[0][2] == 0

@@ -23,6 +23,7 @@ from .threed import (
     plane_basis, plane_patch, line_through, right_angle_3d, vec3, axes_3d, split_parallelogram, wireframe,
     height_wireframe, vector_field_3d, grid_points,
 )
+from .palette import contrast_ratio, delta_e, confusable, luminance
 
 __version__ = "0.2.0"
 
@@ -36,4 +37,5 @@ __all__ = [
     "View", "view_direction", "view_from", "project", "apparent_angle", "facing", "oblique_view", "edge_on_view",
     "orbit_to", "plane_basis", "plane_patch", "line_through", "right_angle_3d", "vec3", "axes_3d", "split_parallelogram",
     "wireframe", "height_wireframe", "vector_field_3d", "grid_points",
+    "contrast_ratio", "delta_e", "confusable", "luminance",
 ]
