@@ -71,6 +71,28 @@ def depth_plate(mob, *, blur: float = 0.06, layers: int = 8, opacity: float = 0.
     return g
 
 
+def pulse(clock: ValueTracker, *, rate: float = 1.0, depth: float = 0.4, phase: float = 0.0):
+    """An updater that pulses a mobject's brightness: every part's own opacity is scaled by a factor that swings
+    between 1 − depth and 1, `rate` times a second of `clock`. Each layer keeps its share, so a glow's falloff
+    (bright middle, faint rim) survives the pulse. Give neighbours different `phase`s and they shimmer instead of
+    blinking together.
+
+        spark.add_updater(pulse(clock, rate=0.8, depth=0.5, phase=k))
+    """
+    base: dict[int, tuple[float, float]] = {}
+
+    def upd(m) -> None:
+        parts = m.family_members_with_points()
+        if not base:
+            base.update({id(f): (f.get_fill_opacity(), f.get_stroke_opacity()) for f in parts})
+        k = 1 - depth * 0.5 * (1 - np.sin(2 * np.pi * rate * clock.get_value() + phase))
+        for f in parts:
+            fill, stroke = base.get(id(f), (f.get_fill_opacity(), f.get_stroke_opacity()))
+            f.set_fill(opacity=fill * k)
+            f.set_stroke(opacity=stroke * k)
+    return upd
+
+
 def breathe(clock: ValueTracker, base_height: float, amp: float = 0.06,
             rate: float = 4.8):
     """Return a dt-driven updater that gently pulses a mobject's size. Because it's

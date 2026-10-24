@@ -46,7 +46,7 @@ from manim import (
     Polygon, Arrow, Succession, ValueTracker, VGroup, VMobject, Wait, linear,
 )
 
-from .glow import glow
+from .glow import glow, halo
 from .waves import sine_path
 
 
@@ -77,18 +77,20 @@ def fermion(start, end, color=WHITE, stroke_width: float = 5.0, *, arrow: str = 
 
 
 def photon(start, end, color=WHITE, *, wavelength: float = 0.32, amp: float = 0.12,
-           stroke_width: float = 4.0, phase: float = 0.0) -> VMobject:
+           stroke_width: float = 4.0, phase: float = 0.0, pin: tuple[bool, bool] = (True, True)) -> VMobject:
     """A photon propagator: a wiggle snapped to whole half-waves, so it leaves and
-    reaches its vertices on the line between them. `phase` slides the wave along."""
+    reaches its vertices on the line between them. `phase` slides the wave along; `pin`
+    ties each end to its vertex by a node (on by default), so a travelling photon's ends
+    stay put like a rope tied to a wall. A diagram pins only the ends at vertices."""
     return sine_path(start, end, wavelength=wavelength, amp=amp, snap=True, color=color,
-                     stroke_width=stroke_width, phase=phase)
+                     stroke_width=stroke_width, phase=phase, pin=pin)
 
 
 def boson(start, end, color=WHITE, cycles: int = 6, amp: float = 0.16,
-          stroke_width: float = 5.0, phase: float = 0.0) -> VMobject:
-    """A boson propagator: a smooth sine wiggle from start to end (W, Z)."""
+          stroke_width: float = 5.0, phase: float = 0.0, pin: tuple[bool, bool] = (True, True)) -> VMobject:
+    """A boson propagator: a smooth sine wiggle from start to end (W, Z), its ends pinned like a photon's."""
     return sine_path(start, end, cycles=cycles, amp=amp, snap=False, color=color,
-                     stroke_width=stroke_width, phase=phase)
+                     stroke_width=stroke_width, phase=phase, pin=pin)
 
 
 def gluon(start, end, color=WHITE, *, loop: float = 0.22, radius: float = 0.13, stroke_width: float = 4.0,
@@ -130,27 +132,32 @@ def vertex(point, color=WHITE, radius: float = 0.06) -> Dot:
 KINDS = ("fermion", "antifermion", "photon", "gluon", "boson", "scalar")
 
 
-def line_for(kind: str, a, b, color=WHITE, *, phase: float = 0.0, **style: Any) -> VMobject:
-    """The line for one edge of `kind` (one of KINDS) from a to b."""
+def line_for(kind: str, a, b, color=WHITE, *, phase: float = 0.0, pin: tuple[bool, bool] = (True, True),
+             **style: Any) -> VMobject:
+    """The line for one edge of `kind` (one of KINDS) from a to b. `pin` ties a wave's ends to vertices."""
     if kind in ("fermion", "antifermion"):
         return fermion(a, b, color, antiparticle=kind == "antifermion", **style)
     if kind == "photon":
-        return photon(a, b, color, phase=phase, **style)
+        return photon(a, b, color, phase=phase, pin=pin, **style)
     if kind == "gluon":
         return gluon(a, b, color, phase=phase, **style)
     if kind == "boson":
-        return boson(a, b, color, phase=phase, **style)
+        return boson(a, b, color, phase=phase, pin=pin, **style)
     if kind == "scalar":
         return scalar(a, b, color, **style)
     raise ValueError(f"unknown line kind {kind!r}: use one of {', '.join(KINDS)}")
 
 
 class Edge(VGroup):
-    """One line of a diagram: its `line`, its `label` (or None), and where it runs (`start`, `end`, `kind`)."""
+    """One line of a diagram: its `line`, its `halo` (or None: drawn behind the line, growing with it), its `label`
+    (or None), where it runs (`start`, `end`, `kind`), and which ends are tied to vertices (`pins`)."""
 
-    def __init__(self, kind: str, start: np.ndarray, end: np.ndarray, line: VMobject, label: Mobject | None):
-        super().__init__(line, *([label] if label is not None else []))
+    def __init__(self, kind: str, start: np.ndarray, end: np.ndarray, line: VMobject, label: Mobject | None,
+                 pins: tuple[bool, bool] = (True, True), glow_behind: VGroup | None = None):
+        super().__init__(*([glow_behind] if glow_behind is not None else []), line,
+                         *([label] if label is not None else []))
         self.kind, self.start, self.end, self.line, self.label = kind, start, end, line, label
+        self.pins, self.halo = pins, glow_behind
 
 
 class Diagram(VGroup):
@@ -172,26 +179,39 @@ class Diagram(VGroup):
         return sorted(self.edges, key=lambda e: (min(self.when(e.start), self.when(e.end)),
                                                  max(self.when(e.start), self.when(e.end))))
 
-    def reveal(self, *, lag: float = 0.35, run_time: float = 3.0, flash_color=None, labels: bool = True) -> Animation:
-        """Draw the process in time order: each line grows from its earlier end, and each vertex flashes when the
-        first line reaching it is drawn. Labels fade in as their lines arrive."""
+    def reveal(self, *, lag: float = 0.55, line_time: float = 0.9, flash_color=None, labels: bool = True,
+               run_time: float | None = None) -> Animation:
+        """Draw the process in time order. Each line (with its halo) grows from its earlier end over `line_time`;
+        the earliest vertex flashes as the first line leaves it, and every other vertex flashes the moment a line
+        *arrives* at it, never before. Labels fade in with their lines. `lag` is how much of one line's time passes
+        before the next starts; `run_time`, if given, rescales the whole reveal."""
         anims: list[Animation] = []
         flashed: set[str] = set()
         names = {tuple(np.round(p, 6)): k for k, p in self.points.items()}
+        col = flash_color or self._color
         for e in self.in_time_order():
-            first, second = (e.start, e.end) if self.when(e.start) <= self.when(e.end) else (e.end, e.start)
-            group: list[Animation] = [Create(e.line) if np.allclose(first, e.start) else _CreateBack(e.line)]
+            forward = self.when(e.start) <= self.when(e.end)
+            first, second = (e.start, e.end) if forward else (e.end, e.start)
+            body = VGroup(*([e.halo] if e.halo is not None else []), e.line)
+            # lag_ratio=0: the halo and its line draw together (Create's default draws a group's parts in turn)
+            parts: list[Animation] = [Create(body, run_time=line_time, lag_ratio=0) if forward
+                                      else _CreateBack(body, run_time=line_time, lag_ratio=0)]
             if labels and e.label is not None:
-                group.append(FadeIn(e.label, shift=0.1 * (e.label.get_center() - (e.start + e.end) / 2)))
-            for p in (first, second):
-                name = names.get(tuple(np.round(p, 6)))
-                if name is not None and name not in flashed:
-                    flashed.add(name)
-                    group.append(Succession(Wait(0.4 if p is second else 0.0), flash(self.dots[name], flash_color
-                                                                                       or self._color)))
-                    group.append(FadeIn(self.dots[name]))
-            anims.append(AnimationGroup(*group))
-        return LaggedStart(*anims, lag_ratio=lag, run_time=run_time)
+                parts.append(FadeIn(e.label, shift=0.1 * (e.label.get_center() - (e.start + e.end) / 2),
+                                    run_time=line_time))
+            n1, n2 = names.get(tuple(np.round(first, 6))), names.get(tuple(np.round(second, 6)))
+            if n1 is not None and n1 not in flashed:          # where the process starts: flash as the line leaves
+                flashed.add(n1)
+                parts.append(AnimationGroup(flash(self.dots[n1], col), FadeIn(self.dots[n1], run_time=0.3)))
+            if n2 is not None and n2 not in flashed:          # anywhere else: flash when the line gets there
+                flashed.add(n2)
+                parts.append(Succession(Wait(line_time * 0.9),
+                                        AnimationGroup(flash(self.dots[n2], col), FadeIn(self.dots[n2], run_time=0.3))))
+            anims.append(AnimationGroup(*parts))
+        group = LaggedStart(*anims, lag_ratio=lag)
+        if run_time is not None:
+            group.run_time = run_time
+        return group
 
     def flow(self, clock: ValueTracker, *, color=None, speed: float = 0.9, spacing: float = 0.9,
              radius: float = 0.06, wave_speed: float = 4.0) -> VGroup:
@@ -219,6 +239,8 @@ class _CreateBack(Create):
 
 def _travel(e: Edge, clock: ValueTracker, rate: float, color, style: dict[str, Any]):
     opts = {**style.get(e.kind, {}), "stroke_width": e.line.get_stroke_width()}
+    if e.kind in ("photon", "boson"):
+        opts["pin"] = e.pins
     col = e.line.get_stroke_color()
 
     def upd(m: VMobject) -> None:
@@ -229,12 +251,15 @@ def _travel(e: Edge, clock: ValueTracker, rate: float, color, style: dict[str, A
 
 def diagram(vertices: dict[str, Sequence[float]], edges: Sequence[Sequence[Any]], *, color=WHITE,
             label_color=None, label_buff: float = 0.28, label_size: float = 0.8, time=RIGHT, vertex_radius=0.07,
-            style: dict[str, dict[str, Any]] | None = None, tex=None) -> Diagram:
+            style: dict[str, dict[str, Any]] | None = None, tex=None,
+            halos: dict[str, dict[str, Any]] | None = None) -> Diagram:
     """A Feynman diagram from named `vertices` ({"a": (x, y)}) and `edges`, each (from, to, kind[, label]): from and
     to are vertex names or points (an external leg's free end), kind is one of KINDS, and label is TeX (or a ready
     Mobject, or None). An external leg's label sits past its free end; an internal line's beside its middle, on the
     side away from the centre of the vertices.
-    `style` passes options per kind ({"gluon": {"loop": 0.25}}); `tex` makes a label from a string (default MathTex)."""
+    `style` passes options per kind ({"gluon": {"loop": 0.25}}); `tex` makes a label from a string (default MathTex).
+    `halos` gives the kinds that glow, with `halo` options ({"fermion": {"max_op": 0.2}}): each such edge gets a halo
+    that grows with its line in `reveal`. A wave's ends are pinned (tied by a node) only where they meet a vertex."""
     style = style or {}
     pts = {k: _p3(v) for k, v in vertices.items()}
     centre = np.mean(list(pts.values()), axis=0) if pts else np.zeros(3)
@@ -245,7 +270,9 @@ def diagram(vertices: dict[str, Sequence[float]], edges: Sequence[Sequence[Any]]
         text = spec[3] if len(spec) > 3 else None
         a = pts[a_] if isinstance(a_, str) else _p3(a_)
         b = pts[b_] if isinstance(b_, str) else _p3(b_)
-        line = line_for(kind, a, b, color, **style.get(kind, {}))
+        pins = (isinstance(a_, str), isinstance(b_, str))
+        line = line_for(kind, a, b, color, **({"pin": pins} if kind in ("photon", "boson") else {}),
+                        **style.get(kind, {}))
         label = None
         if text is not None:
             label = text if isinstance(text, Mobject) else make(text, label_color or color, label_size)
@@ -255,7 +282,8 @@ def diagram(vertices: dict[str, Sequence[float]], edges: Sequence[Sequence[Any]]
                 label.move_to(end_spot(free, fixed, label, label_buff))
             else:
                 label.move_to(label_spot(a, b, centre, label, label_buff + wavy))
-        built.append(Edge(kind, a, b, line, label))
+        glow_behind = halo(line, **(halos or {})[kind]) if halos and kind in halos else None
+        built.append(Edge(kind, a, b, line, label, pins, glow_behind))
     dots = {k: vertex(p, color, vertex_radius) for k, p in pts.items()}
     return Diagram(built, dots, pts, _p3(time) / float(np.linalg.norm(_p3(time))), color, style)
 
