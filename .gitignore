@@ -9,3 +9,4 @@ venv/
 media/
 .pytest_cache/
 .DS_Store
+uv.lock
