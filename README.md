@@ -1,8 +1,9 @@
 # amanim
 
 Brand-agnostic **technique** for physics animation in [Manim](https://www.manim.community/):
-genuinely-calculated fields, equipotentials, Feynman-diagram primitives, natural
-motion, and a Blender/Resolve compositing bridge.
+genuinely-calculated fields, equipotentials, trajectories and scattering kinematics,
+Feynman diagrams that move, a post pass for a glowing look (bloom), natural motion, and
+a Blender/Resolve compositing bridge.
 
 `amanim` = aman + manim. Distribution and import name are both `amanim`.
 > Check PyPI before publishing (`manim-physics` is a *different*, pre-existing project).
@@ -81,7 +82,13 @@ code.
   `spark` for points of light along any path.
 - **`waves.py`** — `sine_path`: a sine along any segment with a *physical* wavelength
   (`snap=False` keeps it exact, e.g. a Compton λ′ = 1.6 λ₀ is drawn 1.6× longer), and a
-  `phase` to animate it travelling.
+  `phase` to animate it travelling. `wave_packet`: a photon as a packet (a sine under a
+  Gaussian envelope, crests fixed to it), so light that travels reads as a thing going
+  somewhere.
+- **`scattering.py`** — Compton kinematics in units of λ_C: `compton_lambda` (λ′),
+  `compton_recoil` (φ and |p_e|/|p₀|), `compton_energies`. Tested against conservation of
+  energy and momentum at five angles and three wavelengths. Harvested from mnemosyne's
+  Compton clip.
 - **`motion.py`** — `bounce_out`, `bounce_y` (analytic gravity+restitution), `settle` (fast out, long
   settle: the motion-design ease, against 3b1b's symmetric `smooth`),
   `motion_trail`, `roll_in_potential` (numeric damped descent on any V), and
@@ -132,6 +139,19 @@ code.
   `MovingCameraScene`.
 - `plots.py` → the Paul trap's combined diagram (radial and axial (a, q) both stable, a_z = −2a_r,
   q_z = −2q_r), and a Bode plot.
+
+## How it's used
+
+amanim is the technique layer of Aman's clips. mnemosyne renders scenes in a sandbox on his Obelisk and publishes
+them on `/watch` (its `mnemosyne-clips` skill, and `docs/learn-and-make.md` for the whole loop).
+- **Scenes import amanim** for everything calculated. A render records amanim's commit.
+- **`"look": "ethereal"`** in a scene's CLIP block puts the render through `post.ETHEREAL`.
+- **Reusable code grows here.** A scene marks a helper `# harvest:`; once it settles, it moves into amanim with a
+  test. Compton's kinematics went that way.
+- **Taste grows in [TASTE.md](TASTE.md).** Each dissection of a video he admires adds a finding, and the function
+  that does it.
+
+Tests: `uv run --no-project --python 3.12 --with manim==0.21.0 --with pytest --with matplotlib python -m pytest`.
 
 ## Install
 
