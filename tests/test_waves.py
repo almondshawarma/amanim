@@ -74,3 +74,36 @@ def test_pulse_survives_a_fade_in():
     g.set_fill(opacity=0.0)                                               # what FadeIn does first
     upd(g)
     assert g[0].get_fill_opacity() == pytest.approx(0.4)
+
+
+def test_a_pulse_fades_through_its_gain_and_keeps_pulsing():
+    # the way to bring a pulsing, moving mobject in without FadeIn (which would freeze its updaters)
+    clock, appear = ValueTracker(0.25), ValueTracker(0.0)
+    g = VGroup(Circle().set_fill(opacity=0.4))
+    upd = pulse(g, clock, depth=0.5, gain=appear.get_value)
+    upd(g)
+    assert g[0].get_fill_opacity() == pytest.approx(0.0)
+    appear.set_value(0.5)
+    upd(g)
+    assert g[0].get_fill_opacity() == pytest.approx(0.2)
+    clock.set_value(0.75)                                                 # dimmest moment, still half faded
+    upd(g)
+    assert g[0].get_fill_opacity() == pytest.approx(0.4 * 0.5 * 0.5)
+
+
+def test_a_fader_scales_a_redrawn_mobject_without_stopping_it():
+    from manim import always_redraw
+    from amanim import fader
+    pos, show = ValueTracker(0.0), ValueTracker(0.0)
+    m = always_redraw(lambda: Circle().set_stroke(opacity=0.8).move_to((pos.get_value(), 0, 0)))
+    m.add_updater(fader(m, show.get_value))
+    pos.set_value(2.0), show.set_value(0.5)
+    m.update()
+    assert m.get_center()[0] == pytest.approx(2.0)          # it kept moving
+    assert m.get_stroke_opacity() == pytest.approx(0.4)     # at half its own opacity
+
+
+def test_pulse_factor_spans_its_depth():
+    from amanim import pulse_factor
+    ks = [pulse_factor(t, rate=2.0, depth=0.3) for t in np.linspace(0, 1, 401)]
+    assert max(ks) == pytest.approx(1.0) and min(ks) == pytest.approx(0.7)

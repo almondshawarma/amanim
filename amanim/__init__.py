@@ -11,7 +11,7 @@ from .fields import (
     coulomb_field, gravity_field, coulomb_potential, quadrupole_field,
     vector_field_arrows, field_lines, ring_seeds, charge_seeds, equipotentials,
 )
-from .glow import glow, halo, depth_plate, pulse, breathe
+from .glow import glow, halo, depth_plate, fader, pulse, pulse_factor, breathe
 from .waves import sine_path, wave_packet
 from .scattering import compton_lambda, compton_recoil, compton_energies
 from .feynman import (
@@ -31,13 +31,13 @@ from .palette import contrast_ratio, delta_e, confusable, luminance
 from .circuits import resistor, cell, wire, flow_dots, branch_currents
 from .plots import plot_axes, live_graph, rk4, phase_portrait, mathieu_trace, mathieu_stable, mathieu_diagram
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 # Manim plugin hook: nothing to auto-inject (import what you need explicitly).
 __all__ = [
     "coulomb_field", "gravity_field", "coulomb_potential", "quadrupole_field",
     "vector_field_arrows", "field_lines", "ring_seeds", "charge_seeds", "equipotentials",
-    "glow", "halo", "depth_plate", "pulse", "breathe", "sine_path", "wave_packet",
+    "glow", "halo", "depth_plate", "fader", "pulse", "pulse_factor", "breathe", "sine_path", "wave_packet",
     "compton_lambda", "compton_recoil", "compton_energies",
     "fermion", "photon", "boson", "gluon", "scalar", "vertex", "diagram", "Diagram", "Edge", "line_for", "label_spot",
     "ride", "spark", "flash",

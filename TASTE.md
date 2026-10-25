@@ -176,6 +176,40 @@ The next shot builds while the last one fades: no empty frame between ideas.
 - **Evidence:** the first Compton remake had 0.8 s of nothing before its diagrams.
 - **In Manim:** `LaggedStart(FadeOut(old), build(new), lag_ratio≈0.3)`.
 
+## 17. To show a turn, look along its axis
+
+A rotation about an axis that lies in the screen plane draws as a change of size, not a turn. Look partly down
+the axis, so the turn draws as a turn.
+- **Evidence:** the first Faraday clip. Viewed from the side of the beam, the plane's 88.5° twist drew as a 16°
+  swing and a 28% change in length. Aman: "it does look like the wave got bigger, is that the intended effect??"
+  - From ahead of the beam and to its side (φ 63°, θ −38°), the same twist draws as a 108° swing with the length
+    within 18%.
+  - The first view had been chosen by a stand-in (the plane never goes edge-on). It passed that test and still hid
+    the effect.
+- **Rule:** choose a view by what the viewer must perceive (here the drawn angle and length over the whole motion,
+  sampled finely), then assert it.
+- **In amanim:** `threed.project` per sample; the scan is in mnemosyne's `scenes/plasma/faraday.py`.
+
+## 18. Entrances never stop the world
+
+Anything that moves keeps moving while it fades in or out.
+- **Evidence:** Aman's notes on the first Faraday clip: snaps at 0:01, 0:07 and 0:18. The wave, the phasors and the
+  electrons were each brought in with `FadeIn`. Manim pauses an animated mobject's updaters until the animation ends
+  (`Animation.begin`/`finish`), so each one stood still for the fade, then jumped to where its clock said.
+- A sweep of every scene with mnemosyne's new check found the same freeze in the Compton clip (the label riding the
+  photon froze while the photon moved on) and in the gallery demos that new clips copy.
+- **In amanim:** `fader(mob, show.get_value)` and `pulse(..., gain=)` fade through a tracker. In mnemosyne,
+  `MN-MOTION` reports any play that froze something that was moving.
+
+## 19. One clock, ticking per frame
+
+A clock that adds dt in an updater stalls for one frame at every play, because Manim gives each play's first frame
+dt = 0.
+- **Evidence:** study mode on the second Faraday draft. Once the snaps were fixed, a one-frame dip remained at every
+  play, wait and caption (1.6, 2.2, 7.2, 8.4, 9.0 s, ...): about 25 hitches in a clip, each losing 1/fps of physics
+  time.
+- **In mnemosyne:** `self.clock()` reads the renderer's own frame time, which advances exactly 1/fps per frame.
+
 ## Open questions
 
 - **Engine:** is ManimCE with the post pass enough, or is ManimGL (real shaders, depth of field, a GPU camera)

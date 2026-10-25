@@ -71,7 +71,35 @@ def depth_plate(mob, *, blur: float = 0.06, layers: int = 8, opacity: float = 0.
     return g
 
 
-def pulse(mob, clock: ValueTracker, *, rate: float = 1.0, depth: float = 0.4, phase: float = 0.0):
+def pulse_factor(t: float, *, rate: float = 1.0, depth: float = 0.4, phase: float = 0.0) -> float:
+    """The brightness factor a pulse applies at time `t`: it swings between 1 − depth and 1, `rate` times a second.
+    Use it inside an always_redraw function, where `pulse` can't work (the redraw resets the opacities it scales)."""
+    return float(1 - depth * 0.5 * (1 - np.sin(2 * np.pi * rate * t + phase)))
+
+
+def fader(mob, gain):
+    """An updater that fades a live mobject: every part's opacity is its share (read now, like `pulse`) times
+    `gain()`. Use it instead of FadeIn/FadeOut on anything with updaters, which Manim freezes for the animation. Add it
+    last, after the updaters that move or redraw the mobject, so it scales what they produce.
+
+        show = ValueTracker(0)
+        wave = always_redraw(build)
+        wave.add_updater(fader(wave, show.get_value))
+        self.add(wave)
+        self.play(show.animate.set_value(1))      # the wave keeps travelling while it fades in
+    """
+    base = [(f.get_fill_opacity(), f.get_stroke_opacity()) for f in mob.family_members_with_points()]
+
+    def upd(m) -> None:
+        g = float(gain())
+        for i, f in enumerate(m.family_members_with_points()):
+            fill, stroke = base[i] if i < len(base) else (f.get_fill_opacity(), f.get_stroke_opacity())
+            f.set_fill(opacity=fill * g)
+            f.set_stroke(opacity=stroke * g)
+    return upd
+
+
+def pulse(mob, clock: ValueTracker, *, rate: float = 1.0, depth: float = 0.4, phase: float = 0.0, gain=None):
     """An updater that pulses `mob`'s brightness: every part's own opacity is scaled by a factor that swings
     between 1 − depth and 1, `rate` times a second of `clock`. Each layer keeps its share, so a glow's falloff
     (bright middle, faint rim) survives the pulse. Give neighbours different `phase`s and they shimmer instead of
@@ -83,11 +111,21 @@ def pulse(mob, clock: ValueTracker, *, rate: float = 1.0, depth: float = 0.4, ph
     keeps its shares too.
 
         spark.add_updater(pulse(spark, clock, rate=0.8, depth=0.5, phase=k))
+
+    `gain` (a function returning 0 to 1, usually a ValueTracker's get_value) scales the whole thing: it's how a
+    pulsing mobject fades in or out while it keeps moving. Don't FadeIn a mobject with updaters: Manim suspends its
+    updaters for the animation, so it freezes, then snaps to where the clock says it should be when the fade ends.
+
+        appear = ValueTracker(0)
+        spark.add_updater(pulse(spark, clock, gain=appear.get_value))
+        self.play(appear.animate.set_value(1))
     """
     base = [(f.get_fill_opacity(), f.get_stroke_opacity()) for f in mob.family_members_with_points()]
 
     def upd(m) -> None:
-        k = 1 - depth * 0.5 * (1 - np.sin(2 * np.pi * rate * clock.get_value() + phase))
+        k = pulse_factor(clock.get_value(), rate=rate, depth=depth, phase=phase)
+        if gain is not None:
+            k *= float(gain())
         for i, f in enumerate(m.family_members_with_points()):
             fill, stroke = base[i] if i < len(base) else (f.get_fill_opacity(), f.get_stroke_opacity())
             f.set_fill(opacity=fill * k)

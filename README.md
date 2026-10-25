@@ -64,7 +64,10 @@ code.
   planet), `halo` (a glow around any stroke: wider, fainter copies behind it),
   `depth_plate` (a background layer out of focus, in vectors: faint copies spread over a
   disc, for deep-space parallax), `pulse(mob, clock)` (a brightness pulse that keeps each
-  layer's share; out-of-phase pulses make a group shimmer), `breathe` (dt-updater size pulse).
+  layer's share; out-of-phase pulses make a group shimmer; `gain=` fades it), `pulse_factor`
+  (the same factor, for inside an always_redraw), `fader(mob, gain)` (fade a *moving* mobject
+  through a tracker: FadeIn would freeze its updaters, TASTE 18), `breathe` (dt-updater size
+  pulse).
 - **`post.py`** — the look, as a pass over finished frames: multi-scale **bloom** (bright
   parts count as brighter than white, `gain`, so thin strokes glow), lateral chromatic
   aberration, vignette, film grain, and a cool lift of the blacks. Looks: `ETHEREAL`, `SOFT`,
@@ -98,6 +101,22 @@ code.
   `circular_parts`). Tested against the textbook anchors (8.98√n_e Hz, 28.0 GHz/T), the
   cutoffs and resonance, the λ² limit, a tokamak FIR beam (≈21°), and against
   `lorentz_path` for which way the electrons gyrate. Mnemosyne's Faraday clip runs on it.
+- **`magnetostatics.py`** — B from currents by the **Biot–Savart** law, summed over a coil's
+  straight pieces (midpoint rule): `loop`, `helmholtz`, `biot_savart`, `loop_axis_field`,
+  `uniform_region`. Tested against a loop's on-axis field, the Helmholtz centre field, its
+  144/125 fourth-order droop, second-order convergence, and ∇·B = 0. Mnemosyne's Helmholtz
+  clip runs on it.
+- **`spectral.py`** — Fourier analysis as **projection**: `inner` (trapezoid), `basis`,
+  `fourier_coefficients` (each one an inner product), `partial_sum`, `square_wave`; and for
+  sampled signals `hann`, `spectrum` (windowed, zero-padded FFT), `peak_frequencies`
+  (parabolic refinement between bins). Tested against orthogonality, 4/(πk), Parseval, and
+  the Gibbs constant. Mnemosyne's Fourier clip runs on it; the winter-break DFT builds on it.
+- **`particles.py`** — the **Boris pusher** (`boris`: |v| exact in a magnetic field for any
+  step) and the ideal **Penning trap** (`penning_E`, `penning_frequencies`, `penning_modes`:
+  the motion as three eigenmotions). Tested against energy conservation, the cyclotron
+  frequency and sense, the Brown–Gabrielse invariance theorem, the three frequencies
+  recovered from a Boris trajectory's spectrum, and the modes' sum against Boris.
+  Mnemosyne's Penning clip runs on it.
 - Waves are **tied to what they touch**: `sine_path(pin=)` puts a node at a pinned end (a
   rope tied to a wall), and `wave_packet(absorb_at=, emit_from=)` lets a packet flow into or
   out of a point.
