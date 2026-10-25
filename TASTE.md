@@ -209,6 +209,9 @@ dt = 0.
   play, wait and caption (1.6, 2.2, 7.2, 8.4, 9.0 s, ...): about 25 hitches in a clip, each losing 1/fps of physics
   time.
 - **In mnemosyne:** `self.clock()` reads the renderer's own frame time, which advances exactly 1/fps per frame.
+- **Its updater still takes dt** (and ignores it). Manim renders a `wait()` as one frozen frame unless some mobject
+  has a time-based updater. The first version of this clock had none, so every wait in four clips froze. Study
+  mode showed the dead spans, and the frames inside one wait were identical.
 
 ## Open questions
 
