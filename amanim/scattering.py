@@ -35,3 +35,12 @@ def compton_energies(theta: float, lam0: float = 1.0) -> tuple[float, float, flo
     """(E₀, E′, T_e) in units of m_e c²: the photon before and after, and the electron's kinetic energy."""
     e0, e1 = 1 / lam0, 1 / compton_lambda(theta, lam0)
     return float(e0), float(e1), float(e0 - e1)
+
+
+def compton_steps(theta: float, lam0: float = 1.0, *, t_in: float, t_out: float,
+                  duration: float) -> list[tuple[float, float, float]]:
+    """The electron's energy timeline for `amanim.reaction.energy_held`, as fractions of E₀: E₀ flows in from `t_in`
+    and E′ flows out from `t_out`, each over `duration` (a packet's length over its speed). It ends holding
+    T_e / E₀, the recoil energy, so a glow drawn from it settles at what the electron carries away."""
+    e0, e1, _ = compton_energies(theta, lam0)
+    return [(t_in, t_in + duration, 1.0), (t_out, t_out + duration, -e1 / e0)]

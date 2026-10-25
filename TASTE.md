@@ -332,6 +332,25 @@ It fills about 85% of the frame. That consistency is most of what makes it read 
 ETHEREAL's vignette and cool lift. What we lack is the coloured, off-centre bloom. It would be a change to the look
 (the tokens stay the same), so it waits for Aman.
 
+## 29. What absorbs, shows it
+
+A particle that takes energy in should look like it: brighter, whiter, bigger, jolted the way the momentum came.
+While it holds energy it's restless (a hum). When it gives energy back, it calms down. The glow is the energy
+bookkeeping, not decoration: it follows the energy held, as a fraction of a reference energy.
+- **Why it works:** the viewer *sees* conservation. In Compton the electron flares to E₀ as the packet flows in,
+  then leaves glowing at T_e/E₀ (a third at 60°). During the angle sweep the resting electron glows brighter toward
+  backscatter, where it keeps the most.
+- **Be honest about time:**
+  - In Compton there is no waiting beyond the packet's own length.
+  - An atom really does hold the energy for a lifetime, so draw that delay from an exponential.
+- **Evidence:** Aman's idea (2026-10-25), first used in mnemosyne's `compton-light`. Study mode on the first draft
+  found a 0.25 s dead hold between the packet vanishing and emission starting; the hum fills it.
+- **In amanim:**
+  - `react(mob, clock, level, at=, flares=, hum=, gain=)` with `energy_held(steps)`, `Flare(at, strength,
+    direction)`, and `compton_steps(theta, lam0, ...)`.
+  - It owns position, size, colour, and opacity, so pass the position and the fade to it.
+- **Sync points:** every flare is also a moment for a sound.
+
 ## Open questions
 
 - **Engine:** is ManimCE with the post pass enough, or is ManimGL (real shaders, depth of field, a GPU camera)
