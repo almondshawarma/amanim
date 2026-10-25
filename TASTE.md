@@ -213,9 +213,134 @@ dt = 0.
   has a time-based updater. The first version of this clock had none, so every wait in four clips froze. Study
   mode showed the dead spans, and the frames inside one wait were identical.
 
+## From FloatHeadPhysics (2026-10-25)
+
+Studied: FloatHeadPhysics, [*I finally understand the Pauli exclusion principle!*](https://youtu.be/S5TCzvfJntA)
+(47:55; license not stated, so assume all rights reserved). Seven spans: 0:00, 6:05, 8:10, 12:40, 18:45, 32:55, and
+42:30. Before seeing any measurement, Aman picked out the smooth zooms, the translucence, the spacey background, the
+icons, a keyframing system, and the sound effects.
+
+**How it's made (inferred from frames; the channel doesn't say):**
+- The diagrams look like Manim:
+  - Computer Modern MathTex, Manim's default arrow tips, and head-to-tail vector builds.
+  - Nearly every diagram move is a symmetric ease (`smooth`, peak_at about 0.5) of about 1.2 s.
+- Everything else is keyframed in a video editor on the rendered frames: the zooms, the presenter's picture-in-picture
+  card, motion blur on fast slides, live footage, and a few flat illustrations.
+- So the "original" feel isn't a new engine:
+  - a brand of his own (the backdrop, a serif face, glow);
+  - one apparatus carried for half an hour;
+  - two layers: content made in Manim, camera and layout made in the editor.
+
+## 20. One symbol, one colour, everywhere
+
+A₁ is blue, A₂ magenta, and the total A_T gold: on the arrows, on their labels, in every equation, and in the
+numbers that come from them (0.6 in blue and 0.1 in magenta, in "A_T = 0.6 + 0.1"). The colour is the symbol's
+identity, so an equation can be read against the picture without hunting.
+- **Evidence:** [21:16](https://youtu.be/S5TCzvfJntA?t=1276), [25:53](https://youtu.be/S5TCzvfJntA?t=1553). The
+  path-sum spiral at [13:27](https://youtu.be/S5TCzvfJntA?t=807) colours each little arrow like its path.
+- **In mnemosyne:** pick roles once per scene (`FLOW` for A₁, `WARN` for A₂, `ACCENT` for the total) and pass the
+  same map to every `tex` (`t2c`). A scene-level symbol map in mn_style would make it automatic (proposed).
+
+## 21. One apparatus, carried
+
+The same two sources, two scatterers, and two detectors carry the whole argument, from 2:19 to 29:06. Each step
+changes one thing: identical particles, swap them, bring the detectors together, then make the two probabilities
+equal. When only part of it is live, the rest isn't cleared; it's dimmed to about 20% and stays in place
+([6:10](https://youtu.be/S5TCzvfJntA?t=370)). In that shot one sub-experiment runs live, firing electrons one at a
+time, inside the ghost of the others.
+- **Why it works:** the viewer builds one spatial memory and then reads every new step as a change to it.
+- **Builds on:** 5 (anchor, then change one thing) and 9 (focus by dimming), applied to a whole earlier state:
+  ghost it, don't clear it.
+
+## 22. Cases side by side, then turn the knob
+
+The climax is a table. The cases are columns (not identical, symmetric, antisymmetric) and the stages are rows
+(apparatus, phasors, A_T, P), so each cell is a shrunk earlier scene
+([25:53](https://youtu.be/S5TCzvfJntA?t=1553)). Then one input changes, 36% and 1% becoming 16% and 16%, and every
+column recomputes. The "0% !!" isn't announced; it falls out of a table the viewer already trusts.
+- **A hazard, measured:** at [27:55](https://youtu.be/S5TCzvfJntA?t=1675) the antisymmetric column shows the new
+  0.4/0.4 arrows under the old equation "A_T = 0.6 − 0.1 = 0.5, P = 25%" while the narration moves on. Typed
+  numbers go stale.
+- **In Manim:** build a column as a function of its inputs, `col(p1, p2, sign)`, and `Transform(col(old), col(new))`.
+  Derived text comes from the same inputs (`DecimalNumber`, or `always_redraw` on a tracker), so it can't lag.
+  This is mnemosyne's "compute every number" rule paying off.
+
+## 23. The wrong answer stays on screen
+
+The intuitive answer (37%, then 0.7) is worked out in full and crossed with a red ✗. It isn't erased. It becomes
+the baseline column of the final table, and it flips to a green ✓ for the case where it is right (particles that
+aren't identical, [4:33](https://youtu.be/S5TCzvfJntA?t=273)).
+- **Why it works:** the viewer's own guess is part of the argument, and its failure carries information.
+- **In mnemosyne:** `BAD` for the trap and `GOOD` for the answer. The same move is the canon's M-Error trap card
+  (Situation → Trap → Fix).
+
+## 24. Two layers: beats for content, a camera for reading
+
+Content moves on a metronome. The spin gears turn in about 1.2 s eases, one every 2.1 s (26 of 37 moves are ease
+in-out with peak_at near 0.5; [42:44–44:30](https://youtu.be/S5TCzvfJntA?t=2564)). The camera is a separate layer:
+- a punch-in to a detail of the board (about 1.6× in 0.8 s, holding about 1.7 s, then back out over 0.8 s;
+  [20:20](https://youtu.be/S5TCzvfJntA?t=1220));
+- a quicker 0.5 s push that makes room for the presenter card
+  ([6:27](https://youtu.be/S5TCzvfJntA?t=387));
+- slow push-ins on live footage.
+
+The zooms feel smooth because they are short, eased, and always come back to the context.
+- **Discrete beats make counting possible:** a gear that steps (move, rest, move) lets you count one turn, two, or
+  half of one. A continuous spin would hide the count. When the quantity is a count, beat it; otherwise stay
+  alive (2).
+- **In mnemosyne:** `MnZoomScene` does the camera in-scene, vector-sharp. The rule is peek, hold, return; never
+  wander. A `peek(target, scale, hold)` helper is a harvest candidate.
+
+## 25. Density as a cloud of points
+
+Orbitals are thousands of faint dots drawn afresh each frame, so the cloud shimmers and never fully holds (3% holds
+over [32:55–34:10](https://youtu.be/S5TCzvfJntA?t=1975)). Where two same-spin clouds are pushed together, the
+overlap glows red, and an energy-level inset beside it shows the cost.
+- **Why it works:** a point cloud *is* a probability density. The shimmer says "sampled", and the red says
+  "forbidden".
+- **In amanim (proposed):** `density_cloud(pdf, n, clock)`, sampled from the computed |ψ|² (rejection sampling,
+  tested against ⟨r⟩), not drawn as a decorative blob. Calculate what you teach.
+
+## 26. Glass objects and a family of icons
+
+Things are line art: detectors, an electron source, a router, a phone, a candle, gears. Each has a glowing outline
+and a translucent fill (about 20–30%) of the same hue. The icons use the same stroke weight as the paths and arrows,
+so they belong to the diagram instead of sitting on it. Colour separates roles: the particles' gears are gold, and
+the amplitude's gear is white ([43:17](https://youtu.be/S5TCzvfJntA?t=2597)).
+- **In amanim (proposed):** a small icon set (detector, source, antenna, phone, laser cavity) drawn in Manim at the
+  house stroke weight, with `halo` and a fill at about 0.25 opacity.
+
+## 27. Ground it in footage, then dive
+
+The abstraction starts from something real:
+- At [33:11](https://youtu.be/S5TCzvfJntA?t=1991), live footage of a finger nearing a wall, with a slow push-in, then
+  faster and faster cuts (3.5 s, 0.7 s, 0.4 s) down through illustrated scales to the electron clouds.
+- The belt trick ([41:28](https://youtu.be/S5TCzvfJntA?t=2488)) is filmed, not animated: the real object convinces
+  where a drawing wouldn't.
+
+Mnemosyne clips have no footage. This matters for Aman's own videos, and for any clip where a lab object (the
+Helmholtz rig, the trap) could open it.
+
+## 28. One backdrop, always
+
+Every animated shot sits on the same ground:
+- navy (L\* about 10) at the centre, falling to near-black corners;
+- a soft violet bloom at the upper right;
+- faint specks.
+
+It fills about 85% of the frame. That consistency is most of what makes it read as "his". Ours is `GROUND` plus
+ETHEREAL's vignette and cool lift. What we lack is the coloured, off-centre bloom. It would be a change to the look
+(the tokens stay the same), so it waits for Aman.
+
 ## Open questions
 
 - **Engine:** is ManimCE with the post pass enough, or is ManimGL (real shaders, depth of field, a GPU camera)
   worth a port? The test is mnemosyne's `compton-light` and `four-subspaces-3d-glow` against the originals.
-- **Fonts:** deferred.
+  FloatHeadPhysics suggests the engine matters less than the layers around it.
+- **Fonts:** deferred. Evidence for when they're chosen: FloatHeadPhysics pairs a Garamond-like serif (titles, and
+  italic for qualifiers such as "(mutually exclusive)") with Computer Modern math. A serif sits with TeX better
+  than a sans.
+- **Sound:** our clips are silent, and study mode can't hear. Aman thinks FloatHeadPhysics' sound effects land right
+  on the moves, but nothing here can measure it yet. Adding audio onsets to study mode, plotted under the motion
+  curve, would let us measure it before deciding whether clips get sound.
 - **Blender:** for hero shots only.
