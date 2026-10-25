@@ -359,7 +359,9 @@ bookkeeping, not decoration: it follows the energy held, as a fraction of a refe
 - **Fonts:** deferred. Evidence for when they're chosen: FloatHeadPhysics pairs a Garamond-like serif (titles, and
   italic for qualifiers such as "(mutually exclusive)") with Computer Modern math. A serif sits with TeX better
   than a sans.
-- **Sound:** our clips are silent, and study mode can't hear. Aman thinks FloatHeadPhysics' sound effects land right
-  on the moves, but nothing here can measure it yet. Adding audio onsets to study mode, plotted under the motion
-  curve, would let us measure it before deciding whether clips get sound.
+- **Sound:** /watch clips stay silent. Exported videos get sound, which Aman adds in Resolve (regal, sunlike,
+  buzzing). Mnemosyne's `render.py --publish` hands him a marker at every cue and a WAV per computed tone. In
+  Compton the scattered photon sounds a perfect fifth below the incoming one at 60°: calculate what you hear, too.
+  Still open: study mode can't hear, so audio onsets plotted under the motion curve would show whether
+  FloatHeadPhysics' sounds really land on the moves.
 - **Blender:** for hero shots only.
