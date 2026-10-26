@@ -351,6 +351,27 @@ bookkeeping, not decoration: it follows the energy held, as a fraction of a refe
   - It owns position, size, colour, and opacity, so pass the position and the fade to it.
 - **Sync points:** every flare is also a moment for a sound.
 
+## 30. Draw a diagram along its time axis, and say what it is
+
+A Feynman diagram drawn in time is a "now" sweeping along the time axis. Lines into a vertex arrive together, lines
+out of it leave together, and each vertex flashes as now reaches it. Drawn that way, Compton's two diagrams read
+differently:
+- **The s-channel** absorbs, then emits.
+- **The u-channel** emits γ′ at its first vertex while γ is still on its way to the second, which is why its photon
+  lines cross. The crossing is not an interaction.
+- **Why it works:** the order of events is the content, so the order of drawing should be the order of events. Drawing
+  edge by edge (electron, then photon) says nothing about time.
+- **Honest about what it is:**
+  - A diagram is one term of the amplitude, and the two terms add before squaring.
+  - Read in time, each diagram is also only one of its two vertex orderings. The other makes and annihilates a pair:
+    a positron running backward on the internal line.
+  - The line between the vertices is a virtual electron, off its mass shell. So "the electron holds E₀" (entry 29)
+    is the s-channel's reading, not a measurable state.
+- **Evidence:** Aman, on the Compton clip (2026-10-26): "should it be drawn along the time axis, so the electron and
+  photon both travel together to a point, hit, then both travel away at the same time?"
+- **In amanim:** `Diagram.unfold(clock, start=, speed=)`: updaters on the clock, so waves travel while they draw and
+  nothing snaps when `flow()` adds sparks. `reveal()` drew with Create, which paused the waves until they jumped.
+
 ## Open questions
 
 - **Engine:** is ManimCE with the post pass enough, or is ManimGL (real shaders, depth of field, a GPU camera)
