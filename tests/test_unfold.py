@@ -100,6 +100,24 @@ def test_before_it_starts_nothing_is_visible():
     assert all(dot.get_fill_opacity() == 0 for dot in d.dots.values())
 
 
+def shown(label) -> float:
+    """A label's opacity, read from its glyphs (its group has no points of its own)."""
+    return max(m.get_fill_opacity() for m in label.family_members_with_points())
+
+
+def test_a_label_appears_when_its_line_reaches_it():
+    d = compton("s")
+    clock = ValueTracker(0.0)
+    g = d.unfold(clock, start=0.0, speed=1.0, label_fade=0.1)
+    e_in, e_out = d.edges[0], d.edges[3]
+    step(g, clock, 0.2)                                    # the incoming legs' labels sit at their start: shown
+    assert shown(e_in.label) > 0.9
+    step(g, clock, 3.6)                                    # the outgoing leg has left b (3.3) but not reached its end
+    assert shown(e_out.label) == 0
+    step(g, clock, 4.7)                                    # it's there now
+    assert shown(e_out.label) > 0.9
+
+
 def test_a_diagram_is_a_drawable_mobject():
     # Diagram once kept its vertices in `points`, every Mobject's geometry: drawing the whole diagram (unfold adds it
     # to the scene) handed the camera a dict

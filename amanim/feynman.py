@@ -287,7 +287,10 @@ class Diagram(VGroup):
                     _draw_partial(m, halo(full(), **opts_h) if wave else still_h, frac(), forward)
                 e.halo.add_updater(draw_halo)
             if e.label is not None:
-                e.label.add_updater(fader(e.label, lambda w1=w1: float(np.clip((now() - w1) / (label_fade * speed),
+                # it appears when now reaches the label itself: an outgoing leg's label (past its free end) when the
+                # line gets there, not when the line sets off; an internal line's at its middle
+                wl = min(max(self.when(e.label.get_center()), w1), w2)
+                e.label.add_updater(fader(e.label, lambda wl=wl: float(np.clip((now() - wl) / (label_fade * speed),
                                                                               0.0, 1.0))))
         for name, p in self.vertices.items():
             w = self.when(p)
