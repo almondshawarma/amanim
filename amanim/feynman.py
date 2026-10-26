@@ -23,6 +23,11 @@ lines (forward in time, whatever way the arrow points: an antiparticle's arrow p
 back, but it still travels forward) and the photon and gluon lines travelling, all from
 one ValueTracker so the motion runs through every later play.
 
+`unfold(clock, start=)` is the reveal for a diagram that should move from its first frame: a "now" sweeps along the
+time axis on the scene clock, every line draws up to it, and vertices flash as it reaches them. Lines into a vertex
+arrive together, and waves travel while they draw. It's the reading to use when the order of events is the point (Compton's
+u-channel emits before it absorbs), and it never snaps when flow() starts, because it never pauses an updater.
+
 Colours are arguments; nothing here imports a brand.
 
     d = diagram({"a": (-1, 0), "b": (1, 0)}, [
@@ -46,7 +51,7 @@ from manim import (
     Polygon, Arrow, Succession, ValueTracker, VGroup, VMobject, Wait, linear,
 )
 
-from .glow import glow, halo
+from .glow import fader, glow, halo
 from .waves import sine_path
 
 
@@ -158,17 +163,19 @@ class Edge(VGroup):
                          *([label] if label is not None else []))
         self.kind, self.start, self.end, self.line, self.label = kind, start, end, line, label
         self.pins, self.halo = pins, glow_behind
+        self.live = False           # set by Diagram.unfold: its updaters draw and move the line
 
 
 class Diagram(VGroup):
-    """A laid-out diagram: `edges` (list of Edge), `dots` (name -> vertex Dot), `points` (name -> position), and the
-    direction time runs (`time`). Build one with `diagram()`."""
+    """A laid-out diagram: `edges` (list of Edge), `dots` (name -> vertex Dot), `vertices` (name -> position), and
+    the direction time runs (`time`). Build one with `diagram()`. (Not `points`: that's every Mobject's own geometry,
+    and a dict there broke drawing the diagram as a whole, which `unfold` does.)"""
 
     def __init__(self, edges: list[Edge], dots: dict[str, Dot], points: dict[str, np.ndarray], time: np.ndarray,
-                 color, style: dict[str, Any]):
+                 color, style: dict[str, Any], halos: dict[str, dict[str, Any]] | None = None):
         super().__init__(*edges, *dots.values())
-        self.edges, self.dots, self.points, self.time = edges, dots, points, time
-        self._color, self._style = color, style
+        self.edges, self.dots, self.vertices, self.time = edges, dots, points, time
+        self._color, self._style, self._halos = color, style, halos or {}
 
     def when(self, p: np.ndarray) -> float:
         """How far along time a point is."""
@@ -187,7 +194,7 @@ class Diagram(VGroup):
         before the next starts; `run_time`, if given, rescales the whole reveal."""
         anims: list[Animation] = []
         flashed: set[str] = set()
-        names = {tuple(np.round(p, 6)): k for k, p in self.points.items()}
+        names = {tuple(np.round(p, 6)): k for k, p in self.vertices.items()}
         col = flash_color or self._color
         for e in self.in_time_order():
             forward = self.when(e.start) <= self.when(e.end)
@@ -213,11 +220,97 @@ class Diagram(VGroup):
             group.run_time = run_time
         return group
 
+    def unfold(self, clock: ValueTracker, *, start: float, speed: float = 1.5, flash_color=None,
+               wave_speed: float = 4.0, label_fade: float = 0.4) -> VGroup:
+        """The process drawn along its time axis, on `clock` (the scene's clock), with no play at all.
+
+        A "now" sweeps along `time` from the earliest end, starting at scene time `start` and moving `speed` units
+        a second. Every line is drawn from its earlier end up to now, so lines that meet at a vertex arrive
+        together, and lines that leave it go together. Each vertex appears and flashes the moment now reaches it.
+        Labels fade in as their line starts, and photon, boson, and gluon lines travel from their first frame.
+
+        Read with time running left to right:
+        - in Compton's s-channel, the electron and the photon arrive together, and the pair leaves together;
+        - in its u-channel, the outgoing photon leaves the first vertex while the incoming one is still on its way
+          to the second.
+
+        That's one time-ordered reading of each diagram: a diagram's amplitude also includes the other order of its
+        vertices (a pair made and annihilated). Say so wherever the reading matters.
+
+        It's updaters all the way, so nothing freezes the way a Create freezes a travelling wave, and `flow(clock)`
+        added later only puts sparks on the fermion lines. Returns what to add to the scene: the diagram and its
+        flashes."""
+        from .reaction import flare_envelope
+
+        ends = [self.when(p) for e in self.edges for p in (e.start, e.end)]
+        t0 = min(ends)
+        col = flash_color or self._color
+
+        def now() -> float:
+            return t0 + speed * (clock.get_value() - start)
+
+        flashes = VGroup()
+        for e in self.edges:
+            forward = self.when(e.start) <= self.when(e.end)
+            w1, w2 = sorted((self.when(e.start), self.when(e.end)))
+            e.live = True
+            wave = e.kind in ("photon", "gluon", "boson")
+
+            def frac(w1: float = w1, w2: float = w2) -> float:
+                n = now()
+                return 1.0 if w2 <= w1 and n >= w1 else float(np.clip((n - w1) / max(w2 - w1, 1e-9), 0.0, 1.0))
+
+            if wave:
+                opts = {**self._style.get(e.kind, {}), "stroke_width": e.line.get_stroke_width()}
+                if e.kind in ("photon", "boson"):
+                    opts["pin"] = e.pins
+                rate = wave_speed * (1 if forward else -1)
+
+                def full(e: Edge = e, opts: dict[str, Any] = opts, rate: float = rate,
+                         c=e.line.get_stroke_color()) -> VMobject:
+                    return line_for(e.kind, e.start, e.end, c, phase=-rate * clock.get_value(), **opts)
+            else:
+                still = e.line.copy()
+
+                def full(still: VMobject = still) -> VMobject:
+                    return still
+
+            def draw(m: VMobject, full=full, frac=frac, forward: bool = forward) -> None:
+                _draw_partial(m, full(), frac(), forward)
+            e.line.add_updater(draw)
+            if e.halo is not None:
+                opts_h = self._halos.get(e.kind, {})
+                still_h = e.halo.copy()
+
+                def draw_halo(m: VGroup, full=full, frac=frac, forward: bool = forward, wave: bool = wave,
+                              still_h: VGroup = still_h, opts_h: dict[str, Any] = opts_h) -> None:
+                    _draw_partial(m, halo(full(), **opts_h) if wave else still_h, frac(), forward)
+                e.halo.add_updater(draw_halo)
+            if e.label is not None:
+                e.label.add_updater(fader(e.label, lambda w1=w1: float(np.clip((now() - w1) / (label_fade * speed),
+                                                                              0.0, 1.0))))
+        for name, p in self.vertices.items():
+            w = self.when(p)
+            dot = self.dots[name]
+            dot.add_updater(fader(dot, lambda w=w: float(np.clip((now() - w) / (0.15 * speed), 0.0, 1.0))))
+            burst = glow(p, col, radius=0.07, layers=8, max_op=0.22, spread=2.2)
+            h0 = burst.height
+            at = start + (w - t0) / speed                  # the scene time now reaches this vertex
+
+            def bloom(m: VGroup, at: float = at, h0: float = h0, p=p) -> None:
+                age = clock.get_value() - at
+                m.scale_to_fit_height(h0 * (1 + 2.0 * float(np.clip(age / 0.8, 0.0, 1.0)))).move_to(p)
+            burst.add_updater(bloom)
+            burst.add_updater(fader(burst, lambda at=at: flare_envelope(clock.get_value(), at, decay=0.3)))
+            flashes.add(burst)
+        return VGroup(self, flashes)
+
     def flow(self, clock: ValueTracker, *, color=None, speed: float = 0.9, spacing: float = 0.9,
              radius: float = 0.06, wave_speed: float = 4.0) -> VGroup:
         """The process in motion, driven by `clock` (seconds): sparks riding each fermion line forward in time at
         `speed` units a second, `spacing` apart; photon, boson, and gluon lines travelling (their phase advances,
-        away from the earlier end). Returns the sparks; the wave lines update in place."""
+        away from the earlier end). Returns the sparks; the wave lines update in place. Waves already travelling
+        (an `unfold`ed diagram) are left as they are."""
         sparks = VGroup()
         for e in self.edges:
             forward = self.when(e.end) >= self.when(e.start)
@@ -225,9 +318,25 @@ class Diagram(VGroup):
                 a, b = (e.start, e.end) if forward else (e.end, e.start)
                 sparks.add(ride(Line(a, b), clock, speed=speed, spacing=spacing, color=color or self._color,
                                 radius=radius))
-            elif e.kind in ("photon", "gluon", "boson"):
+            elif e.kind in ("photon", "gluon", "boson") and not e.live:
                 e.line.add_updater(_travel(e, clock, wave_speed * (1 if forward else -1), self._color, self._style))
         return sparks
+
+
+def _draw_partial(target: VMobject, full: VMobject, f: float, forward: bool) -> None:
+    """`target` becomes the part of `full` from its earlier end up to fraction `f` of the way (from the start if
+    `forward`, else from the end). Paths are cut; a fermion's arrowhead (a Polygon) shows only once the drawn part
+    has passed it, at the middle. Nothing drawn means nothing visible, not a zero-length stroke."""
+    target.become(full)
+    for t in target.family_members_with_points():
+        if isinstance(t, Polygon):
+            if f < 0.5:
+                t.set_fill(opacity=0).set_stroke(opacity=0)
+        elif f <= 1e-4:
+            t.set_stroke(opacity=0).set_fill(opacity=0)
+        elif f < 1.0:
+            src = t.copy()
+            t.pointwise_become_partial(src, 0.0, f) if forward else t.pointwise_become_partial(src, 1.0 - f, 1.0)
 
 
 class _CreateBack(Create):
@@ -285,7 +394,7 @@ def diagram(vertices: dict[str, Sequence[float]], edges: Sequence[Sequence[Any]]
         glow_behind = halo(line, **(halos or {})[kind]) if halos and kind in halos else None
         built.append(Edge(kind, a, b, line, label, pins, glow_behind))
     dots = {k: vertex(p, color, vertex_radius) for k, p in pts.items()}
-    return Diagram(built, dots, pts, _p3(time) / float(np.linalg.norm(_p3(time))), color, style)
+    return Diagram(built, dots, pts, _p3(time) / float(np.linalg.norm(_p3(time))), color, style, halos)
 
 
 def label_spot(a: np.ndarray, b: np.ndarray, centre: np.ndarray, label: Mobject, buff: float) -> np.ndarray:
