@@ -146,6 +146,13 @@ code.
   stability diagram**: `mathieu_trace`/`mathieu_stable` (Floquet: |trace| < 2 over one drive period, a whole
   grid integrated at once) and `mathieu_diagram` (the stable region as filled polygons). Tested against the
   series for the region's edges (q ≈ 0.908 at a = 0; a0, b1 in q) and 2 cos(π√a) with no drive.
+- **`desmos.py`** — a Desmos graph's math as numpy. `read(state)` takes `Calc.getState()` (or the quoted
+  string the console prints) and writes every `name = number` as a parameter on `p` (bind a ValueTracker and
+  everything follows), every definition as a function (one that reads an undefined variable is a function of
+  it, as in Desmos), every drawn thing as a `Drawn` (point, curve, surface, vector, polygon, implicit), and a
+  3D graph's camera as a `View` (`desmos_view(worldRotation3D)`). `python -m amanim.desmos graph.txt` prints
+  a brief; `--code` the block to paste into a scene. Lists broadcast and index from 1, as in Desmos. Tested
+  against numbers Desmos itself computed for four real graphs, and against Desmos's drawing of the axes.
 - **`compositing.py`** — the Blender/Resolve bridge. `world_point_track` exports the
   per-frame screen position + apparent size of a fixed world point across a
   `MovingCamera` move to CSV, so a Blender plate can be tracked onto a Manim render.
