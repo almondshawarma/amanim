@@ -1,0 +1,277 @@
+{
+"hash": "01ikqtenht",
+"title": "Music in Desmos!",
+"created": "2026-05-31T22:04:17.725Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "c8e6b11ae9a2b6d4385397de28b29e53",
+"graph": {
+"viewport": {
+"xmin": -1.9657650416183348,
+"ymin": -14.74333336062508,
+"xmax": 18.034234958381667,
+"ymax": 22.197778167370984
+},
+"showGrid": false,
+"showXAxis": false,
+"showYAxis": false,
+"__v12ViewportLatexStash": {
+"xmin": "-1.9657650416183348",
+"xmax": "18.034234958381667",
+"ymin": "-14.74333336062508",
+"ymax": "22.197778167370984"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "folder",
+"id": "34",
+"title": "Instrument Selector"
+},
+{
+"type": "text",
+"id": "49",
+"folderId": "34",
+"text": "Pick the voice you want! Currently, the options in order are a basic sine wave, a clarinet, a bassoon, and an oboe."
+},
+{
+"type": "expression",
+"id": "40",
+"folderId": "34",
+"color": "#2d70b3",
+"latex": "S_{elector}=2",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "3",
+"step": "1"
+}
+},
+{
+"type": "folder",
+"id": "15",
+"title": "Sound",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "1",
+"folderId": "15",
+"color": "#c74440",
+"latex": "A_{2}=110",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"min": "110",
+"max": "110"
+}
+},
+{
+"type": "expression",
+"id": "35",
+"folderId": "15",
+"color": "#388c46",
+"latex": "F_{undamental}=A_{2}\\cdot2^{\\frac{2a+b}{12}}"
+},
+{
+"type": "expression",
+"id": "43",
+"folderId": "15",
+"color": "#000000",
+"latex": "\\operatorname{tone}\\left(F_{undamental}\\left(\\left[1,2...15\\right]\\right),\\left\\{S_{elector}=0:D_{efault},S_{elector}=1:C_{larinet},S_{elector}=2:B_{assoon},S_{elector}=3:O_{boe}\\right\\}\\right)"
+},
+{
+"type": "folder",
+"id": "3",
+"title": "Staff/Visuals",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "4",
+"folderId": "3",
+"color": "#000000",
+"latex": "x=\\left[0,w_{idth}\\right]\\left\\{0\\le y\\le10\\right\\}"
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "3",
+"color": "#000000",
+"latex": "y=\\left[0,1...4\\right]\\left\\{0\\le x\\le w_{idth}\\right\\}"
+},
+{
+"type": "expression",
+"id": "7",
+"folderId": "3",
+"color": "#000000",
+"latex": "y=\\left[6,7...10\\right]\\left\\{0\\le x\\le w_{idth}\\right\\}"
+},
+{
+"type": "expression",
+"id": "10",
+"folderId": "3",
+"color": "#2d70b3",
+"latex": "w_{idth}=16",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "30"
+}
+},
+{
+"type": "image",
+"id": "8",
+"folderId": "3",
+"image_url": "data:stripped",
+"name": "trebleclef",
+"center": "\\left(1.08,7.35\\right)",
+"width": "3.284",
+"height": "5.275"
+},
+{
+"type": "image",
+"id": "9",
+"folderId": "3",
+"image_url": "data:stripped",
+"name": "bassclef",
+"center": "\\left(1.65,2.17\\right)",
+"width": "2.9",
+"height": "3.49"
+},
+{
+"type": "image",
+"id": "16",
+"folderId": "3",
+"image_url": "data:stripped",
+"name": "wholenote",
+"center": "n_{ote}",
+"width": "1.656",
+"height": "1.04"
+},
+{
+"type": "image",
+"id": "23",
+"folderId": "3",
+"image_url": "data:stripped",
+"name": "natural",
+"center": "n_{ote}-\\left(1.5,0\\right)",
+"width": "0.349",
+"height": "1.403",
+"opacity": "\\left\\{b<0:0,b=0:1,b>0:0\\right\\}"
+},
+{
+"type": "image",
+"id": "25",
+"folderId": "3",
+"image_url": "data:stripped",
+"name": "sharp",
+"center": "n_{ote}-\\left(1.5,0\\right)",
+"width": "1.387",
+"height": "1.387",
+"opacity": "\\left\\{b<0:0,b=0:0,b>0:1\\right\\}"
+},
+{
+"type": "image",
+"id": "27",
+"folderId": "3",
+"image_url": "data:stripped",
+"name": "flat",
+"center": "n_{ote}-\\left(1.4,-0.25\\right)",
+"width": "0.64",
+"height": "1.38",
+"opacity": "\\left\\{b<0:1,b=0:0,b>0:0\\right\\}"
+},
+{
+"type": "folder",
+"id": "29",
+"title": "Note Selector",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "17",
+"folderId": "29",
+"color": "#c74440",
+"latex": "n_{ote}=\\left(\\frac{w_{idth}}{2},a+0.5\\right)",
+"dragMode": "Y"
+},
+{
+"type": "expression",
+"id": "20",
+"folderId": "29",
+"color": "#c74440",
+"latex": "a_{ccidental}=\\left(\\frac{w_{idth}}{2}-1.5,a+0.5+b\\right)",
+"dragMode": "Y"
+},
+{
+"type": "expression",
+"id": "18",
+"folderId": "29",
+"color": "#c74440",
+"latex": "a=0",
+"hidden": true,
+"slider": {
+"step": "0.5"
+}
+},
+{
+"type": "expression",
+"id": "21",
+"folderId": "29",
+"color": "#6042a6",
+"latex": "b=0",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "-1",
+"max": "1",
+"step": "1"
+}
+},
+{
+"type": "folder",
+"id": "39",
+"title": "Instrument Data",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "42",
+"folderId": "39",
+"color": "#6042a6",
+"latex": "D_{efault}=\\left[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0\\right]"
+},
+{
+"type": "expression",
+"id": "37",
+"folderId": "39",
+"color": "#000000",
+"latex": "C_{larinet}=[1.0,0.05,0.75,0.03,0.5,0.05,0.3,0.1,0.15,0.03,0.1,0.02,0.06,0.01,0.03]"
+},
+{
+"type": "expression",
+"id": "47",
+"folderId": "39",
+"color": "#388c46",
+"latex": "B_{assoon}=[0.24,0.64,0.88,0.76,0.06,0.5,0.24,0.08,0.12,0.06,0.04,0.08,0.04,0.02,0.01]"
+},
+{
+"type": "expression",
+"id": "50",
+"folderId": "39",
+"color": "#c74440",
+"latex": "O_{boe}=[0.65,1.0,0.65,0.55,0.45,0.38,0.28,0.22,0.18,0.14,0.10,0.08,0.06,0.04,0.03]"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

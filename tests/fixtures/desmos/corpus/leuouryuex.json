@@ -1,0 +1,119 @@
+{
+"hash": "leuouryuex",
+"title": "TNB Calc III",
+"created": "2025-09-17T22:03:09.004Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "24566a0cba121f858fafc27dd3c59369",
+"graph": {
+"viewport": {
+"xmin": -5,
+"ymin": -5,
+"zmin": -5,
+"xmax": 5,
+"ymax": 5,
+"zmax": 5
+},
+"threeDMode": true,
+"worldRotation3D": [
+-0.7290218630794265,
+0.6089385488931659,
+-0.31260352976969574,
+-0.5596568045682873,
+-0.7932174000060064,
+-0.23998003547904792,
+-0.39409565368440164,
+8.768706807436487e-13,
+0.9190694292311078
+],
+"axis3D": [
+0,
+0,
+1.000000000006847
+],
+"product": "graphing-3d",
+"__v12ViewportLatexStash": {
+"xmin": "-5",
+"xmax": "5",
+"ymin": "-5",
+"ymax": "5",
+"zmin": "-5",
+"zmax": "5"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "v=\\left(\\cos t,\\sin t,\\frac{1}{8}t\\right)",
+"parametricDomain": {
+"min": "",
+"max": "18\\pi"
+},
+"domain": {
+"min": "0",
+"max": "18\\pi"
+}
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "a=29.5",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "18\\pi"
+}
+},
+{
+"type": "expression",
+"id": "9",
+"color": "#6042a6",
+"latex": "b=a+x_{delta}"
+},
+{
+"type": "expression",
+"id": "10",
+"color": "#aaaaaa",
+"latex": "x_{delta}=0.0000000001",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.0000000001",
+"max": "1"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#c74440",
+"latex": "P=\\left(\\cos a,\\sin a,\\frac{1}{8}a\\right)"
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#388c46",
+"latex": "\\operatorname{vector}\\left(P,\\left(\\frac{\\left(\\left(\\cos\\left(b\\right),\\sin\\left(b\\right),\\frac{1}{8}\\left(b\\right)\\right)\\right)}{\\sqrt{\\left(\\cos\\left(b\\right)\\right)^{2},\\left(\\sin\\left(b\\right)\\right)^{2},\\left(\\frac{1}{8}b\\right)^{2}}}\\right)\\right)",
+"parametricDomain": {
+"min": "",
+"max": "20\\pi"
+},
+"domain": {
+"min": "0",
+"max": "20\\pi"
+}
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

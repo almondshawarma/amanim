@@ -1,0 +1,126 @@
+{
+"hash": "q2tjmnxij1",
+"title": "Understanding Polar Graphs",
+"created": "2026-07-28T15:54:30.673Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "5574dde467e1f57c9e31e9e5099654d6",
+"graph": {
+"viewport": {
+"xmin": -5.891772639837816,
+"ymin": -7.553837404169183,
+"xmax": 14.108227360162184,
+"ymax": 6.858089222206196
+},
+"__v12ViewportLatexStash": {
+"xmin": "-5.891772639837816",
+"xmax": "14.108227360162184",
+"ymin": "-7.553837404169183",
+"ymax": "6.858089222206196"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "folder",
+"id": "12",
+"title": "Polar function",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "1",
+"folderId": "12",
+"color": "#c74440",
+"latex": "r=\\ 1\\ +\\ \\cos\\theta"
+},
+{
+"type": "expression",
+"id": "3",
+"folderId": "12",
+"color": "#c74440",
+"latex": "\\left(\\left(\\left(1+\\cos\\left(t\\right)\\right)\\right)\\cos\\left(t\\right),\\ \\left(1+\\cos\\left(t\\right)\\right)\\sin\\left(t\\right)\\right)",
+"parametricDomain": {
+"min": "",
+"max": "2\\pi"
+},
+"domain": {
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "folder",
+"id": "14",
+"title": "Cartesian function",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "7",
+"folderId": "14",
+"color": "#6042a6",
+"latex": "\\left(t,1+\\cos\\left(t\\right)\\right)",
+"parametricDomain": {
+"min": "",
+"max": "a"
+},
+"domain": {
+"min": "0",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "15",
+"folderId": "14",
+"color": "#6042a6",
+"latex": "\\left(a,1+\\cos\\left(a\\right)\\right)"
+},
+{
+"type": "expression",
+"id": "11",
+"folderId": "14",
+"color": "#6042a6",
+"latex": "\\operatorname{polygon}\\left(\\left(a,0\\right),\\left(a,1+\\cos\\left(a\\right)\\right)\\right)"
+},
+{
+"type": "folder",
+"id": "13",
+"title": "Radius",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "13",
+"color": "#2d70b3",
+"latex": "P=\\left(\\left(\\left(1+\\cos\\left(a\\right)\\right)\\right)\\cos\\left(a\\right),\\ \\left(1+\\cos\\left(a\\right)\\right)\\sin\\left(a\\right)\\right)"
+},
+{
+"type": "expression",
+"id": "9",
+"folderId": "13",
+"color": "#2d70b3",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),P\\right)"
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "a=0",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "6\\pi"
+}
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

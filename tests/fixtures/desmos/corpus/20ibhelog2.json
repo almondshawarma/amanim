@@ -1,0 +1,608 @@
+{
+"hash": "20ibhelog2",
+"title": "Centripetal Acceleration Intuition",
+"created": "2026-02-04T20:40:29.351Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "837844022c02e1e8c66ae008992ea55e",
+"graph": {
+"viewport": {
+"xmin": -4.693014220449107,
+"ymin": -0.921622349424422,
+"xmax": 5.506747743062079,
+"ymax": 6.196898089587266
+},
+"__v12ViewportLatexStash": {
+"xmin": "-4.693014220449107",
+"xmax": "5.506747743062079",
+"ymin": "-0.921622349424422",
+"ymax": "6.196898089587266"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "54",
+"color": "#2d70b3",
+"latex": "r_{otation}\\ =0",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "expression",
+"id": "76",
+"color": "#000000"
+},
+{
+"type": "text",
+"id": "74",
+"text": "Turn on \"Changing Velocity to see the effects of changing Vfactor"
+},
+{
+"type": "folder",
+"id": "57",
+"title": "Changing Velocity",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "59",
+"folderId": "57",
+"color": "#c74440",
+"latex": "V_{1i}+kt_{angent}",
+"showLabel": true,
+"label": "`${k} \\overrightarrow{V_1}`",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "64",
+"folderId": "57",
+"color": "#c74440",
+"latex": "\\operatorname{polygon}\\left(V_{1i},V_{1i}+kt_{angent}\\right)"
+},
+{
+"type": "expression",
+"id": "63",
+"folderId": "57",
+"color": "#c74440",
+"latex": "V_{1fkt}=V_{2i}+kt_{angent}",
+"showLabel": true,
+"label": "`${k} \\overrightarrow{V_1}`",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "65",
+"folderId": "57",
+"color": "#c74440",
+"latex": "\\operatorname{polygon}\\left(V_{2i},V_{1fkt}\\right)"
+},
+{
+"type": "expression",
+"id": "66",
+"folderId": "57",
+"color": "#2d70b3",
+"latex": "V_{2fk}=V_{2i}+k\\left(-\\sin\\left(a+o_{ffset}\\right),\\cos\\left(a+o_{ffset}\\right)\\right)",
+"showLabel": true,
+"label": "`${k} \\overrightarrow{V_2}`",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "67",
+"folderId": "57",
+"color": "#2d70b3",
+"latex": "\\operatorname{polygon}\\left(V_{2i},V_{2fk}\\right)"
+},
+{
+"type": "expression",
+"id": "68",
+"folderId": "57",
+"color": "#6042a6",
+"latex": "\\operatorname{polygon}\\left(V_{1fkt},V_{2fk}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "69",
+"folderId": "57",
+"color": "#6042a6",
+"latex": "\\operatorname{midpoint}\\left(V_{1fkt},V_{2fk}\\right)",
+"showLabel": true,
+"label": "`${k} \\Delta V`",
+"hidden": true,
+"labelOrientation": "above_left"
+},
+{
+"type": "expression",
+"id": "71",
+"folderId": "57",
+"color": "#388c46",
+"latex": "\\left(\\cos\\left(\\frac{2a+o_{ffset}}{2}\\right),\\sin\\left(\\frac{2a+o_{ffset}}{2}\\right)\\right)",
+"showLabel": true,
+"label": "`\\frac{1}{${k}}\\Delta t`",
+"hidden": true,
+"labelOrientation": "below_left"
+},
+{
+"type": "expression",
+"id": "70",
+"folderId": "57",
+"color": "#000000",
+"latex": "\\left(-2.5\\left(r_{2}\\right)^{\\frac{1}{2}},0\\right)",
+"showLabel": true,
+"label": "`a \\approx \\frac{\\textcolor{#6042a6}{\\Delta V}}{\\textcolor{#388c46}{\\Delta t}}\\ _{\\overrightarrow{}}\\ \\ a_i \\times \\frac{\\textcolor{#6042a6}{${k}}}{\\textcolor{#388c46}{\\frac{1}{${k}}}} = a_i \\times ${k_{squared}} = a_i \\times \\textcolor{#6042a6}{\\Delta V}^2`",
+"hidden": true,
+"labelOrientation": "above"
+},
+{
+"type": "expression",
+"id": "60",
+"color": "#c74440",
+"latex": "V_{factor}=2",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"min": "1",
+"max": "4"
+}
+},
+{
+"type": "expression",
+"id": "77",
+"color": "#c74440"
+},
+{
+"type": "text",
+"id": "56",
+"text": "Turn on \"Changing Radius\" to see the effects of changing r2"
+},
+{
+"type": "folder",
+"id": "36",
+"title": "Changing Radius",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "22",
+"folderId": "36",
+"color": "#000000",
+"latex": "r_{2}\\left(\\cos\\left(t\\right),\\sin\\left(t\\right)\\right)",
+"lineStyle": "DASHED",
+"parametricDomain": {
+"min": "",
+"max": "2\\pi"
+},
+"domain": {
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "expression",
+"id": "25",
+"folderId": "36",
+"color": "#c74440",
+"latex": "V_{1ir2}=r_{2}V_{1i}",
+"showLabel": true,
+"label": "`A`",
+"hidden": true,
+"labelOrientation": "right"
+},
+{
+"type": "expression",
+"id": "26",
+"folderId": "36",
+"color": "#c74440",
+"latex": "V_{1fr2}=V_{1ir2}+t_{angent}",
+"showLabel": true,
+"label": "`\\overrightarrow{V_1}`",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "27",
+"folderId": "36",
+"color": "#c74440",
+"latex": "\\operatorname{polygon}\\left(V_{1ir2},\\ V_{1fr2}\\right)"
+},
+{
+"type": "expression",
+"id": "37",
+"folderId": "36",
+"color": "#c74440",
+"latex": "V_{1ir2t}=V_{2ir2}+t_{angent}",
+"showLabel": true,
+"label": "`\\overrightarrow{V_1}`",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "38",
+"folderId": "36",
+"color": "#c74440",
+"latex": "\\operatorname{polygon}\\left(V_{1ir2t},V_{2ir2}\\right)"
+},
+{
+"type": "expression",
+"id": "42",
+"folderId": "36",
+"color": "#388c46",
+"latex": "r_{2}\\left(\\cos t,\\sin t\\right)",
+"lineStyle": "DASHED",
+"parametricDomain": {
+"min": "a",
+"max": "a+o_{ffset}"
+},
+"domain": {
+"min": "a",
+"max": "a+o_{ffset}"
+}
+},
+{
+"type": "expression",
+"id": "44",
+"folderId": "36",
+"color": "#388c46",
+"latex": "r_{2}\\left(\\cos\\left(\\frac{2a+o_{ffset}}{2}\\right),\\sin\\left(\\frac{2a+o_{ffset}}{2}\\right)\\right)",
+"showLabel": true,
+"label": "`${r_2}\\Delta t`",
+"hidden": true,
+"labelOrientation": "left"
+},
+{
+"type": "expression",
+"id": "28",
+"folderId": "36",
+"color": "#2d70b3",
+"latex": "V_{2ir2}=r_{2}V_{2i}",
+"showLabel": true,
+"label": "`B`",
+"hidden": true,
+"labelOrientation": "above_right"
+},
+{
+"type": "expression",
+"id": "29",
+"folderId": "36",
+"color": "#2d70b3",
+"latex": "V_{2fr2}=V_{2ir2}+\\left(-\\sin\\left(a+o_{ffset}\\right),\\cos\\left(a+o_{ffset}\\right)\\right)",
+"showLabel": true,
+"label": "`\\overrightarrow{V_2}`",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "30",
+"folderId": "36",
+"color": "#2d70b3",
+"latex": "\\operatorname{polygon}\\left(V_{2ir2},\\ V_{2fr2}\\right)"
+},
+{
+"type": "expression",
+"id": "31",
+"folderId": "36",
+"color": "#6042a6",
+"latex": "\\operatorname{polygon}\\left(V_{1ir2t},V_{2fr2}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "32",
+"folderId": "36",
+"color": "#6042a6",
+"latex": "\\operatorname{midpoint}\\left(V_{1ir2t},V_{2fr2}\\right)",
+"showLabel": true,
+"label": "`\\Delta V`",
+"hidden": true,
+"labelOrientation": "above_right"
+},
+{
+"type": "expression",
+"id": "47",
+"folderId": "36",
+"color": "#388c46",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),V_{1ir2}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "48",
+"folderId": "36",
+"color": "#388c46",
+"latex": "\\operatorname{midpoint}\\left(V_{1i},V_{1ir2}\\right)",
+"showLabel": true,
+"label": "`${r_2}R`",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "50",
+"folderId": "36",
+"color": "#388c46",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),V_{2ir2}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "52",
+"folderId": "36",
+"color": "#000000",
+"latex": "\\left(2.5\\left(r_{2}\\right)^{\\frac{1}{2}},0\\right)",
+"showLabel": true,
+"label": "`a \\approx \\frac{\\textcolor{#6042a6}{\\Delta V}}{\\textcolor{#388c46}{\\Delta t}}\\ _{\\overrightarrow{}}\\ \\ a_i \\times \\frac{\\textcolor{#6042a6}{1}}{\\textcolor{#388c46}{${r_2}}} = \\frac{a_i}{\\textcolor{#388c46}{r}}`",
+"hidden": true,
+"labelOrientation": "above_right"
+},
+{
+"type": "expression",
+"id": "43",
+"folderId": "36",
+"color": "#388c46",
+"latex": "\\left(\\cos\\left(\\frac{2a+o_{ffset}}{2}\\right),\\sin\\left(\\frac{2a+o_{ffset}}{2}\\right)\\right)",
+"showLabel": true,
+"label": "`\\Delta t`",
+"hidden": true,
+"labelOrientation": "left"
+},
+{
+"type": "expression",
+"id": "24",
+"color": "#6042a6",
+"latex": "r_{2}=2",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "2",
+"max": "4"
+}
+},
+{
+"type": "text",
+"id": "81",
+"text": "For best visualization, do one at a time"
+},
+{
+"type": "folder",
+"id": "7",
+"title": "Initial Setup",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "7",
+"color": "#000000",
+"latex": "\\left(\\cos\\left(t\\right),\\sin\\left(t\\right)\\right)",
+"parametricDomain": {
+"min": "",
+"max": "2\\pi"
+},
+"domain": {
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "expression",
+"id": "18",
+"folderId": "7",
+"color": "#6042a6",
+"latex": "\\operatorname{polygon}\\left(V_{2f},V_{1ft}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1.2"
+},
+{
+"type": "expression",
+"id": "20",
+"folderId": "7",
+"color": "#6042a6",
+"latex": "\\operatorname{midpoint}\\left(V_{2f},V_{1ft}\\right)",
+"showLabel": true,
+"label": "`\\Delta V`",
+"hidden": true,
+"labelOrientation": "above_left"
+},
+{
+"type": "expression",
+"id": "41",
+"folderId": "7",
+"color": "#388c46",
+"latex": "\\left(\\cos t,\\sin t\\right)",
+"parametricDomain": {
+"min": "a",
+"max": "a+o_{ffset}"
+},
+"domain": {
+"min": "a",
+"max": "a+o_{ffset}"
+}
+},
+{
+"type": "expression",
+"id": "45",
+"folderId": "7",
+"color": "#388c46",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),V_{1i}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "46",
+"folderId": "7",
+"color": "#388c46",
+"latex": "\\operatorname{midpoint}\\left(\\left(0,0\\right),V_{1i}\\right)",
+"showLabel": true,
+"label": "`R`",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "49",
+"folderId": "7",
+"color": "#388c46",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),V_{2i}\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "1",
+"folderId": "7",
+"color": "#c74440",
+"latex": "V_{1i}=\\left(\\cos a,\\sin a\\right)",
+"showLabel": true,
+"label": "`A`",
+"hidden": true,
+"dragMode": "XY",
+"labelOrientation": "below_left"
+},
+{
+"type": "expression",
+"id": "13",
+"folderId": "7",
+"color": "#c74440",
+"latex": "V_{1f}\\ =\\ V_{1i}+t_{angent}",
+"showLabel": true,
+"label": "`\\overrightarrow{V_1}`",
+"pointOutline": true,
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "10",
+"folderId": "7",
+"color": "#c74440",
+"latex": "\\operatorname{polygon}\\left(V_{1i},V_{1f}\\right)"
+},
+{
+"type": "expression",
+"id": "35",
+"folderId": "7",
+"color": "#c74440",
+"latex": "V_{1ft}=V_{2i}+t_{angent}",
+"showLabel": true,
+"label": "`\\overrightarrow{V_1}`",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "33",
+"folderId": "7",
+"color": "#c74440",
+"latex": "\\operatorname{polygon}\\left(V_{2i},V_{1ft}\\right)"
+},
+{
+"type": "expression",
+"id": "6",
+"folderId": "7",
+"color": "#2d70b3",
+"latex": "V_{2i}=\\left(\\cos\\left(a+o_{ffset}\\right),\\sin\\left(a+o_{ffset}\\right)\\right)",
+"showLabel": true,
+"label": "`B`",
+"hidden": true,
+"dragMode": "NONE",
+"labelOrientation": "below_left"
+},
+{
+"type": "expression",
+"id": "19",
+"folderId": "7",
+"color": "#2d70b3",
+"latex": "V_{2f}=V_{2i}+\\left(-\\sin\\left(a+o_{ffset}\\right),\\cos\\left(a+o_{ffset}\\right)\\right)",
+"showLabel": true,
+"label": "`\\overrightarrow{V_2}`",
+"dragMode": "NONE",
+"__stashed_V12PointStyle": "TRIANGLE"
+},
+{
+"type": "expression",
+"id": "15",
+"folderId": "7",
+"color": "#2d70b3",
+"latex": "\\operatorname{polygon}\\left(V_{2i},V_{2f}\\right)"
+},
+{
+"type": "expression",
+"id": "82",
+"folderId": "7",
+"color": "#000000",
+"latex": "\\left(0,5\\right)",
+"showLabel": true,
+"label": "Why does `a_c = \\frac{v^2}{r}`?",
+"hidden": true
+},
+{
+"type": "folder",
+"id": "16",
+"title": "Misc. Parameters",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "2",
+"folderId": "16",
+"color": "#2d70b3",
+"latex": "a=r_{otation}",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "expression",
+"id": "8",
+"folderId": "16",
+"color": "#2d70b3",
+"latex": "k=V_{factor}",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "72",
+"folderId": "16",
+"color": "#388c46",
+"latex": "k_{squared}=k^{2}"
+},
+{
+"type": "expression",
+"id": "17",
+"folderId": "16",
+"color": "#388c46",
+"latex": "o_{ffset}=\\frac{\\pi}{4}"
+},
+{
+"type": "expression",
+"id": "34",
+"folderId": "16",
+"color": "#6042a6",
+"latex": "t_{angent}\\ =\\ \\left(-\\sin\\left(a\\right),\\cos\\left(a\\right)\\right)",
+"hidden": true
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

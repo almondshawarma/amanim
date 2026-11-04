@@ -6,7 +6,6 @@ how Desmos drew the three axes for the Laplace graph's view."""
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 from amanim import desmos
 from amanim.threed import project
@@ -124,8 +123,7 @@ def test_implicit_multiplication_and_calls():
     assert desmos.emit(desmos.parse(r"f\left(t\right)", fns), desmos.Scope(set(), {"f": ["t"]}, {"t"}))[0] == "f(t)"
     assert desmos.emit(desmos.parse(r"a\left(t\right)"), desmos.Scope(set(), {}, {"a", "t"}))[0] == "a * t"
     assert desmos.emit(desmos.parse(r"e^{-s}"), desmos.Scope(set(), {}, {"s"}))[0] == "np.exp(-s)"
-    with pytest.raises(desmos.NotTranslated):
-        desmos.parse(r"\sum_{n=1}^{10}n")
+    assert desmos.emit(desmos.parse(r"\sum_{n=1}^{10}n"), desmos.Scope(set(), {}, set()))[0].startswith("_sum(")
 
 
 ROTATIONS = {

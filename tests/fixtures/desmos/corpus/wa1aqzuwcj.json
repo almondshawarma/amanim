@@ -1,0 +1,68 @@
+{
+"hash": "wa1aqzuwcj",
+"title": "S-Plane",
+"created": "2025-11-24T19:56:42.230Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "8f28fe6d6d44061a95e2220a3e69b25e",
+"graph": {
+"viewport": {
+"xmin": -35.501655275021356,
+"ymin": -37.901922498478726,
+"xmax": 50.187236286359855,
+"ymax": 29.33381247391985
+},
+"complex": true,
+"__v12ViewportLatexStash": {
+"xmin": "-35.501655275021356",
+"xmax": "50.187236286359855",
+"ymin": "-37.901922498478726",
+"ymax": "29.33381247391985"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "e^{-st}",
+"showLabel": true,
+"parametricDomain": {
+"min": "",
+"max": "10"
+},
+"domain": {
+"min": "0",
+"max": "10"
+}
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "s=a+bi",
+"showLabel": true,
+"label": "s"
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#2d70b3",
+"latex": "a=-0.3",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#388c46",
+"latex": "b=4.4",
+"hidden": true
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

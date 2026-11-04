@@ -1,0 +1,539 @@
+{
+"hash": "5qy1jmguc7",
+"title": "(2+1)D Lorentz Boost",
+"created": "2026-09-18T13:43:43.719Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "70b71726ce4c37b58251bea36c2d1921",
+"graph": {
+"viewport": {
+"xmin": -6.6610346863047765,
+"ymin": -6.6610346863047765,
+"zmin": -6.6610346863047765,
+"xmax": 6.6610346863047765,
+"ymax": 6.6610346863047765,
+"zmax": 6.6610346863047765
+},
+"worldRotation3D": [
+-0.5226844537066326,
+-0.8074501907423687,
+-0.2735418639322666,
+0.7154027563782077,
+-0.5899357502899282,
+0.37439912753150134,
+-0.46368077167366767,
+6.683769295337447e-14,
+0.8860023374574939
+],
+"axis3D": [
+0.8074501907685153,
+0.589935750308321,
+-4.459761297234391e-13
+],
+"perspectiveDistortion": 0,
+"showPlane3D": false,
+"showAxis3D": false,
+"product": "graphing-3d",
+"threeDMode": true,
+"__v12ViewportLatexStash": {
+"xmin": "-6.6610346863047765",
+"xmax": "6.6610346863047765",
+"ymin": "-6.6610346863047765",
+"ymax": "6.6610346863047765",
+"zmin": "-6.6610346863047765",
+"zmax": "6.6610346863047765"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "text",
+"id": "76",
+"text": "Set beta (v/c) and phi (the direction of the boost in the xy-plane) below, then move the animation slider to 1 to watch the (x,y,t) grid deform under a (2+1)D Lorentz transform."
+},
+{
+"type": "folder",
+"id": "90",
+"title": "Boost Parameters"
+},
+{
+"type": "expression",
+"id": "91",
+"folderId": "90",
+"color": "#c74440",
+"latex": "\\beta=0",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "-.99999",
+"max": ".99999"
+}
+},
+{
+"type": "expression",
+"id": "92",
+"folderId": "90",
+"color": "#388c46",
+"latex": "p_{hi}=0",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "-\\pi",
+"max": "\\pi"
+}
+},
+{
+"type": "expression",
+"id": "93",
+"folderId": "90",
+"color": "#2d70b3",
+"latex": "\\gamma=\\frac{1}{\\sqrt{1-\\beta^{2}}}"
+},
+{
+"type": "folder",
+"id": "73",
+"title": "Matrix Input",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "70",
+"folderId": "73",
+"color": "#2d70b3",
+"latex": "A_{1j}=\\left[1+\\left(\\gamma-1\\right)\\cos^{2}\\left(p_{hi}\\right),\\left(\\gamma-1\\right)\\cos\\left(p_{hi}\\right)\\sin\\left(p_{hi}\\right),-\\gamma\\beta\\cos\\left(p_{hi}\\right)\\right]"
+},
+{
+"type": "expression",
+"id": "71",
+"folderId": "73",
+"color": "#388c46",
+"latex": "A_{2j}=\\left[\\left(\\gamma-1\\right)\\cos\\left(p_{hi}\\right)\\sin\\left(p_{hi}\\right),1+\\left(\\gamma-1\\right)\\sin^{2}\\left(p_{hi}\\right),-\\gamma\\beta\\sin\\left(p_{hi}\\right)\\right]"
+},
+{
+"type": "expression",
+"id": "72",
+"folderId": "73",
+"color": "#6042a6",
+"latex": "A_{3j}=\\left[-\\gamma\\beta\\cos\\left(p_{hi}\\right),-\\gamma\\beta\\sin\\left(p_{hi}\\right),\\gamma\\right]"
+},
+{
+"type": "text",
+"id": "69",
+"text": "Let this slider move to 1 in order to watch matrix A transform the coordinate plane. "
+},
+{
+"type": "expression",
+"id": "60",
+"color": "#2d70b3",
+"latex": "a_{nimation}=1",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "text",
+"id": "78",
+"text": "Open and enable the \"Functions\" folder to watch how any function gets distorted as a result of matrix A."
+},
+{
+"type": "folder",
+"id": "59",
+"title": "Functions",
+"collapsed": true
+},
+{
+"type": "text",
+"id": "82",
+"folderId": "59",
+"text": "Input any f(t), g(t), and h(t) below to see how the function (f(t),g(t),h(t)) will respond to matrix A! You can simply add, remove, or edit these like lists."
+},
+{
+"type": "expression",
+"id": "55",
+"folderId": "59",
+"color": "#388c46",
+"latex": "f\\left(t\\right)=\\left[\\sin t\\right]"
+},
+{
+"type": "expression",
+"id": "56",
+"folderId": "59",
+"color": "#6042a6",
+"latex": "g\\left(t\\right)=\\left[\\cos t-1\\right]"
+},
+{
+"type": "expression",
+"id": "57",
+"folderId": "59",
+"color": "#aaaaaa",
+"latex": "h\\left(t\\right)=\\left[t\\right]"
+},
+{
+"type": "text",
+"id": "80",
+"folderId": "59",
+"text": "\n"
+},
+{
+"type": "expression",
+"id": "50",
+"folderId": "59",
+"color": "#388c46",
+"latex": "f_{unc}=\\left(f\\left(t\\right)c_{1x}+g\\left(t\\right)c_{2x}+h\\left(t\\right)c_{3x},f\\left(t\\right)c_{1y}+g\\left(t\\right)c_{2y}+h\\left(t\\right)c_{3y},f\\left(t\\right)c_{1z}+g\\left(t\\right)c_{2z}+h\\left(t\\right)c_{3z}\\right)",
+"hidden": true,
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "58",
+"folderId": "59",
+"color": "#6042a6",
+"latex": "\\left(1-s\\right)\\left(f\\left(t\\right),g\\left(t\\right),h\\left(t\\right)\\right)+s\\left(f_{unc}\\right)",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "text",
+"id": "75",
+"text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+},
+{
+"type": "folder",
+"id": "11",
+"title": "Matrix Columns",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "13",
+"folderId": "11",
+"color": "#c74440",
+"latex": "c_{1}=\\left(c_{1x},c_{1y},c_{1z}\\right)",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "14",
+"folderId": "11",
+"color": "#2d70b3",
+"latex": "c_{2}=\\left(c_{2x},c_{2y},c_{2z}\\right)",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "15",
+"folderId": "11",
+"color": "#388c46",
+"latex": "c_{3}=\\left(c_{3x},c_{3y},c_{3z}\\right)",
+"hidden": true
+},
+{
+"type": "folder",
+"id": "12",
+"title": "Coordinate Plane",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "17",
+"folderId": "12",
+"color": "#aaaaaa",
+"latex": "(1-s)(u,L,0)+s(uc_{1}+Lc_{2})",
+"parametricDomain3Du": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": ".3"
+},
+{
+"type": "expression",
+"id": "18",
+"folderId": "12",
+"color": "#aaaaaa",
+"latex": "(1-s)(L,v,0)+s(Lc_{1}+vc_{2})",
+"parametricDomain3Du": {
+"min": "-a",
+"max": "a"
+},
+"parametricDomain3Dv": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": ".3"
+},
+{
+"type": "expression",
+"id": "19",
+"folderId": "12",
+"color": "#aaaaaa",
+"latex": "(1-s)(u,0,L)+s(uc_{1}+Lc_{3})",
+"parametricDomain3Du": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": ".3"
+},
+{
+"type": "expression",
+"id": "20",
+"folderId": "12",
+"color": "#aaaaaa",
+"latex": "(1-s)(L,0,v)+s(Lc_{1}+vc_{3})",
+"parametricDomain3Dv": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": ".3"
+},
+{
+"type": "expression",
+"id": "21",
+"folderId": "12",
+"color": "#aaaaaa",
+"latex": "(1-s)(0,u,L)+s(uc_{2}+Lc_{3})",
+"parametricDomain3Du": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": ".3"
+},
+{
+"type": "expression",
+"id": "22",
+"folderId": "12",
+"color": "#aaaaaa",
+"latex": "(1-s)(0,L,v)+s(Lc_{2}+vc_{3})",
+"parametricDomain3Dv": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": ".3"
+},
+{
+"type": "expression",
+"id": "2",
+"folderId": "12",
+"color": "#2d70b3",
+"latex": "s=a_{nimation}",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"playDirection": -1,
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "folder",
+"id": "36",
+"title": "i-hat",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "41",
+"folderId": "36",
+"color": "#6042a6",
+"latex": "c_{1x}=A_{1j}\\left[1\\right]"
+},
+{
+"type": "expression",
+"id": "42",
+"folderId": "36",
+"color": "#aaaaaa",
+"latex": "c_{1y}=A_{1j}\\left[2\\right]"
+},
+{
+"type": "expression",
+"id": "43",
+"folderId": "36",
+"color": "#c74440",
+"latex": "c_{1z}=A_{1j}\\left[3\\right]"
+},
+{
+"type": "expression",
+"id": "51",
+"folderId": "36",
+"color": "#c74440",
+"latex": "\\operatorname{vector}\\left(\\left(0,0,0\\right),c_{1}\\right)"
+},
+{
+"type": "expression",
+"id": "63",
+"folderId": "36",
+"color": "#aaaaaa",
+"latex": "\\left(1-s\\right)\\left(t,0,0\\right)+sc_{1}t",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "1",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "folder",
+"id": "38",
+"title": "j-hat",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "44",
+"folderId": "38",
+"color": "#2d70b3",
+"latex": "c_{2x}=A_{2j}\\left[1\\right]"
+},
+{
+"type": "expression",
+"id": "45",
+"folderId": "38",
+"color": "#388c46",
+"latex": "c_{2y}=A_{2j}\\left[2\\right]"
+},
+{
+"type": "expression",
+"id": "46",
+"folderId": "38",
+"color": "#6042a6",
+"latex": "c_{2z}=A_{2j}\\left[3\\right]"
+},
+{
+"type": "expression",
+"id": "52",
+"folderId": "38",
+"color": "#2d70b3",
+"latex": "\\operatorname{vector}\\left(\\left(0,0,0\\right),c_{2}\\right)"
+},
+{
+"type": "expression",
+"id": "64",
+"folderId": "38",
+"color": "#aaaaaa",
+"latex": "\\left(1-s\\right)\\left(0,t,0\\right)+sc_{2}t",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "1",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "folder",
+"id": "40",
+"title": "k-hat",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "47",
+"folderId": "40",
+"color": "#aaaaaa",
+"latex": "c_{3x}=A_{3j}\\left[1\\right]"
+},
+{
+"type": "expression",
+"id": "48",
+"folderId": "40",
+"color": "#c74440",
+"latex": "c_{3y}=A_{3j}\\left[2\\right]"
+},
+{
+"type": "expression",
+"id": "49",
+"folderId": "40",
+"color": "#2d70b3",
+"latex": "c_{3z}=A_{3j}\\left[3\\right]"
+},
+{
+"type": "expression",
+"id": "53",
+"folderId": "40",
+"color": "#388c46",
+"latex": "\\operatorname{vector}\\left(\\left(0,0,0\\right),c_{3}\\right)"
+},
+{
+"type": "expression",
+"id": "65",
+"folderId": "40",
+"color": "#aaaaaa",
+"latex": "\\left(1-s\\right)\\left(0,0,t\\right)+sc_{3}t"
+},
+{
+"type": "folder",
+"id": "24",
+"title": "Misc.",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "3",
+"folderId": "24",
+"color": "#388c46",
+"latex": "L=\\left[-a,-a+1...a\\right]"
+},
+{
+"type": "expression",
+"id": "4",
+"folderId": "24",
+"color": "#6042a6",
+"latex": "a=R_{ange}"
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "24",
+"color": "#aaaaaa",
+"latex": "R_{ange}=15"
+},
+{
+"type": "expression",
+"id": "66",
+"color": "#388c46"
+},
+{
+"type": "folder",
+"id": "94",
+"title": "Light Cone?",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "95",
+"folderId": "94",
+"color": "#fa7e19",
+"latex": "\\left(x-f\\left(0\\right)\\right)^{2}+\\left(y-g\\left(0\\right)\\right)^{2}=z^{2}"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true,
+"backmigrated": 14
+}
+}

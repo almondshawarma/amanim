@@ -1,0 +1,373 @@
+{
+"hash": "2ykmghepcn",
+"title": "Complex Parabola Take 2?",
+"created": "2026-05-17T19:36:37.421Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "1160e87abd211e5484a69d2f9a1eb2aa",
+"graph": {
+"viewport": {
+"xmin": -5.788124999999998,
+"ymin": -5.788124999999998,
+"zmin": -5.788124999999998,
+"xmax": 5.788124999999998,
+"ymax": 5.788124999999998,
+"zmax": 5.788124999999998
+},
+"worldRotation3D": [
+3.749399456654644e-33,
+-1,
+6.123233995736766e-17,
+6.123233995736766e-17,
+6.123233995736766e-17,
+1,
+-1,
+0,
+6.123233995736766e-17
+],
+"axis3D": [
+-1.0000000000145508,
+6.123233995825863e-17,
+2.1486925852669844e-30
+],
+"showPlane3D": false,
+"showNumbers3D": false,
+"product": "graphing-3d",
+"threeDMode": true,
+"__v12ViewportLatexStash": {
+"xmin": "-5.788124999999998",
+"xmax": "5.788124999999998",
+"ymin": "-5.788124999999998",
+"ymax": "5.788124999999998",
+"zmin": "-5.788124999999998",
+"zmax": "5.788124999999998"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "folder",
+"id": "9",
+"title": "Controls"
+},
+{
+"type": "expression",
+"id": "8",
+"folderId": "9",
+"color": "#388c46",
+"latex": "a=1"
+},
+{
+"type": "expression",
+"id": "11",
+"folderId": "9",
+"color": "#aaaaaa",
+"latex": "b=1"
+},
+{
+"type": "expression",
+"id": "12",
+"folderId": "9",
+"color": "#c74440",
+"latex": "c=1"
+},
+{
+"type": "expression",
+"id": "13",
+"folderId": "9",
+"color": "#2d70b3",
+"latex": "a_{ngle}=0.036",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"isPlaying": true,
+"min": "0",
+"max": "\\frac{\\pi}{2}"
+}
+},
+{
+"type": "folder",
+"id": "16",
+"title": "Derived",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "17",
+"folderId": "16",
+"color": "#aaaaaa",
+"latex": "h=-b/(2a)"
+},
+{
+"type": "expression",
+"id": "18",
+"folderId": "16",
+"color": "#c74440",
+"latex": "k=c-b^{2}/(4a)"
+},
+{
+"type": "expression",
+"id": "19",
+"folderId": "16",
+"color": "#2d70b3",
+"latex": "\\Delta=b^{2}-4ac"
+},
+{
+"type": "expression",
+"id": "20",
+"folderId": "16",
+"color": "#388c46",
+"latex": "\\beta=\\sqrt{k/a}"
+},
+{
+"type": "expression",
+"id": "21",
+"folderId": "16",
+"color": "#6042a6",
+"latex": "r_{1}=(-b+\\sqrt{\\Delta})/(2a)"
+},
+{
+"type": "expression",
+"id": "22",
+"folderId": "16",
+"color": "#aaaaaa",
+"latex": "r_{2}=(-b-\\sqrt{\\Delta})/(2a)"
+},
+{
+"type": "folder",
+"id": "24",
+"title": "Surface",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "25",
+"folderId": "24",
+"color": "#aaaaaa",
+"latex": "y=a(x-h)^{2}-az^{2}+k"
+},
+{
+"type": "expression",
+"id": "26",
+"folderId": "24",
+"color": "#aaaaaa",
+"latex": "y=0"
+},
+{
+"type": "folder",
+"id": "27",
+"title": "Parabolas",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "28",
+"folderId": "27",
+"color": "#c74440",
+"latex": "(t,\\ at^{2}+bt+c,\\ 0)",
+"parametricDomain": {
+"min": "-5",
+"max": "5"
+},
+"domain": {
+"min": "-5",
+"max": "5"
+}
+},
+{
+"type": "expression",
+"id": "29",
+"folderId": "27",
+"color": "#2d70b3",
+"latex": "(h,\\ k-at^{2},\\ t)",
+"parametricDomain": {
+"min": "-5",
+"max": "5"
+},
+"domain": {
+"min": "-5",
+"max": "5"
+}
+},
+{
+"type": "expression",
+"id": "30",
+"folderId": "27",
+"color": "#6042a6",
+"latex": "(h+t\\cos(a_{ngle}),k+at^{2}\\cos(2a_{ngle}),t\\sin(a_{ngle}))",
+"parametricDomain": {
+"min": "-5",
+"max": "5"
+},
+"domain": {
+"min": "-5",
+"max": "5"
+}
+},
+{
+"type": "folder",
+"id": "33",
+"title": "Root Path",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "50",
+"folderId": "33",
+"color": "#c74440",
+"latex": "P=[0.4,0.8,1.2,1.6,2.0,2.4]"
+},
+{
+"type": "expression",
+"id": "51",
+"folderId": "33",
+"color": "#6042a6",
+"latex": "(h+P\\cos(t),\\ aP^{2}\\cos(2t)+k,\\ P\\sin(t))",
+"parametricDomain": {
+"min": "0",
+"max": "a_{ngle}"
+},
+"lineWidth": ".3",
+"domain": {
+"min": "0",
+"max": "a_{ngle}"
+}
+},
+{
+"type": "expression",
+"id": "57",
+"folderId": "33",
+"color": "#6042a6",
+"latex": "(h-P\\cos(t),\\ aP^{2}\\cos(2t)+k,\\ -P\\sin(t))",
+"parametricDomain": {
+"min": "0",
+"max": "a_{ngle}"
+},
+"lineWidth": ".5",
+"domain": {
+"min": "0",
+"max": "a_{ngle}"
+}
+},
+{
+"type": "expression",
+"id": "52",
+"folderId": "33",
+"color": "#6042a6",
+"latex": "(h+\\beta\\cos(t),\\ k(1+\\cos(2t)),\\ \\beta\\sin(t))",
+"parametricDomain": {
+"min": "0",
+"max": "a_{ngle}"
+},
+"domain": {
+"min": "0",
+"max": "a_{ngle}"
+}
+},
+{
+"type": "expression",
+"id": "56",
+"folderId": "33",
+"color": "#6042a6",
+"latex": "(h-\\beta\\cos(t),\\ k(1+\\cos(2t)),\\ -\\beta\\sin(t))",
+"parametricDomain": {
+"min": "0",
+"max": "a_{ngle}"
+},
+"domain": {
+"min": "0",
+"max": "a_{ngle}"
+}
+},
+{
+"type": "expression",
+"id": "54",
+"folderId": "33",
+"color": "#aaaaaa",
+"latex": "A=[0,\\ \\pi/8,\\ \\pi/4,\\ 3\\pi/8,\\ \\pi/2,\\ -\\pi/8,\\ -\\pi/4,\\ -3\\pi/8,\\ -\\pi/2]"
+},
+{
+"type": "expression",
+"id": "55",
+"folderId": "33",
+"color": "#2d70b3",
+"latex": "(h+t\\cos(\\min(a_{ngle},A)),\\ at^{2}\\cos(2\\min(a_{ngle},A))+k,\\ t\\sin(\\min(a_{ngle},A)))",
+"hidden": true,
+"parametricDomain": {
+"min": "-2.5",
+"max": "2.5"
+},
+"lineWidth": ".5",
+"domain": {
+"min": "-2.5",
+"max": "2.5"
+}
+},
+{
+"type": "folder",
+"id": "37",
+"title": "Points",
+"collapsed": true
+},
+{
+"type": "text",
+"id": "44",
+"folderId": "37",
+"text": "Vertex"
+},
+{
+"type": "expression",
+"id": "38",
+"folderId": "37",
+"color": "#fa7e19",
+"latex": "(h,\\ k,\\ 0)"
+},
+{
+"type": "text",
+"id": "46",
+"folderId": "37",
+"text": "Imaginary Roots"
+},
+{
+"type": "expression",
+"id": "39",
+"folderId": "37",
+"color": "#388c46",
+"latex": "(h,\\ 0,\\ \\beta)"
+},
+{
+"type": "expression",
+"id": "40",
+"folderId": "37",
+"color": "#388c46",
+"latex": "(h,\\ 0,\\ -\\beta)"
+},
+{
+"type": "text",
+"id": "48",
+"folderId": "37",
+"text": "Real Roots"
+},
+{
+"type": "expression",
+"id": "41",
+"folderId": "37",
+"color": "#388c46",
+"latex": "(r_{1},\\ 0,\\ 0)"
+},
+{
+"type": "expression",
+"id": "42",
+"folderId": "37",
+"color": "#388c46",
+"latex": "(r_{2},\\ 0,\\ 0)"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

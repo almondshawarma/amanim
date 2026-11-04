@@ -1,0 +1,89 @@
+{
+"hash": "psr0gv12kh",
+"title": "Two Waves (beats)",
+"created": "2026-10-28T04:48:04.648Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "6edead3fc2194f39f3b48cb256e38c4d",
+"graph": {
+"viewport": {
+"xmin": 0,
+"ymin": -4.2374379390271955,
+"xmax": 14,
+"ymax": 6.2374379390271955
+},
+"__v12ViewportLatexStash": {
+"xmin": "0",
+"xmax": "14",
+"ymin": "-4.2374379390271955",
+"ymax": "6.2374379390271955"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#000000",
+"latex": "\\omega_{1}=10",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "20",
+"step": "0.1"
+}
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#000000",
+"latex": "\\omega_{2}=11",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "20",
+"step": "0.1"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#2d70b3",
+"latex": "y=\\cos\\left(\\omega_{1}x\\right)+3.5"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#388c46",
+"latex": "y=\\cos\\left(\\omega_{2}x\\right)+3.5"
+},
+{
+"type": "expression",
+"id": "5",
+"color": "#2d70b3",
+"latex": "y=\\cos\\left(\\omega_{1}x\\right)+\\cos\\left(\\omega_{2}x\\right)"
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#000000",
+"latex": "y=2\\cos\\left(\\frac{\\omega_{2}-\\omega_{1}}{2}x\\right)",
+"lineStyle": "DASHED"
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#000000",
+"latex": "y=-2\\cos\\left(\\frac{\\omega_{2}-\\omega_{1}}{2}x\\right)",
+"lineStyle": "DASHED"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true,
+"backmigrated": 14
+}
+}

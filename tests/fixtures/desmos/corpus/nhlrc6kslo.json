@@ -1,0 +1,142 @@
+{
+"hash": "nhlrc6kslo",
+"title": "spring",
+"created": "2025-09-11T02:19:22.818Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "8db6401401178a15a617a24fa393ede3",
+"graph": {
+"viewport": {
+"xmin": -6.166435537676181,
+"ymin": -6.529288376743181,
+"zmin": -6.320328955047915,
+"xmax": 6.596380087323803,
+"ymax": 6.233527248256803,
+"zmax": 6.442486669952069
+},
+"threeDMode": true,
+"worldRotation3D": [
+0.32488923094258493,
+-0.9444504168564778,
+0.049602396284884887,
+0.9336318094628622,
+0.3286539366867016,
+0.14254204383084534,
+-0.15092591552373513,
+-3.6484033615949164e-14,
+0.988545076374047
+],
+"axis3D": [
+0,
+0,
+-0.9999999999952986
+],
+"product": "graphing-3d",
+"__v12ViewportLatexStash": {
+"xmin": "-6.166435537676181",
+"xmax": "6.596380087323803",
+"ymin": "-6.529288376743181",
+"ymax": "6.233527248256803",
+"zmin": "-6.320328955047915",
+"zmax": "6.442486669952069"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "\\left(\\sin t,\\cos t,at\\right)",
+"hidden": true,
+"parametricDomain": {
+"min": "0",
+"max": "50"
+},
+"domain": {
+"min": "0",
+"max": "50"
+}
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "a=0.1327",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"min": "0",
+"max": "0.3"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "\\left(\\cos t,\\ \\sin t,\\ \\sin20t\\right)",
+"hidden": true,
+"parametricDomain": {
+"min": "",
+"max": "50"
+},
+"domain": {
+"min": "0",
+"max": "50"
+}
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "\\left(\\cos t,\\cos t,\\cos t\\right)",
+"hidden": true,
+"parametricDomain": {
+"min": "",
+"max": "50"
+},
+"domain": {
+"min": "0",
+"max": "50"
+}
+},
+{
+"type": "expression",
+"id": "5",
+"color": "#aaaaaa",
+"latex": "x^{2}+y^{2}+z^{2}=4",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "\\left(2\\sin\\left(u\\right)\\cos\\left(v\\right),2\\sin\\left(u\\right)\\sin\\left(v\\right),2\\cos\\left(u\\right)\\right)",
+"lines": true,
+"parametricDomain": {
+"min": "",
+"max": "50"
+},
+"parametricDomain3Du": {
+"min": "",
+"max": "2\\pi"
+},
+"parametricDomain3Dv": {
+"min": "\\frac{\\pi}{6}",
+"max": "\\frac{\\pi}{4}"
+},
+"domain": {
+"min": "0",
+"max": "50"
+}
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

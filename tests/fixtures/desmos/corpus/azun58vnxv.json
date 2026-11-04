@@ -1,0 +1,143 @@
+{
+"hash": "azun58vnxv",
+"title": "Complex Parabolas",
+"created": "2026-05-17T18:20:54.920Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "0499d322ac8f69e8b3bbe0fb67a3361d",
+"graph": {
+"viewport": {
+"xmin": -5,
+"ymin": -5,
+"zmin": -5,
+"xmax": 5,
+"ymax": 5,
+"zmax": 5
+},
+"worldRotation3D": [
+6.123233995736766e-17,
+-1,
+0,
+1,
+6.123233995736766e-17,
+0,
+0,
+0,
+1
+],
+"axis3D": [
+0,
+0,
+1.0000000000039573
+],
+"product": "graphing-3d",
+"threeDMode": true,
+"__v12ViewportLatexStash": {
+"xmin": "-5",
+"xmax": "5",
+"ymin": "-5",
+"ymax": "5",
+"zmin": "-5",
+"zmax": "5"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "11",
+"color": "#c74440",
+"latex": "a=1",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "12",
+"color": "#2d70b3",
+"latex": "b=1",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "13",
+"color": "#388c46",
+"latex": "c=1",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "f(x)=ax^{2}+bx+c"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "h = -b / (2a)"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "k = f(h)"
+},
+{
+"type": "expression",
+"id": "5",
+"color": "#aaaaaa",
+"latex": "\\beta=\\sqrt{\\frac{k}{a}}"
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "(t,0,f(t))",
+"parametricDomain": {
+"min": "-10",
+"max": "10"
+},
+"domain": {
+"min": "-10",
+"max": "10"
+}
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#fa7e19",
+"latex": "(h,t,k-at^{2})",
+"parametricDomain": {
+"min": "-10",
+"max": "10"
+},
+"domain": {
+"min": "-10",
+"max": "10"
+}
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#388c46",
+"latex": "(h,\\beta,0)"
+},
+{
+"type": "expression",
+"id": "9",
+"color": "#6042a6",
+"latex": "(h,-\\beta,0)"
+},
+{
+"type": "expression",
+"id": "10",
+"color": "#aaaaaa"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

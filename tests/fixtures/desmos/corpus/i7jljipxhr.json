@@ -1,0 +1,62 @@
+{
+"hash": "i7jljipxhr",
+"title": "music",
+"created": "2025-12-30T04:09:07.883Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "2309eefb5b8a4168deed4c5bdcb0ab48",
+"graph": {
+"viewport": {
+"xmin": -10,
+"ymin": -7.647761194029852,
+"xmax": 10,
+"ymax": 7.647761194029852
+},
+"__v12ViewportLatexStash": {
+"xmin": "-10",
+"xmax": "10",
+"ymin": "-7.647761194029852",
+"ymax": "7.647761194029852"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "C=\\frac{261.6256}{2}"
+},
+{
+"type": "expression",
+"id": "28",
+"color": "#388c46",
+"latex": "N_{ote}=C"
+},
+{
+"type": "expression",
+"id": "27",
+"color": "#2d70b3",
+"latex": "\\operatorname{tone}\\left(N_{ote}\\cdot2^{\\frac{a}{12}}\\right)"
+},
+{
+"type": "expression",
+"id": "30",
+"color": "#000000",
+"latex": "a=0",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "24",
+"step": "1"
+}
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

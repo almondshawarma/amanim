@@ -1,0 +1,133 @@
+{
+"hash": "hqxr1hor7h",
+"title": "Gaussian Packet",
+"created": "2026-10-28T04:44:44.331Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "6edead3fc2194f39f3b48cb256e38c4d",
+"graph": {
+"viewport": {
+"xmin": -8.08992579333791,
+"ymin": -10.584789133940145,
+"xmax": 20.68429872639171,
+"ymax": 10.944241604019634
+},
+"__v12ViewportLatexStash": {
+"xmin": "-8.08992579333791",
+"xmax": "20.68429872639171",
+"ymin": "-10.584789133940145",
+"ymax": "10.944241604019634"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#000000",
+"latex": "k_{c}=10",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "20",
+"step": "0.5"
+}
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#000000",
+"latex": "\\sigma_{k}=1.1",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.2",
+"max": "5",
+"step": "0.1"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#000000",
+"latex": "\\delta=0.15",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.01",
+"max": "0.2",
+"step": "0.01"
+}
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#000000",
+"latex": "t=0.11",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"isPlaying": true,
+"min": "0",
+"max": "2",
+"step": "0.01"
+}
+},
+{
+"type": "expression",
+"id": "5",
+"color": "#6042a6",
+"latex": "k=\\left[k_{c}-3\\sigma_{k},k_{c}-3\\sigma_{k}+\\delta...k_{c}+3\\sigma_{k}\\right]",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#6042a6",
+"latex": "A=e^{-\\frac{\\left(k-k_{c}\\right)^{2}}{2\\sigma_{k}^{2}}}",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#6042a6",
+"latex": "\\omega=\\frac{k^{2}}{2}",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#2d70b3",
+"latex": "y=\\frac{\\operatorname{total}\\left(A\\cos\\left(kx-\\omega t\\right)\\right)}{\\operatorname{total}\\left(A\\right)}"
+},
+{
+"type": "expression",
+"id": "9",
+"color": "#000000",
+"latex": "g\\left(x\\right)=\\left(1+\\sigma_{k}^{4}t^{2}\\right)^{-\\frac{1}{4}}e^{-\\frac{\\sigma_{k}^{2}\\left(x-k_{c}t\\right)^{2}}{2\\left(1+\\sigma_{k}^{4}t^{2}\\right)}}",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "10",
+"color": "#000000",
+"latex": "y=g\\left(x\\right)",
+"lineStyle": "DASHED"
+},
+{
+"type": "expression",
+"id": "11",
+"color": "#000000",
+"latex": "y=-g\\left(x\\right)",
+"lineStyle": "DASHED"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true,
+"backmigrated": 14
+}
+}

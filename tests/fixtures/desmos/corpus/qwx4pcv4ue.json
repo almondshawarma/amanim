@@ -1,0 +1,567 @@
+{
+"hash": "qwx4pcv4ue",
+"parent_hash": "rfkb93kmgh",
+"title": "2D Matrix Transform Animation",
+"created": "2026-04-10T14:31:31.006Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "17903412a047f9dab5829a2558081e83",
+"graph": {
+"viewport": {
+"xmin": -21,
+"ymin": -16,
+"xmax": 21,
+"ymax": 16
+},
+"showGrid": false,
+"showXAxis": false,
+"showYAxis": false,
+"xAxisMinorSubdivisions": 1,
+"yAxisMinorSubdivisions": 1,
+"xAxisNumbers": false,
+"yAxisNumbers": false,
+"polarNumbers": false,
+"squareAxes": false,
+"__v12ViewportLatexStash": {
+"xmin": "-21",
+"xmax": "21",
+"ymin": "-16",
+"ymax": "16"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "text",
+"id": "68",
+"text": "Let this slider move to 1 in order to watch matrix A transform the coordinate plane. You can move the two basis vectors, i and j, to set A to whatever you want!"
+},
+{
+"type": "expression",
+"id": "67",
+"color": "#c74440",
+"latex": "a_{nimation}=0",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"playDirection": -1,
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "text",
+"id": "100",
+"text": "Enable the \"Eigenstuff\" folder below to see the eigenvectors of matrix A. Watch how as the transformation occurs, they are simply scaled (by the eigenvalues), but not distorted."
+},
+{
+"type": "folder",
+"id": "70",
+"title": "Eigenstuff",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "74",
+"folderId": "70",
+"color": "#c74440",
+"latex": "T=u_{x}+v_{y}"
+},
+{
+"type": "expression",
+"id": "75",
+"folderId": "70",
+"color": "#2d70b3",
+"latex": "D=u_{x}v_{y}-u_{y}v_{x}"
+},
+{
+"type": "expression",
+"id": "76",
+"folderId": "70",
+"color": "#388c46",
+"latex": "d_{isc}=T^{2}-4D"
+},
+{
+"type": "expression",
+"id": "71",
+"folderId": "70",
+"color": "#388c46",
+"latex": "\\lambda_{1}=\\frac{\\left(T+\\sqrt{d_{isc}}\\right)}{2}"
+},
+{
+"type": "expression",
+"id": "78",
+"folderId": "70",
+"color": "#000000",
+"latex": "\\lambda_{2}=\\frac{\\left(T-\\sqrt{d_{isc}}\\right)}{2}"
+},
+{
+"type": "expression",
+"id": "79",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "V_{1}=\\left(v_{x},\\lambda_{1}-u_{x}\\right)",
+"showLabel": true,
+"label": "`\\vec{V_1}= <${v_x},${V_1y}>`",
+"dragMode": "NONE"
+},
+{
+"type": "expression",
+"id": "90",
+"folderId": "70",
+"color": "#2d70b3",
+"latex": "V_{1y}=\\lambda_{1}-u_{x}"
+},
+{
+"type": "expression",
+"id": "92",
+"folderId": "70",
+"color": "#c74440",
+"latex": "V_{1Ax}=\\lambda_{1}v_{x}"
+},
+{
+"type": "expression",
+"id": "93",
+"folderId": "70",
+"color": "#2d70b3",
+"latex": "V_{1Ay}=\\lambda_{1}\\left(\\lambda_{1}-u_{x}\\right)"
+},
+{
+"type": "expression",
+"id": "82",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "V_{1f}=\\lambda_{1}V_{1}",
+"showLabel": true,
+"label": "`A\\vec{V_1}= <${V_1Ax},${V_1Ay}>`"
+},
+{
+"type": "expression",
+"id": "85",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "\\left(1-s\\right)tV_{1}+s\\left(tV_{1f}\\right)",
+"parametricDomain": {
+"min": "0",
+"max": ""
+},
+"lineWidth": "5",
+"domain": {
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "expression",
+"id": "87",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "tV_{1}",
+"lineStyle": "DASHED",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "1",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "81",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "V_{2}=\\left(v_{x},\\lambda_{2}-u_{x}\\right)",
+"showLabel": true,
+"label": "`\\vec{V_2}= <${v_x},${V_2y}>`",
+"dragMode": "NONE"
+},
+{
+"type": "expression",
+"id": "91",
+"folderId": "70",
+"color": "#388c46",
+"latex": "V_{2y}=\\lambda_{1}+u_{x}"
+},
+{
+"type": "expression",
+"id": "94",
+"folderId": "70",
+"color": "#388c46",
+"latex": "V_{2Ax}=\\lambda_{2}v_{x}"
+},
+{
+"type": "expression",
+"id": "95",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "V_{2Ay}=\\lambda_{2}\\left(\\lambda_{2}-u_{x}\\right)"
+},
+{
+"type": "expression",
+"id": "83",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "V_{2f}=\\lambda_{2}V_{2}",
+"showLabel": true,
+"label": "`A\\vec{V_2}= <${V_2Ax},${V_2Ay}>`"
+},
+{
+"type": "expression",
+"id": "86",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "\\left(1-s\\right)tV_{2}+s\\left(tV_{2f}\\right)",
+"lineWidth": "5"
+},
+{
+"type": "expression",
+"id": "88",
+"folderId": "70",
+"color": "#6042a6",
+"latex": "tV_{2}",
+"lineStyle": "DASHED",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "1",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "text",
+"id": "97",
+"text": "Open and enable the \"Functions\" folder to watch how any function gets distorted as a result of matrix A."
+},
+{
+"type": "folder",
+"id": "55",
+"title": "Functions",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "text",
+"id": "56",
+"folderId": "55",
+"text": "Input any f(t) and g(t) below to see how the function (f(t),g(t)) will respond to matrix A! You can simply add, remove, or edit these like lists."
+},
+{
+"type": "expression",
+"id": "49",
+"folderId": "55",
+"color": "#388c46",
+"latex": "f\\left(t\\right)=\\left[\\sin t,t\\right]",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "50",
+"folderId": "55",
+"color": "#6042a6",
+"latex": "g\\left(t\\right)=\\left[\\cos t,e^{t}\\right]",
+"hidden": true
+},
+{
+"type": "text",
+"id": "102",
+"folderId": "55",
+"text": "\n"
+},
+{
+"type": "expression",
+"id": "48",
+"folderId": "55",
+"color": "#388c46",
+"latex": "f_{unc}=(u_{x}f(t)+v_{x}g(t),\\ u_{y}f(t)+v_{y}g(t))",
+"hidden": true,
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "63",
+"folderId": "55",
+"color": "#388c46",
+"latex": "\\left(1-s\\right)\\left(f\\left(t\\right),g\\left(t\\right)\\right)+s\\left(f_{unc}\\right)",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "4",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "text",
+"id": "54",
+"text": "Change this value to alter the number of lines in the coordinate plane."
+},
+{
+"type": "expression",
+"id": "53",
+"color": "#c74440",
+"latex": "R_{ange}=15",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "100",
+"step": "1"
+}
+},
+{
+"type": "text",
+"id": "96",
+"text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+},
+{
+"type": "folder",
+"id": "15",
+"title": "Coordinate Plane Setup",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "13",
+"folderId": "15",
+"color": "#000000",
+"latex": "\\left(1-s\\right)\\left(t,L\\right)+s(Lv_{x}+tu_{x},Lv_{y}+tu_{y})",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "1",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "58",
+"folderId": "15",
+"color": "#000000",
+"latex": "\\left(1-s\\right)\\left(t,0\\right)+s\\left(tu_{x},tu_{y}\\right)",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "3",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "2",
+"folderId": "15",
+"color": "#2d70b3",
+"latex": "L=\\left[-a,-a+1...a\\right]"
+},
+{
+"type": "expression",
+"id": "14",
+"folderId": "15",
+"color": "#000000",
+"latex": "\\left(1-s\\right)\\left(L,t\\right)+s(Lu_{x}+tv_{x},Lu_{y}+tv_{y})",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "1",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "59",
+"folderId": "15",
+"color": "#000000",
+"latex": "\\left(1-s\\right)\\left(0,t\\right)+s(tv_{x},tv_{y})",
+"parametricDomain": {
+"min": "-a",
+"max": "a"
+},
+"lineWidth": "3",
+"domain": {
+"min": "-a",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"folderId": "15",
+"color": "#388c46",
+"latex": "a=R_{ange}",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 400,
+"min": "0",
+"max": "100",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "62",
+"folderId": "15",
+"color": "#388c46",
+"latex": "s=a_{nimation}",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"loopMode": "PLAY_ONCE",
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "folder",
+"id": "24",
+"title": "Matrix Label",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "40",
+"folderId": "24",
+"color": "#000000",
+"latex": "\\left(m_{x},m_{y}\\right)",
+"showLabel": true,
+"label": "`A = \\binom{\\textcolor{#c74440}{${u_x}}\\textcolor{#2d70b3}{{\\ \\ ${v_x}}}}{\\textcolor{#c74440}{${u_y}\\ }\\textcolor{#2d70b3}{\\ ${v_y}}}`",
+"labelOrientation": "right"
+},
+{
+"type": "expression",
+"id": "22",
+"folderId": "24",
+"color": "#6042a6",
+"latex": "m_{y}=8",
+"hidden": true,
+"slider": {
+"max": "17.7"
+}
+},
+{
+"type": "expression",
+"id": "21",
+"folderId": "24",
+"color": "#388c46",
+"latex": "m_{x}=-9",
+"hidden": true
+},
+{
+"type": "folder",
+"id": "16",
+"title": "Basis Vectors",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "7",
+"folderId": "16",
+"color": "#c74440",
+"latex": "\\left(u_{x},u_{y}\\right)",
+"showLabel": true,
+"label": "`\\hat{i}= <${u_x},${u_y}>`",
+"labelOrientation": "below",
+"labelSize": ".8",
+"pointSize": "4",
+"movablePointSize": "4"
+},
+{
+"type": "expression",
+"id": "17",
+"folderId": "16",
+"color": "#c74440",
+"latex": "(tu_{x},tu_{y})",
+"fill": false
+},
+{
+"type": "expression",
+"id": "8",
+"folderId": "16",
+"color": "#388c46",
+"latex": "u_{x}=-2",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "9",
+"folderId": "16",
+"color": "#6042a6",
+"latex": "u_{y}=-5",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "10",
+"folderId": "16",
+"color": "#2d70b3",
+"latex": "\\left(v_{x},v_{y}\\right)",
+"showLabel": true,
+"label": "`\\hat{j}= <${v_x},${v_y}>`",
+"labelOrientation": "left",
+"labelSize": ".8",
+"pointSize": "4",
+"movablePointSize": "4"
+},
+{
+"type": "expression",
+"id": "18",
+"folderId": "16",
+"color": "#2d70b3",
+"latex": "(tv_{x},tv_{y})"
+},
+{
+"type": "expression",
+"id": "11",
+"folderId": "16",
+"color": "#c74440",
+"latex": "v_{x}=1",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "12",
+"folderId": "16",
+"color": "#2d70b3",
+"latex": "v_{y}=4",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "84",
+"color": "#c74440"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

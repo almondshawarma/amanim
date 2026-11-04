@@ -1,0 +1,218 @@
+{
+"hash": "mxcw5x1miy",
+"title": "Mathieu Stability Chart",
+"created": "2026-06-22T18:55:49.981Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "4271c512f66265165381b390152a047c",
+"graph": {
+"viewport": {
+"xmin": -0.47408262796814293,
+"ymin": -1.1503627891584292,
+"xmax": 3.188772242807183,
+"ymax": 1.6683380490012771
+},
+"__v12ViewportLatexStash": {
+"xmin": "-0.47408262796814293",
+"xmax": "3.188772242807183",
+"ymin": "-1.1503627891584292",
+"ymax": "1.6683380490012771"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "q=\\frac{4QV}{m\\Omega^{2}r_{0}^{2}}",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "a=\\frac{8QU}{m\\Omega^{2}r_{0}^{2}}",
+"hidden": true
+},
+{
+"type": "folder",
+"id": "26",
+"title": "Parameters",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "28",
+"folderId": "26",
+"color": "#c74440",
+"latex": "U=0",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "-5",
+"max": "5",
+"step": "0.1"
+}
+},
+{
+"type": "expression",
+"id": "32",
+"folderId": "26",
+"color": "#000000",
+"latex": "V=40",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "80",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "41",
+"folderId": "26",
+"color": "#000000",
+"latex": "n=1",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "3",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "27",
+"folderId": "26",
+"color": "#000000",
+"latex": "Q=n\\cdot1.6\\cdot10^{-19}"
+},
+{
+"type": "expression",
+"id": "43",
+"folderId": "26",
+"color": "#000000",
+"latex": "A=38",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "20",
+"max": "40",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "29",
+"folderId": "26",
+"color": "#2d70b3",
+"latex": "m=A\\cdot1.66054\\cdot10^{-27}"
+},
+{
+"type": "expression",
+"id": "44",
+"folderId": "26",
+"color": "#000000",
+"latex": "f=1",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.5",
+"max": "1.5",
+"step": "0.05"
+}
+},
+{
+"type": "expression",
+"id": "30",
+"folderId": "26",
+"color": "#388c46",
+"latex": "\\Omega=2\\pi f\\cdot10^{6}"
+},
+{
+"type": "expression",
+"id": "31",
+"folderId": "26",
+"color": "#6042a6",
+"latex": "r_{0}=0.006",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.003",
+"max": "0.015",
+"step": "0.001"
+}
+},
+{
+"type": "folder",
+"id": "6",
+"title": "Boundary Curves",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "8",
+"folderId": "6",
+"color": "#6042a6",
+"latex": "a_{0}\\left(q\\right)=-\\frac{q^{2}}{2}+\\frac{7q^{4}}{128}\\left\\{0\\le q\\le1.2\\right\\}"
+},
+{
+"type": "expression",
+"id": "9",
+"folderId": "6",
+"color": "#000000",
+"latex": "b_{1}\\left(q\\right)=1-q-\\frac{q^{2}}{8}+\\frac{q^{3}}{64}\\left\\{0\\le q\\le1.2\\right\\}"
+},
+{
+"type": "expression",
+"id": "10",
+"folderId": "6",
+"color": "#c74440",
+"latex": "a_{1}\\left(q\\right)=1+q-\\frac{q^{2}}{8}-\\frac{q^{3}}{64}\\left\\{0\\le q\\le1.2\\right\\}"
+},
+{
+"type": "expression",
+"id": "11",
+"folderId": "6",
+"color": "#2d70b3",
+"latex": "b_{2}\\left(q\\right)=4-\\frac{q^{2}}{12}\\left\\{0\\le q\\le1.2\\right\\}"
+},
+{
+"type": "expression",
+"id": "12",
+"folderId": "6",
+"color": "#388c46",
+"latex": "a_{2}\\left(q\\right)=4+\\frac{5q^{2}}{12}\\left\\{0\\le q\\le1.2\\right\\}"
+},
+{
+"type": "folder",
+"id": "14",
+"title": "Shading",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "16",
+"folderId": "14",
+"color": "#c74440",
+"latex": "a_{0}\\left(x\\right)<y<b_{1}\\left(x\\right)\\left\\{0\\le x\\le1.2\\right\\}"
+},
+{
+"type": "expression",
+"id": "40",
+"color": "#388c46",
+"latex": "P=\\left(q,a\\right)",
+"colorLatex": "\\left\\{a_{0}\\left(q\\right)<a<b_{1}\\left(q\\right):\\operatorname{rgb}\\left(0,180,0\\right),\\operatorname{rgb}\\left(200,0,0\\right)\\right\\}",
+"pointSize": "9",
+"lineWidth": "2.5"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

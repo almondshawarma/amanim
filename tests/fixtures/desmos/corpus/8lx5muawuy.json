@@ -1,0 +1,105 @@
+{
+"hash": "8lx5muawuy",
+"title": "Chladni Test",
+"created": "2026-06-23T04:26:09.593Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "2017b56e8d2ef3da809374f16f7b870b",
+"graph": {
+"viewport": {
+"xmin": -2.763675814798181,
+"ymin": -2.763675814798181,
+"zmin": -2.763675814798181,
+"xmax": 2.763675814798181,
+"ymax": 2.763675814798181,
+"zmax": 2.763675814798181
+},
+"worldRotation3D": [
+-0.4823852213167325,
+-0.8735757840813578,
+-0.06457435808332311,
+0.8658522981807173,
+-0.4866881439553112,
+0.1159070673795778,
+-0.1326811817493631,
+7.952280499066258e-14,
+0.9911587683159688
+],
+"axis3D": [
+0.8735757840969257,
+0.4866881439644441,
+3.9361769555022564e-13
+],
+"product": "graphing-3d",
+"threeDMode": true,
+"__v12ViewportLatexStash": {
+"xmin": "-2.763675814798181",
+"xmax": "2.763675814798181",
+"ymin": "-2.763675814798181",
+"ymax": "2.763675814798181",
+"zmin": "-2.763675814798181",
+"zmax": "2.763675814798181"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "m=3",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "10",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "113",
+"color": "#2d70b3",
+"latex": "n=5",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "10",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "114",
+"color": "#388c46",
+"latex": "l=.5",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"min": "-1",
+"max": "1"
+}
+},
+{
+"type": "expression",
+"id": "115",
+"color": "#6042a6",
+"latex": "U\\left(x,y\\right)=\\sin\\left(m\\pi x\\right)\\sin\\left(m\\pi y\\right)+l\\sin\\left(n\\pi x\\right)\\sin\\left(m\\pi y\\right)",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "116",
+"color": "#aaaaaa",
+"latex": "\\left(u,v,U\\left(u,v\\right)\\right)"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

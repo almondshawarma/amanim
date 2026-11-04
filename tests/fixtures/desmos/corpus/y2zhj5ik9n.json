@@ -1,0 +1,114 @@
+{
+"hash": "y2zhj5ik9n",
+"title": "Defining a Line with Vectors",
+"created": "2026-02-05T02:10:50.124Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "d788f14f1428a8f31a99d3d717247ce1",
+"graph": {
+"viewport": {
+"xmin": -1.8982453929083816,
+"ymin": -2.04269017449447,
+"xmax": 10.65065600700844,
+"ymax": 7.554409940904606
+},
+"__v12ViewportLatexStash": {
+"xmin": "-1.8982453929083816",
+"xmax": "10.65065600700844",
+"ymin": "-2.04269017449447",
+"ymax": "7.554409940904606"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "A=\\left(1,5\\right)",
+"showLabel": true,
+"label": "`\\overrightarrow{A}`"
+},
+{
+"type": "expression",
+"id": "9",
+"color": "#c74440",
+"latex": "A+t\\left(\\left(0,0\\right)-A\\right)"
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "B=\\left(4.83,0.06\\right)",
+"showLabel": true,
+"label": "`\\overrightarrow{B}`"
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#2d70b3",
+"latex": "B+t\\left(\\left(0,0\\right)-B\\right)"
+},
+{
+"type": "expression",
+"id": "32",
+"color": "#6042a6",
+"latex": "P+t\\left(-P\\right)"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#6042a6",
+"latex": "P=A+s\\left(B-A\\right)",
+"showLabel": true,
+"label": "`P`",
+"parametricDomain": {
+"min": "",
+"max": "1"
+},
+"domain": {
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "expression",
+"id": "11",
+"color": "#6042a6",
+"latex": "A+t\\left(B-A\\right)",
+"fill": false,
+"lines": true,
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "s=0.465",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"min": "0",
+"max": "1"
+}
+},
+{
+"type": "expression",
+"id": "13",
+"color": "#6042a6"
+},
+{
+"type": "expression",
+"id": "14",
+"color": "#000000"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

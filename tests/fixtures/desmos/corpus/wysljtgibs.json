@@ -1,0 +1,213 @@
+{
+"hash": "wysljtgibs",
+"parent_hash": "sceaskk9tz",
+"title": "Harmonic Series",
+"created": "2025-11-05T00:40:21.651Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "ae83659581597129fb83e57adcdefde6",
+"graph": {
+"viewport": {
+"xmin": -1.7349168278819986,
+"ymin": -3.283919815124564,
+"xmax": 5.78778473646107,
+"ymax": 2.914632749372404
+},
+"__v12ViewportLatexStash": {
+"xmin": "-1.7349168278819986",
+"xmax": "5.78778473646107",
+"ymin": "-3.283919815124564",
+"ymax": "2.914632749372404"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "folder",
+"id": "6",
+"title": "Fundamental",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "1",
+"folderId": "6",
+"color": "#000000",
+"latex": "a\\sin\\left(x\\right)\\left\\{0<x<\\pi\\right\\}"
+},
+{
+"type": "expression",
+"id": "7",
+"folderId": "6",
+"color": "#000000",
+"latex": "\\left(0,0\\right)"
+},
+{
+"type": "expression",
+"id": "8",
+"folderId": "6",
+"color": "#000000",
+"latex": "\\left(\\pi,0\\right)"
+},
+{
+"type": "expression",
+"id": "19",
+"folderId": "6",
+"color": "#000000",
+"latex": "\\operatorname{tone}\\left(F_{undamentalPitch}\\right)"
+},
+{
+"type": "folder",
+"id": "9",
+"title": "2nd overtone (octave)",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "3",
+"folderId": "9",
+"color": "#2d70b3",
+"latex": "a\\sin\\left(2x\\right)\\left\\{0<x<\\pi\\right\\}"
+},
+{
+"type": "expression",
+"id": "10",
+"folderId": "9",
+"color": "#2d70b3",
+"latex": "\\left(\\frac{\\pi}{2},0\\right)",
+"showLabel": true,
+"label": "Node"
+},
+{
+"type": "expression",
+"id": "24",
+"folderId": "9",
+"color": "#6042a6",
+"latex": "\\operatorname{tone}\\left(2F_{undamentalPitch}\\right)"
+},
+{
+"type": "folder",
+"id": "11",
+"title": "3rd overtone (fifth)",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "4",
+"folderId": "11",
+"color": "#c74440",
+"latex": "a\\sin\\left(3x\\right)\\left\\{0<x<\\pi\\right\\}"
+},
+{
+"type": "expression",
+"id": "12",
+"folderId": "11",
+"color": "#c74440",
+"latex": "\\left(\\frac{\\pi}{3},0\\right)",
+"showLabel": true,
+"label": "Node"
+},
+{
+"type": "expression",
+"id": "13",
+"folderId": "11",
+"color": "#c74440",
+"latex": "\\left(\\frac{2\\pi}{3},0\\right)",
+"showLabel": true,
+"label": "Node"
+},
+{
+"type": "expression",
+"id": "25",
+"folderId": "11",
+"color": "#000000",
+"latex": "\\operatorname{tone}\\left(3F_{undamentalPitch}\\right)"
+},
+{
+"type": "folder",
+"id": "15",
+"title": "4th overtone (fourth)",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "15",
+"color": "#388c46",
+"latex": "a\\sin\\left(4x\\right)\\left\\{0<x<\\pi\\right\\}"
+},
+{
+"type": "expression",
+"id": "16",
+"folderId": "15",
+"color": "#388c46",
+"latex": "\\left(\\frac{\\pi}{4},0\\right)",
+"showLabel": true,
+"label": "Node"
+},
+{
+"type": "expression",
+"id": "17",
+"folderId": "15",
+"color": "#388c46",
+"latex": "\\left(\\frac{2\\pi}{4},0\\right)",
+"showLabel": true,
+"label": "Node"
+},
+{
+"type": "expression",
+"id": "18",
+"folderId": "15",
+"color": "#388c46",
+"latex": "\\left(\\frac{3\\pi}{4},0\\right)",
+"showLabel": true,
+"label": "Node"
+},
+{
+"type": "expression",
+"id": "26",
+"folderId": "15",
+"color": "#c74440",
+"latex": "\\operatorname{tone}\\left(4F_{undamentalPitch}\\right)"
+},
+{
+"type": "folder",
+"id": "23",
+"title": "Misc.",
+"hidden": true,
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "2",
+"folderId": "23",
+"color": "#2d70b3",
+"latex": "a=1",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 800,
+"min": "-1",
+"max": "1"
+}
+},
+{
+"type": "expression",
+"id": "22",
+"folderId": "23",
+"color": "#388c46",
+"latex": "F_{undamentalPitch}=\\frac{261.6256}{2}",
+"hidden": true,
+"slider": {
+"hardMax": true,
+"max": "880"
+}
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

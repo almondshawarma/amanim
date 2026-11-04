@@ -1,0 +1,598 @@
+{
+"hash": "crzgowt3nj",
+"title": "Constructing the Unit Circle",
+"created": "2026-05-23T22:49:47.150Z",
+"product": "notebook",
+"state": {
+"version": 1,
+"cells": {
+"0": {
+"id": "0",
+"type": "graph-cell",
+"calculatorState": {
+"version": 11,
+"randomSeed": "f59254bf9f8a065308829bf04da7b2cd",
+"graph": {
+"viewport": {
+"xmin": -10,
+"ymin": -4.998713453694402,
+"xmax": 10,
+"ymax": 4.998713453694402
+},
+"__v12ViewportLatexStash": {
+"xmin": "-10",
+"xmax": "10",
+"ymin": "-4.998713453694402",
+"ymax": "4.998713453694402"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#6042a6",
+"latex": "r\\left(\\cos\\left(t\\right),\\sin\\left(t\\right)\\right)",
+"parametricDomain": {
+"min": "",
+"max": "a"
+},
+"domain": {
+"min": "0",
+"max": "a"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "a=0",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "2\\pi"
+},
+"connectToNotebook": true,
+"notebookTokenLatex": "\\token{03560424381}"
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "r=1",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "5"
+},
+"connectToNotebook": true,
+"notebookTokenLatex": "\\token{03560424382}"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "r\\left(\\cos\\left(a\\right),\\sin\\left(a\\right)\\right)",
+"showLabel": true,
+"label": "`(\\textcolor{#c74440}{${x_pos}},\\textcolor{#2d70b3}{${y_pos}})`"
+},
+{
+"type": "expression",
+"id": "5",
+"color": "#c74440",
+"latex": "x=\\cos\\left(a\\right)",
+"lineStyle": "DASHED"
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#2d70b3",
+"latex": "y=\\sin\\left(a\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "2.5"
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#388c46",
+"latex": "t_{heta}=a",
+"connectToNotebook": true,
+"notebookTokenLatex": "\\token{03560424383}"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+},
+"1": {
+"id": "1",
+"type": "graph-cell",
+"calculatorState": {
+"version": 11,
+"randomSeed": "245580805b4905ba2f2da23ff3292fc0",
+"graph": {
+"viewport": {
+"xmin": -5,
+"ymin": -10,
+"xmax": 10,
+"ymax": 10
+},
+"squareAxes": false,
+"__v12ViewportLatexStash": {
+"xmin": "-5",
+"xmax": "10",
+"ymin": "-10",
+"ymax": "10"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "y=r\\cos x\\left\\{0\\le x\\le a\\right\\}"
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#c74440",
+"latex": "\\left(a,r\\cos\\left(a\\right)\\right)",
+"showLabel": true,
+"label": "`cos(\\theta)=${x_pos}`",
+"labelOrientation": "above",
+"pointSize": "5",
+"movablePointSize": "5"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#c74440",
+"latex": "y=\\cos a",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#c74440",
+"latex": "x_{pos}=\\cos a",
+"connectToNotebook": true,
+"notebookTokenLatex": "\\token{03560424384}"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+},
+"2": {
+"id": "2",
+"type": "graph-cell",
+"calculatorState": {
+"version": 11,
+"randomSeed": "e1a4611f51693176ca51037742046d55",
+"graph": {
+"viewport": {
+"xmin": -10,
+"ymin": -5,
+"xmax": 10,
+"ymax": 10
+},
+"squareAxes": false,
+"__v12ViewportLatexStash": {
+"xmin": "-10",
+"xmax": "10",
+"ymin": "-5",
+"ymax": "10"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#2d70b3",
+"latex": "x=r\\sin y\\left\\{0\\le y\\le a\\right\\}"
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "\\left(r\\sin\\left(a\\right),a\\right)",
+"showLabel": true,
+"label": "`sin(\\theta)=${y_pos}`",
+"dragMode": "NONE",
+"labelOrientation": "right"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#2d70b3",
+"latex": "y_{pos}=\\sin\\left(a\\right)",
+"connectToNotebook": true,
+"notebookTokenLatex": "\\token{03560424385}"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#2d70b3",
+"latex": "x=\\sin\\left(a\\right)",
+"lineStyle": "DASHED",
+"lineWidth": "1"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+},
+"3": {
+"id": "3",
+"type": "graph-cell",
+"calculatorState": {
+"version": 11,
+"randomSeed": "970e6c88dbcea821d84789df935fa2b5",
+"graph": {
+"viewport": {
+"xmin": -2,
+"ymin": -0.9993735907552967,
+"xmax": 2,
+"ymax": 0.9993735907552967
+},
+"__v12ViewportLatexStash": {
+"xmin": "-2",
+"xmax": "2",
+"ymin": "-0.9993735907552967",
+"ymax": "0.9993735907552967"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "folder",
+"id": "6",
+"title": "Cirlce",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "1",
+"folderId": "6",
+"color": "#6042a6",
+"latex": "\\left(\\cos t,\\sin t\\right)",
+"parametricDomain": {
+"min": "",
+"max": "2\\pi"
+},
+"domain": {
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"folderId": "6",
+"color": "#000000",
+"latex": "\\left(\\cos\\left(L\\right),\\sin\\left(L\\right)\\right)",
+"showLabel": true,
+"lines": false,
+"labelSize": "1",
+"clickableInfo": {
+"enabled": true
+}
+},
+{
+"type": "expression",
+"id": "2",
+"folderId": "6",
+"color": "#2d70b3",
+"latex": "L=\\left[\\frac{\\pi}{6},\\frac{\\pi}{3}...,2\\pi\\right]"
+},
+{
+"type": "folder",
+"id": "7",
+"title": "Theta"
+},
+{
+"type": "expression",
+"id": "4",
+"folderId": "7",
+"color": "#6042a6",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),\\left(\\cos\\left(\\frac{\\pi}{6}\\right),\\sin\\left(\\frac{\\pi}{6}\\right)\\right)\\right)",
+"lineStyle": "DASHED"
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "7",
+"color": "#6042a6",
+"latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),\\left(\\cos\\left(0\\right),\\sin\\left(0\\right)\\right)\\right)",
+"lineStyle": "DASHED"
+},
+{
+"type": "expression",
+"id": "10",
+"folderId": "7",
+"color": "#000000",
+"latex": "\\frac{1}{3}\\left(\\cos t,\\sin t\\right)",
+"parametricDomain": {
+"min": "",
+"max": "\\frac{\\pi}{6}"
+},
+"domain": {
+"min": "0",
+"max": "\\frac{\\pi}{6}"
+}
+},
+{
+"type": "expression",
+"id": "11",
+"folderId": "7",
+"color": "#000000",
+"latex": "\\frac{3}{5}\\left(\\cos\\left(\\frac{\\pi}{12}\\right),\\sin\\left(\\frac{\\pi}{12}\\right)\\right)",
+"showLabel": true,
+"label": "`\\theta=\\frac{\\pi}{6}`",
+"hidden": true,
+"labelSize": ".8"
+},
+{
+"type": "expression",
+"id": "9",
+"color": "#2d70b3"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}
+},
+"doc": {
+"type": "doc",
+"content": [
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "paragraph",
+"content": [
+{
+"type": "text",
+"text": "Here we have the two fundamental sinusoidal/wave functions: "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\cos\\left(\\theta\\right)"
+}
+},
+{
+"type": "text",
+"text": "and "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\sin\\left(\\theta\\right)"
+}
+},
+{
+"type": "text",
+"text": ". Adjust "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\theta"
+}
+},
+{
+"type": "text",
+"text": " and watch how the functions move. Currently, "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\theta=\\token{03560424383}"
+}
+},
+{
+"type": "text",
+"text": ". Grab and move the red dot."
+}
+]
+}
+]
+}
+]
+},
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "graph-cell",
+"attrs": {
+"id": "1"
+}
+}
+]
+},
+{
+"type": "column",
+"content": [
+{
+"type": "graph-cell",
+"attrs": {
+"id": "2"
+}
+}
+]
+}
+]
+},
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "paragraph",
+"content": [
+{
+"type": "text",
+"text": "Now, say kind of want to combine these. Lets just pick some point, "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\left(x,y\\right)"
+}
+},
+{
+"type": "text",
+"text": ", where "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "x"
+}
+},
+{
+"type": "text",
+"text": " is "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\cos\\left(\\theta\\right)"
+}
+},
+{
+"type": "text",
+"text": ", and y is "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\sin\\left(\\theta\\right)"
+}
+},
+{
+"type": "text",
+"text": ". This gives us: "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\left(\\token{03560424384},\\token{03560424385}\\right)"
+}
+}
+]
+}
+]
+}
+]
+},
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "graph-cell",
+"attrs": {
+"id": "0"
+}
+}
+]
+}
+]
+},
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "paragraph",
+"content": [
+{
+"type": "text",
+"text": "This is how the unit circle is actually constructed! When we plot this shape, starting from "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\theta=0"
+}
+},
+{
+"type": "text",
+"text": " and moving in increments of "
+},
+{
+"type": "mq",
+"attrs": {
+"latex": "\\frac{\\pi}{6}"
+}
+},
+{
+"type": "text",
+"text": ", we get the standard values everyone is made to memorize in school."
+}
+]
+}
+]
+}
+]
+},
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "graph-cell",
+"attrs": {
+"id": "3"
+}
+}
+]
+}
+]
+},
+{
+"type": "row",
+"content": [
+{
+"type": "column",
+"content": [
+{
+"type": "paragraph"
+}
+]
+}
+]
+}
+]
+}
+}
+}

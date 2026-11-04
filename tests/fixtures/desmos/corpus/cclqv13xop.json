@@ -1,0 +1,64 @@
+{
+"hash": "cclqv13xop",
+"title": "Wave Interference",
+"created": "2026-07-01T04:19:59.148Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "a99fd19359aec10216d98440862d15c4",
+"graph": {
+"viewport": {
+"xmin": -10,
+"ymin": -7.647761194029852,
+"xmax": 10,
+"ymax": 7.647761194029852
+},
+"__v12ViewportLatexStash": {
+"xmin": "-10",
+"xmax": "10",
+"ymin": "-7.647761194029852",
+"ymax": "7.647761194029852"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "f\\left(x\\right)=\\sin\\left(x\\right)"
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "g\\left(x\\right)=\\sin\\left(x-t\\right)"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "f\\left(x\\right)+g\\left(x\\right)"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "t=0.36",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"loopMode": "LOOP_FORWARD",
+"isPlaying": true,
+"min": "0",
+"max": "2\\pi"
+}
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

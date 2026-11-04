@@ -1,0 +1,101 @@
+{
+"hash": "yjiu5akccy",
+"title": "complex parabola take 2",
+"created": "2026-05-17T18:44:07.496Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "c89783f977f5af5e137b615f5215e17c",
+"graph": {
+"viewport": {
+"xmin": -8.618219124193693,
+"ymin": -17.144319054793517,
+"xmax": 11.381780875806307,
+"ymax": 17.52814707585082
+},
+"complex": true,
+"__v12ViewportLatexStash": {
+"xmin": "-8.618219124193693",
+"xmax": "11.381780875806307",
+"ymin": "-17.144319054793517",
+"ymax": "17.52814707585082"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "2",
+"color": "#2d70b3",
+"latex": "a =8.06"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "b =-5.58"
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#6042a6",
+"latex": "c =-5.21",
+"slider": {
+"playDirection": -1
+}
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "h = -b / (2a)"
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#2d70b3",
+"latex": "k = a h^2 + b h + c"
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#388c46",
+"latex": "x=h",
+"lineStyle": "DASHED"
+},
+{
+"type": "expression",
+"id": "10",
+"color": "#000000",
+"latex": "(h+\\sqrt{-\\frac{k}{a}},0)"
+},
+{
+"type": "expression",
+"id": "11",
+"color": "#c74440",
+"latex": "(h-\\sqrt{-\\frac{k}{a}},0)"
+},
+{
+"type": "expression",
+"id": "13",
+"color": "#388c46",
+"latex": "\\left(h,\\sqrt{\\frac{k}{a}}\\right)"
+},
+{
+"type": "expression",
+"id": "14",
+"color": "#6042a6",
+"latex": "\\left(h,-\\sqrt{\\frac{k}{a}}\\right)"
+},
+{
+"type": "expression",
+"id": "15",
+"color": "#000000",
+"latex": "ax^{2}+bx+c"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

@@ -1,0 +1,129 @@
+{
+"hash": "5t8ns0tt0j",
+"title": "LSTAR triangular basis",
+"created": "2026-07-29T21:11:40.347Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "d1064670ac57d2f509a1061c9a31522c",
+"graph": {
+"viewport": {
+"xmin": -4.748757769470128,
+"ymin": -7.598012228937438,
+"xmax": 15.251242230529872,
+"ymax": 7.3660961682831205
+},
+"__v12ViewportLatexStash": {
+"xmin": "-4.748757769470128",
+"xmax": "15.251242230529872",
+"ymin": "-7.598012228937438",
+"ymax": "7.3660961682831205"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "folder",
+"id": "12",
+"title": "Variables"
+},
+{
+"type": "text",
+"id": "13",
+"folderId": "12",
+"text": "n is the pole order and N is the number of elements."
+},
+{
+"type": "expression",
+"id": "2",
+"folderId": "12",
+"color": "#2d70b3",
+"latex": "n=4",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "12",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"folderId": "12",
+"color": "#388c46",
+"latex": "N=8",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "1",
+"max": "24",
+"step": "1"
+}
+},
+{
+"type": "folder",
+"id": "11",
+"title": "Functions",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "1",
+"folderId": "11",
+"color": "#c74440",
+"latex": "v_{oltage}\\left(x\\right)=2\\left|2\\operatorname{mod}\\left(\\frac{nx}{N},1\\right)-1\\right|-1\\left\\{0\\le x\\le N\\right\\}"
+},
+{
+"type": "expression",
+"id": "4",
+"folderId": "11",
+"color": "#6042a6",
+"latex": "\\left(v_{oltage}\\left(t\\right)\\cos\\left(t\\right),v_{oltage}\\left(t\\right)\\sin\\left(t\\right)\\right)",
+"hidden": true,
+"parametricDomain": {
+"min": "",
+"max": "2\\pi"
+},
+"domain": {
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "folder",
+"id": "10",
+"title": "Electrodes",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "5",
+"folderId": "10",
+"color": "#000000",
+"latex": "\\left(L,v_{oltage}\\left(L\\right)\\right)",
+"showLabel": true,
+"label": "Electrode `${k}`"
+},
+{
+"type": "expression",
+"id": "6",
+"folderId": "10",
+"color": "#2d70b3",
+"latex": "L=\\left[0,1,...N-1\\right]"
+},
+{
+"type": "expression",
+"id": "9",
+"folderId": "10",
+"color": "#000000",
+"latex": "k=L+1"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

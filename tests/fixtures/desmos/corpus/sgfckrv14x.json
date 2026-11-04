@@ -1,0 +1,110 @@
+{
+"hash": "sgfckrv14x",
+"title": "Stack of Waves",
+"created": "2026-10-28T04:50:15.833Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "6edead3fc2194f39f3b48cb256e38c4d",
+"graph": {
+"viewport": {
+"xmin": -19.599358017460034,
+"ymin": -8.776577882423435,
+"xmax": 23.264273145016922,
+"ymax": 23.29422326826582
+},
+"__v12ViewportLatexStash": {
+"xmin": "-19.599358017460034",
+"xmax": "23.264273145016922",
+"ymin": "-8.776577882423435",
+"ymax": "23.29422326826582"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#000000",
+"latex": "f_{0}=2",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.2",
+"max": "3",
+"step": "0.05"
+}
+},
+{
+"type": "expression",
+"id": "2",
+"color": "#000000",
+"latex": "B=0.4",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0.05",
+"max": "2",
+"step": "0.05"
+}
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#000000",
+"latex": "N=8",
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "2",
+"max": "25",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "4",
+"color": "#000000",
+"latex": "j=\\left[0...N-1\\right]",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "5",
+"color": "#000000",
+"latex": "f=f_{0}+B\\left(\\frac{j}{N-1}-\\frac{1}{2}\\right)",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#000000",
+"latex": "A=e^{-\\frac{\\left(f-f_{0}\\right)^{2}}{2\\left(\\frac{B}{4}\\right)^{2}}}",
+"hidden": true
+},
+{
+"type": "expression",
+"id": "7",
+"color": "#c74440",
+"latex": "y=A\\cos\\left(2\\pi fx\\right)+3.5+2.2j"
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#c74440",
+"latex": "y=\\frac{2\\operatorname{total}\\left(A\\cos\\left(2\\pi fx\\right)\\right)}{\\operatorname{total}\\left(A\\right)}"
+},
+{
+"type": "expression",
+"id": "9",
+"color": "#000000",
+"latex": "x=0",
+"lineStyle": "DASHED"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true,
+"backmigrated": 14
+}
+}

@@ -1,0 +1,88 @@
+{
+"hash": "ezx5jllz2z",
+"title": "parametric torus",
+"created": "2025-09-05T19:06:30.375Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "b7ce222a2297bd0445a90d7f23e8b0c9",
+"graph": {
+"viewport": {
+"xmin": -6.070829027857695,
+"ymin": -6.070829027857695,
+"zmin": -6.070829027857695,
+"xmax": 6.070829027857695,
+"ymax": 6.070829027857695,
+"zmax": 6.070829027857695
+},
+"threeDMode": true,
+"worldRotation3D": [
+-0.1262230620760016,
+-0.9872584994464416,
+-0.09689372462111998,
+0.7831268651232368,
+-0.15912465324642708,
+0.6011585962551758,
+-0.6089171140002928,
+-1.3039747775530227e-14,
+0.7932338547223019
+],
+"axis3D": [
+0,
+0,
+-0.9999999999988959
+],
+"product": "graphing-3d",
+"__v12ViewportLatexStash": {
+"xmin": "-6.070829027857695",
+"xmax": "6.070829027857695",
+"ymin": "-6.070829027857695",
+"ymax": "6.070829027857695",
+"zmin": "-6.070829027857695",
+"zmax": "6.070829027857695"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "13",
+"color": "#388c46",
+"latex": "\\left(\\left(3+a\\cos\\left(u\\right)\\right)\\cos\\left(v\\right),\\left(3+a\\cos\\left(u\\right)\\right)\\sin\\left(v\\right),\\sin u\\right)",
+"parametricDomain3Du": {
+"min": "",
+"max": "2\\pi"
+},
+"parametricDomain3Dv": {
+"min": "",
+"max": "b"
+}
+},
+{
+"type": "expression",
+"id": "17",
+"color": "#2d70b3",
+"latex": "b=3.1",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"playDirection": -1,
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "expression",
+"id": "16",
+"color": "#c74440",
+"latex": "a=1.1",
+"hidden": true
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}

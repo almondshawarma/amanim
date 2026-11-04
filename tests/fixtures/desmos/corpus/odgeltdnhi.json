@@ -1,0 +1,75 @@
+{
+"hash": "odgeltdnhi",
+"title": "Fourier",
+"created": "2026-11-04T16:17:03.731Z",
+"product": "graphing",
+"state": {
+"version": 11,
+"randomSeed": "c6b15362e0db9143da7c919855197dae",
+"graph": {
+"viewport": {
+"xmin": -9.591836734693878,
+"ymin": -8.150510204081634,
+"xmax": 10.408163265306122,
+"ymax": 10.267857142857142
+},
+"__v12ViewportLatexStash": {
+"xmin": "-9.591836734693878",
+"xmax": "10.408163265306122",
+"ymin": "-8.150510204081634",
+"ymax": "10.267857142857142"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "f\\left(x\\right)=\\left|x\\right|"
+},
+{
+"type": "expression",
+"id": "3",
+"color": "#388c46",
+"latex": "\\sum_{n=1}^{k}\\frac{a_{0}}{2}+a_{n}\\cos\\left(nx\\right)+b_{n}\\sin\\left(nx\\right)"
+},
+{
+"type": "expression",
+"id": "8",
+"color": "#388c46",
+"latex": "k=4",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"min": "0",
+"max": "20",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "12",
+"color": "#2d70b3",
+"latex": "a_{0}=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f\\left(x\\right)dx"
+},
+{
+"type": "expression",
+"id": "6",
+"color": "#c74440",
+"latex": "a_{n}=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f\\left(x\\right)\\cos\\left(nx\\right)dx"
+},
+{
+"type": "expression",
+"id": "10",
+"color": "#000000",
+"latex": "b_{n}=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f\\left(x\\right)\\sin\\left(nx\\right)dx"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrateMovablePointStyle": true,
+"backmigrated": 14
+}
+}

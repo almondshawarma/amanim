@@ -1,0 +1,149 @@
+{
+"hash": "nwz2q6w6t1",
+"parent_hash": "ey3uwahdnt",
+"title": "Paul Trap Intuition (Electrical)",
+"created": "2026-06-23T02:33:47.710Z",
+"product": "graphing-3d",
+"state": {
+"version": 11,
+"randomSeed": "d419eff1af174ec6504f1064df0932f6",
+"graph": {
+"viewport": {
+"xmin": -2.2823907570997624,
+"ymin": -2.2823907570997624,
+"zmin": -2.2823907570997624,
+"xmax": 2.2823907570997624,
+"ymax": 2.2823907570997624,
+"zmax": 2.2823907570997624
+},
+"worldRotation3D": [
+0.4365959392363514,
+0.8921357831340043,
+0.11609362727723498,
+-0.862175751544102,
+0.4517673565587203,
+-0.22925799658355384,
+-0.25697657343015656,
+-1.3861683998233544e-12,
+0.966417632655953
+],
+"axis3D": [
+0,
+0,
+-0.9999999999952986
+],
+"product": "graphing-3d",
+"threeDMode": true,
+"__v12ViewportLatexStash": {
+"xmin": "-2.2823907570997624",
+"xmax": "2.2823907570997624",
+"ymin": "-2.2823907570997624",
+"ymax": "2.2823907570997624",
+"zmin": "-2.2823907570997624",
+"zmax": "2.2823907570997624"
+}
+},
+"expressions": {
+"list": [
+{
+"type": "expression",
+"id": "1",
+"color": "#c74440",
+"latex": "\\left(u,v,\\cos\\left(t\\right)\\left(u^{2}-v^{2}\\right)\\right)",
+"parametricDomain3Du": {
+"min": "-1",
+"max": ""
+},
+"parametricDomain3Dv": {
+"min": "-1",
+"max": ""
+}
+},
+{
+"type": "expression",
+"id": "18",
+"color": "#aaaaaa",
+"latex": "t=0",
+"hidden": true,
+"slider": {
+"hardMin": true,
+"hardMax": true,
+"animationPeriod": 2000,
+"min": "0",
+"max": "2\\pi"
+}
+},
+{
+"type": "folder",
+"id": "29",
+"title": "Meshgrid",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "20",
+"folderId": "29",
+"color": "#2d70b3",
+"latex": "n=10",
+"hidden": true,
+"slider": {
+"min": "-10",
+"max": "10",
+"step": "1"
+}
+},
+{
+"type": "expression",
+"id": "19",
+"folderId": "29",
+"color": "#c74440",
+"latex": "L=\\left[-1,-1+\\frac{1}{n}...1\\right]"
+},
+{
+"type": "expression",
+"id": "26",
+"folderId": "29",
+"color": "#388c46",
+"latex": "I=\\left[i\\ \\operatorname{for}\\ i=L,\\ j=L\\right]"
+},
+{
+"type": "expression",
+"id": "27",
+"folderId": "29",
+"color": "#6042a6",
+"latex": "J=\\left[j\\ \\operatorname{for}\\ i=L,\\ j=L\\right]"
+},
+{
+"type": "expression",
+"id": "28",
+"folderId": "29",
+"color": "#2d70b3",
+"latex": "\\left(I,J,\\cos\\left(t\\right)\\left(I^{2}-J^{2}\\right)\\right)",
+"pointSize": "1.5",
+"movablePointSize": "1.5"
+},
+{
+"type": "folder",
+"id": "31",
+"title": "Circular Path",
+"collapsed": true
+},
+{
+"type": "expression",
+"id": "32",
+"folderId": "31",
+"color": "#2d70b3",
+"latex": "\\left(I,J,\\cos\\left(u\\right)\\left(I^{2}-J^{2}\\right)\\right)",
+"parametricDomain3Du": {
+"min": "",
+"max": "t"
+},
+"lineWidth": ".5"
+}
+]
+},
+"includeFunctionParametersInRandomSeed": true,
+"doNotMigrate3dLineWidthZero": true,
+"doNotMigrateMovablePointStyle": true
+}
+}
