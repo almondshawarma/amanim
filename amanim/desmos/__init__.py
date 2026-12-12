@@ -23,8 +23,8 @@ translate is listed, never dropped.
     python -m amanim.desmos graph.json --code                           # the block for a scene
     python -m amanim.desmos <link> --history                            # the graphs it was forked from
 
-Checked against Desmos itself (tests/test_desmos*.py): values Desmos computed for every
-graph in Aman's account, its grammar (comprehension order, how far Σ reaches), and the
+Checked against Desmos itself (tests/test_desmos*.py): values Desmos computed for the
+graphs in Aman's account, its grammar (comprehension order, how far Σ reaches), and the
 camera as Desmos draws it.
 """
 

@@ -188,7 +188,7 @@ code.
   (morph, reveal, clock, cases, drag, readout, anchor, sound) as sections, captions and questions, and flags
   typed constants that are near but not a CODATA value (1.6·10⁻¹⁹). `python -m amanim.desmos <link>` prints the
   brief; `--code` the block to paste into a scene; `--history` the graphs it was forked from; `--save` keeps
-  the state. Tested against every graph in Aman's account: 300+ values Desmos itself computed
+  the state. Tested against 38 of the graphs in Aman's account: 167 values Desmos itself computed
   (`tests/fixtures/desmos/corpus/_oracle.json`), its grammar, and its drawing of the axes.
 - **`compositing.py`** — the Blender/Resolve bridge. `world_point_track` exports the
   per-frame screen position + apparent size of a fixed world point across a
@@ -231,8 +231,14 @@ Tests: `uv run --no-project --python 3.12 --with manim==0.21.0 --with pytest --w
 ## Install
 
 ```bash
-pip install -e ".[contours]"     # editable; contours extra pulls matplotlib
+git clone https://github.com/almondshawarma/amanim
+cd amanim
+uv sync --extra contours --extra dev     # or: pip install -e ".[contours]"
+uv run pytest                            # about 230 tests, under a minute
 ```
+
+The `contours` extra adds matplotlib, which the equipotentials need. You don't need a `theme.py` to try it: every
+function takes plain colours, so the quadrupole above works with `color="#7fd4ff"` in place of `THEME.flow`.
 
 ## Migration note (honest)
 

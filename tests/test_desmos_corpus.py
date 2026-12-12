@@ -1,7 +1,8 @@
-"""The translator against every graph in Aman's Desmos account, and against Desmos's grammar.
+"""The translator against the graphs in Aman's Desmos account, and against Desmos's grammar.
 
 tests/fixtures/desmos/corpus/ holds each graph's state as the Desmos API returned it
-(2026-11-04; embedded images stripped). _oracle.json holds what Desmos itself computed for
+(2026-11-04; embedded images stripped): 38 of the account's 41, leaving out a copy of someone
+else's graph and two about lab work. _oracle.json holds what Desmos itself computed for
 each expression (Calc.expressionAnalysis, animations paused); null where Desmos shows nothing.
 The grammar tests below use numbers checked the same way in a blank calculator."""
 
@@ -61,8 +62,10 @@ def test_every_graph_matches_desmos(path: Path):
 
 
 def test_corpus_covers_the_account():
-    assert len(GRAPHS) >= 40
-    assert sum(len(v) for v in ORACLE.values()) > 300
+    values = {h: v for h, v in ORACLE.items() if not h.startswith("_")}   # _about is prose, not values
+    assert len(GRAPHS) >= 38
+    assert set(values) <= {p.stem for p in GRAPHS}                       # no values for a graph that's gone
+    assert sum(len(v) for v in values.values()) >= 160
 
 
 # ── grammar, as Desmos reads it ───────────────────────────────────────────────
