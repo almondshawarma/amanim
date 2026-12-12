@@ -282,3 +282,39 @@ def equipotentials(potential: Potential, levels, *, color=WHITE, x_span: float =
         v.set_points_as_corners([to_point(px, py) for px, py in seg])
         group.add(v)
     return group
+
+
+# ---------- Gauss counting and contours (harvested from mnemosyne's gauss_flux and helmholtz clips, 2026-12-12) ----------
+
+def surface_crossings(points: np.ndarray, outside: Callable[[np.ndarray], np.ndarray]) -> list[tuple[np.ndarray, bool]]:
+    """Where a sampled path crosses a closed surface, signed: ``(point, leaving)`` for each crossing, in order.
+
+    ``points`` is the path sampled finely, shape (N, 3); ``outside(points)`` is > 0 outside the surface and < 0 inside,
+    one value per point. A crossing is a sign change between neighbouring samples, placed by linear interpolation. A
+    field line may cross three times (out, in, out): the net count, +1, is what Gauss's law counts."""
+    pts = np.asarray(points, dtype=float)
+    f = np.asarray(outside(pts), dtype=float)
+    found: list[tuple[np.ndarray, bool]] = []
+    for i in np.nonzero(np.sign(f[:-1]) != np.sign(f[1:]))[0]:
+        w = f[i] / (f[i] - f[i + 1])
+        found.append((pts[i] + w * (pts[i + 1] - pts[i]), bool(f[i] < 0)))
+    return found
+
+
+def net_crossings(points: np.ndarray, outside: Callable[[np.ndarray], np.ndarray]) -> int:
+    """Leaving minus entering crossings of one path: +1, 0 or -1 for a field line through a closed surface."""
+    return sum(1 if leaving else -1 for _, leaving in surface_crossings(points, outside))
+
+
+def contour_paths(X: np.ndarray, Y: np.ndarray, Z: np.ndarray, level: float) -> list[np.ndarray]:
+    """The level-``level`` contours of a gridded scalar ``Z`` (on ``X``, ``Y`` from meshgrid) as point arrays, shape
+    (n, 2) each, by matplotlib's contour engine with no figure shown. Paths of two points or fewer are dropped."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots()
+    cs = ax.contour(X, Y, Z, levels=[level])
+    segs = [np.asarray(s) for s in cs.allsegs[0] if len(s) > 2]
+    plt.close(fig)
+    return segs

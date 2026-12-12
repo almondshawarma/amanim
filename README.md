@@ -28,9 +28,25 @@ Two principles:
 
 | Layer | Lives in | Brand-coupled? |
 |---|---|---|
-| Tokens (colours, fonts, timings) | `brand.py` (private, per project) | — |
+| Tokens (colours, fonts, timings) | `brand.py`, `brand_<name>.py` (private, per project) | — |
 | **Technique** (this repo) | `amanim/` | **No** |
-| Glue (`BaseScene`, binds tokens → technique) | `theme.py` (per project) | Yes |
+| **What a brand is, and whether it reads** | `amanim/brands.py` | **No**: roles, not values |
+| Glue (binds tokens → technique) | `theme.py`, mnemosyne's `mn_style.py`, or one `use_brand()` line | Yes |
+
+`amanim.brands` knows the *shape* of a brand (the roles `bg ink muted accent flow warm struct`, teaching semantics,
+two ramps, five series, fonts and a LaTeX preamble, dark or light) and checks one (text 4.5:1, lines 3:1, series
+CIEDE2000 ≥ 20 apart and ≥ 10 for protan and deutan viewers, a third party's official colours unmodified). It never
+holds a brand's values: those stay in the project's token files. Switching brands is one name:
+
+```python
+from amanim.brands import use_brand
+from amanim.scene import CheckedScene
+
+BRAND = use_brand()            # AMANIM_BRAND=dark, or use_brand("light"); finds brand_dark.py
+
+class RingField(CheckedScene):
+    look = BRAND.look(log_prefix="VID")   # colours, sizes, the TeX template, how reports are labelled
+```
 
 A scene imports both and passes tokens into technique:
 
@@ -57,7 +73,20 @@ code.
 
 - **`fields.py`** — `coulomb_field`, `gravity_field`, `coulomb_potential`,
   `quadrupole_field`; visualizers `vector_field_arrows` (grid, length+opacity ∝ |E|),
-  `field_lines` (RK4-integrated streamlines), `ring_seeds`, `equipotentials`
+  `field_lines` (RK4-integrated streamlines), `ring_seeds`, `equipotentials`; Gauss counting with
+  `surface_crossings` / `net_crossings` (signed crossings of a closed surface) and `contour_paths`
+- **`scene.py`** — scenes that check themselves (moved from mnemosyne's `mn_style.py`, 2026-12-12). `CheckedScene`
+  reports text off the frame, on text, on a kept-clear shape or under the size floor; stills that are empty or end
+  on a fade; and plays that freeze something moving (`<PREFIX>-LAYOUT`, `-MOTION` lines). It places labels clear
+  before drawing them (`place`), keeps one caption (`note`), and runs on the drawn frame's clock (`clock`).
+  `CheckedScene3D` and `CheckedZoomScene` do the same through a tilted or zooming camera. The look (colours, sizes,
+  log prefix, TeX template) is a `Look`, usually `brand.look()`.
+- **`brands.py`** — `Brand`, `load_brand` / `use_brand` (by name or `AMANIM_BRAND`), `check_brand`, `report`,
+  `magnitude` and `diverging` colour from the brand's ramps (reversed on a light canvas, so 0 always recedes).
+- **`cues.py`** — the Resolve kit (moved from mnemosyne's `scripts/cues.py`). A scene's `cue`, `tone`, `say`
+  (voiceover) and `mark` (editor's note) lines become a marker EDL, WAV stems of computed pitches, a timed voiceover
+  script that flags lines the picture has no room for, a draft SRT, and chapters:
+  `python -m amanim.cues render.log --video Scene.mp4 --out exports/`.
   (matplotlib contours, flat *or* lifted to height for the "map = surface skeleton"
   reveal).
 - **`glow.py`** — `glow` (tunable `spread`: fat bloom for a spark, thin rim for a
@@ -137,7 +166,8 @@ code.
   cost), `axes_3d`, `split_parallelogram`, `wireframe`/`height_wireframe` (instead of a Surface),
   `vector_field_3d`. Tested as geometry against ManimCE's ThreeDCamera (`tests/test_threed.py`).
 - **`palette.py`** — `contrast_ratio` (WCAG), `delta_e` (CIEDE2000, tested against Sharma et al.),
-  `confusable`: which colour roles can carry different things on screen.
+  `confusable`: which colour roles can carry different things on screen; `simulate_cvd` / `cvd_delta_e`
+  (Machado 2009 protan, deutan, tritan): whether a colour-blind viewer can still tell them apart.
 - **`circuits.py`** — `resistor`, `cell` (harvested from mnemosyne's mesh-matrix clip), `wire`,
   `branch_currents` (solve a resistor network from its incidence matrix: AᵀCA x = AᵀCb), and
   `flow_dots` (dots that move along a wire at a speed ∝ the current through it).

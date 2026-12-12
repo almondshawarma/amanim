@@ -372,6 +372,32 @@ differently:
 - **In amanim:** `Diagram.unfold(clock, start=, speed=)`: updaters on the clock, so waves travel while they draw and
   nothing snaps when `flow()` adds sparks. `reveal()` drew with Create, which paused the waves until they jumped.
 
+## 31. Measured on our own clips
+
+The first study of mnemosyne's own published renders (2026-12-12), timed from per-frame differences: a "hold" is
+under 0.2% of pixels changing (160 px wide, a 4-level threshold that ignores grain and keyframes), a "snap" is over
+0.4% jumping 40+ levels in one frame. Exports: faraday-1080p60 and compton-light-1080p60 (ETHEREAL); raw 720p30
+renders of Fourier, GaussFlux, Helmholtz, Compton, PenningTrap and LaplaceLandscape.
+- **Held:** compton-light 0% inside the scene; Faraday 26% (title, text card, end card); Gauss 64%; Fourier 79%;
+  Laplace 80% (a 6.3 s hold); Helmholtz 81%. The clips that feel alive hold under a third. The two exports have
+  zero snaps: §18 and §19 hold up.
+- **Best moments are linked sweeps:** Faraday 28–34 s (one 6 s tracker drives ribbon, exit bar, inset and the ψ
+  readout while the wave keeps travelling); Helmholtz 17.5–24 s (coils slide, the 1%-flat region reshapes live);
+  compton-light 6.8–8.7 s (absorb, flare, emit, timed from the geometry). Plain transforms land in 0.8–1.5 s.
+- **What failed, and the rule it gives:**
+  - Fourier 3.7 s: `ReplacementTransform(sticks, curve)` sprays lines for a frame (18% of pixels at once). Never
+    replace across topologies; morph through a tracker.
+  - Fourier 28–33 s: partial sums switching every 0.4–0.8 s stutter. Morph 0.2–0.3 s, or beats ≥ 0.8 s apart.
+  - Faraday 43.5–49.3 s: "alive" at 12% behind an 82% panel is a static card. Ambient motion must be visible.
+  - Laplace: `settle` peaks on its first frame (a lurch from rest) and is done by 1.3 s of 2.5 s; the grid tilts
+    before the heights rise, so the move explains nothing (§4), then ~30 s without a camera move.
+  - compton-light 4–11 s: the event spans 9–22% of the frame width. Heroes ≥ 30% while their event happens.
+  - `note()` blocks 0.6 s and cross-dissolves two sentences in one spot; captions lag the picture by seconds;
+    ETHEREAL's vignette dims a muted caption to ~3.3:1.
+  - Readouts fading in on top of a formula, field lines through a caption, streamlines stopping at an invisible box.
+- **In amanim:** the skill's motion rules (`claude-skill/amanim/SKILL.md`) are these, written as checks. Scripts and
+  sheets stayed in the session's scratch folder; rerun them from the exports to measure a new clip.
+
 ## Open questions
 
 - **Engine:** is ManimCE with the post pass enough, or is ManimGL (real shaders, depth of field, a GPU camera)

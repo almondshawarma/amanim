@@ -104,3 +104,32 @@ def confusable(colors: Mapping[str, object] | Iterable[tuple[str, object]], thre
     items = list(colors.items()) if isinstance(colors, Mapping) else list(colors)
     pairs = [(a, b, delta_e(ca, cb)) for (a, ca), (b, cb) in itertools.combinations(items, 2)]
     return sorted((p for p in pairs if p[2] < threshold), key=lambda p: p[2])
+
+
+# ---------- colour-vision deficiency: can a colour-blind viewer still tell them apart? ----------
+# Machado, Oliveira & Fernandes (2009), "A Physiologically-based Model for Simulation of Color Vision Deficiency",
+# IEEE TVCG 15(6), severity 1.0 matrices, applied to linear sRGB. Each row sums to 1, so greys stay grey.
+_CVD = {
+    "protan": ((0.152286, 1.052583, -0.204868), (0.114503, 0.786281, 0.099216), (-0.003882, -0.048116, 1.051998)),
+    "deutan": ((0.367322, 0.860646, -0.227968), (0.280085, 0.672501, 0.047413), (-0.011820, 0.042940, 0.968881)),
+    "tritan": ((1.255528, -0.076749, -0.178779), (-0.078411, 0.930809, 0.147602), (0.004733, 0.691367, 0.303900)),
+}
+
+
+def _encode(u: float) -> float:
+    u = min(1.0, max(0.0, u))
+    return 12.92 * u if u <= 0.0031308 else 1.055 * u ** (1 / 2.4) - 0.055
+
+
+def simulate_cvd(c, kind: str = "deutan") -> str:
+    """How ``c`` looks to a dichromat: ``"protan"`` (no red cones), ``"deutan"`` (no green; the commonest, ~5% of
+    men between the two red-green kinds), or ``"tritan"`` (no blue). Returns a hex string."""
+    m = _CVD[kind]
+    lin = [_linear(u) for u in _rgb(c)]
+    out = [sum(m[i][j] * lin[j] for j in range(3)) for i in range(3)]
+    return "#" + "".join(f"{round(_encode(u) * 255):02X}" for u in out)
+
+
+def cvd_delta_e(c1, c2, kind: str = "deutan") -> float:
+    """CIEDE2000 between two colours as a dichromat of ``kind`` sees them."""
+    return delta_e(simulate_cvd(c1, kind), simulate_cvd(c2, kind))
