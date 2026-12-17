@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from amanim.cues import chapters, marker_edl, read_log, script, srt, timecode, write_kit
+from amanim.cues import (caption_parts, breaths, chapters, marker_edl, read_log, reading, say_as, script, srt, timecode,
+                         write_kit)
 
 LOG = """\
 Manim Community v0.21.0
@@ -53,5 +54,22 @@ def test_chapters_and_the_edl_name_every_section() -> None:
 def test_write_kit_writes_the_whole_kit(tmp_path: Path) -> None:
     meta = read_log(LOG, prefix="VID") | {"duration": 6.0, "title": "Ring"}
     names = sorted(p.name for p in write_kit(meta, tmp_path, "ring", fps=60))
-    assert names == ["ring-captions.srt", "ring-chapters.txt", "ring-markers.edl", "ring-script.md",
-                     "ring-tone-field.wav"]
+    assert names == ["ring-captions.srt", "ring-chapters.txt", "ring-markers.edl", "ring-read.md", "ring-script.md",
+                     "ring-sfx-section.wav", "ring-tone-field.wav"]      # the log's one section cue gets a swell
+
+
+def test_the_reading_script_says_symbols_as_words_one_breath_a_row() -> None:
+    assert say_as("dq equals 1/3 λ₀ L³, or 2π r dr.") == "d q equals one third lambda naught L cubed, or two pi r d r." \
+        .replace("two pi", "2 pi")
+    assert say_as("N slivers, each like 1/N², dr², R dθ") == "N slivers, each like 1 over N squared, d r squared, R d theta"
+    assert say_as("2π times (r + dr), λ₀ cos θ") == "2 pi times r plus d r, lambda naught cosine theta"
+    assert say_as("Draw it, then add it. The dots did it.") == "Draw it, then add it. The dots did it."
+    assert breaths("Take a ring, cut it, and look at one small piece. Why?") == [
+        "Take a ring, cut it,", "and look at one small piece.", "Why?"]
+    sheet = reading("Ring", [{"t": 0.0, "kind": "section", "label": "start"}, {"t": 1.0, "kind": "say", "label": "λ dl."}])
+    assert "## start" in sheet and "**1.** lambda d l." in sheet
+
+
+def test_no_caption_is_a_leftover_word() -> None:
+    parts = caption_parts("At first it falls fast, because the full voltage pushes hard, and the charge pours out.")
+    assert len(parts) == 2 and min(map(len, parts)) > 20 and parts[0].endswith(",")

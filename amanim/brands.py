@@ -193,7 +193,8 @@ def load_brand(source: str | ModuleType | Brand | None = None, fallback: Brand |
 
     A brand asked for by name (``source`` or ``AMANIM_BRAND``) must exist: a typo raises instead of quietly rendering
     the neutral look (a cold test of the skill caught that). Only the unnamed default, ``brand.py``, falls back to
-    ``fallback`` when it's missing (a fresh clone without tokens); pass ``fallback=None`` to require it too."""
+    ``fallback`` when it's missing (a fresh clone without tokens); pass ``fallback=None`` to require it too.
+    ``"neutral"`` is amanim's own look and needs no file."""
     if isinstance(source, Brand):
         return source
     if isinstance(source, ModuleType):
@@ -207,6 +208,8 @@ def load_brand(source: str | ModuleType | Brand | None = None, fallback: Brand |
         except ModuleNotFoundError as e:
             if e.name != mod_name:
                 raise
+    if name == "neutral":                                  # amanim's own look, asked for by name
+        return NEUTRAL
     if fallback is None or asked:
         raise ModuleNotFoundError(f"no brand module {' or '.join(tried)} on the path (asked for {name!r})")
     return fallback

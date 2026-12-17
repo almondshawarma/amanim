@@ -19,6 +19,10 @@ What a ``CheckedScene`` does, at every ``next_section()`` and at the end:
   samples a computed pitch every frame (``<PREFIX>-TONE``). Sections, captions and cards cue themselves.
   :mod:`amanim.cues` turns those lines into a Resolve marker EDL and WAV stems.
 
+- **The voice.** ``self.line(text)`` is a voiceover line that takes as long as it takes to say: an estimate until
+  it's recorded, then the recording's own length (``AMANIM_VOICE``, written by :mod:`amanim.retime`). Fill it with
+  ``room()``, ``beats()`` or a hold. A beat whose picture can't fit its line prints ``<PREFIX>-VOICE``.
+
 Plus label placement that asks the layout check *before* drawing (``place``), one caption line (``note``),
 ``clean``, ``bring_in`` for live mobjects, and optional title/end cards.
 
@@ -42,7 +46,7 @@ import numpy as np
 from manim import (DOWN, LEFT, ORIGIN, OUT, PI, RIGHT, UP, Animation, AnimationGroup, BackgroundRectangle, Create,
                    DecimalNumber, FadeIn, FadeOut, FullScreenRectangle, Line, ManimColor, MarkupText, MathTex, Mobject,
                    MovingCameraScene, Scene, SingleStringMathTex, Tex, TexTemplate, Text, ThreeDScene, ValueTracker,
-                   VGroup, VMobject, Wait, always_redraw, config)
+                   VGroup, VMobject, Wait, always_redraw, config, linear)
 from manim.animation.animation import prepare_animation
 from manim.mobject.mobject import _AnimationBuilder
 
@@ -213,6 +217,59 @@ def _related(a: Mobject, b: Mobject) -> bool:
     return a in b.get_family() or b in a.get_family()
 
 
+PAUSE = 0.25               # the least silence after a recorded line. There's no most: a pause in a script that's read aloud
+                           # is meant, so it's kept, unless AMANIM_LONGEST_PAUSE (retime's --longest-pause) trims it
+LAST_PAUSE = 0.9           # after the last line, where the recording doesn't say
+STRETCH = (0.6, 1.6)       # how far voice_stretch may change a move: past this it looks wrong, so the rest is a hold
+LATE_OK = 0.5              # seconds of extra silence after a line before it's reported
+
+
+def _estimate(text: str) -> float:
+    """Seconds a line takes to say at an explainer's pace, with λ₀ counted as the two words it is, and a breath."""
+    from amanim.cues import WORDS_PER_SECOND
+    from amanim.voice import spoken
+
+    return len(spoken(text)) / WORDS_PER_SECOND + 0.3
+
+
+@dataclass(frozen=True)
+class _Said:
+    """The line being said: when it started, and its span of the recording if there is one."""
+
+    text: str
+    at: float
+    span: Any = None                  # an amanim.voice.Span
+
+    def recorded(self) -> float:
+        """Its length in the recording, with the pause after it; 0 if it isn't there."""
+        s = self.span
+        if s is None or s.start is None or s.end is None:
+            return 0.0
+        longest = float(os.environ.get("AMANIM_LONGEST_PAUSE") or "inf")
+        pause = LAST_PAUSE if s.pause is None else max(min(s.pause, longest), PAUSE)
+        return float(s.end - s.start + pause)
+
+
+class _Recording:
+    """The lines of a recording, handed out in the script's order."""
+
+    def __init__(self, path: str) -> None:
+        from pathlib import Path
+
+        from amanim.voice import Span, read_lines
+
+        self.missing = Span
+        self.left = read_lines(Path(path))
+
+    def next(self, text: str) -> Any:
+        """The first unused span with this text. A line the scene has and the recording doesn't is a Span with no
+        start, so it's timed by estimate and reported, and the lines after it still find theirs."""
+        for i, s in enumerate(self.left):
+            if s.text == text:
+                return self.left.pop(i)
+        return self.missing(text)
+
+
 class CheckedScene(Scene):
     """A Scene that checks its layout at every section break and at the end (see the module docstring), and asks the
     same check before drawing: `place(text, at, toward=, avoid=)` puts a label at the first clear spot around a point.
@@ -221,6 +278,7 @@ class CheckedScene(Scene):
     Set ``look`` on your subclass (``look = use_brand("dark").look()``); the default is a neutral dark look."""
 
     look: Look = Look()
+    voice_stretch = False      # True: plays written with fixed run_times also follow a recording's pace (see line())
 
     # -- the look, bound: text that matches the scene's brand --
 
@@ -247,6 +305,11 @@ class CheckedScene(Scene):
         self._clear: list[Mobject] = []
         self._caption: Mobject | None = None
         self._section = "start"
+        path = os.environ.get("AMANIM_VOICE", "")
+        self._recorded = _Recording(path) if path else None
+        self._said: _Said | None = None
+        self._voice_until: float | None = None
+        self._stretching = True
         self._begin_section()
         if self.cards():
             self.title_card()
@@ -435,6 +498,9 @@ class CheckedScene(Scene):
         return live
 
     def next_section(self, name: str = "unnamed", *args: object, **kwargs: object) -> None:
+        if self._voice_until is not None:     # a scene with its own pacing never sets it, and keeps its own
+            self.finish_line()
+        self._check_voice()
         self.check_layout()
         self.check_still()
         self._section = name
@@ -443,6 +509,9 @@ class CheckedScene(Scene):
         super().next_section(name, *args, **kwargs)  # pyright: ignore[reportArgumentType]
 
     def tear_down(self) -> None:
+        if self._voice_until is not None:
+            self.finish_line()
+        self._check_voice()
         if self.cards():
             self.next_section("credits")   # checks the scene's last section first, then the card's
             self.end_card()
@@ -453,6 +522,7 @@ class CheckedScene(Scene):
     # -- the still: each section's last frame --
 
     def play(self, *args: Any, **kwargs: Any) -> None:
+        args, kwargs = self._stretched(args, kwargs)
         frozen = self.frozen_candidates(args)
         before = self._ink_last
         super().play(*args, **kwargs)
@@ -498,14 +568,129 @@ class CheckedScene(Scene):
         and credits are cued by themselves), and `strength` (an energy fraction, like a Flare's) goes in its name so
         the sound can be sized to it."""
         t = self.renderer.time if at is None else float(at)
-        self._log("CUE", json.dumps({"t": round(t, 4), "kind": kind, "label": str(label)[:160],
+        text = str(label) if kind == "say" else str(label)[:160]     # a script line is never cut short
+        self._log("CUE", json.dumps({"t": round(t, 4), "kind": kind, "label": text,
                                      "strength": round(float(strength), 3)}))
+
+    def sound(self, name: str, db: float = -16.0, at: float | None = None, **options: Any) -> None:
+        """One synthesized effect from ``amanim.sound.SOUNDS`` ("whoosh", "bell", "thud"...), at `at` on the scene
+        clock (default now), `db` against the voice. Options are that sound's own arguments, plus ``pan`` (-1 to 1).
+        Nothing plays here: the kit writes ``<slug>-fx.wav`` (it needs ``pip install amanim[sound]``)."""
+        t = self.renderer.time if at is None else float(at)
+        self._log("SOUND", json.dumps({"t": round(t, 4), "name": name, "db": float(db), "options": options}))
+
+    def rain(self, when: Any, db: float = -24.0, pitches: tuple[float, ...] = (880.0, 1174.0, 1318.0), every: int = 1,
+             name: str = "plink") -> None:
+        """One small sound per event of the physics, at its own moment on the scene clock: every particle lost, every
+        decay, every count. The rhythm is then data the viewer hears. `when` may hold nan for "never happens"; `every`
+        keeps one in that many when there are too many to tell apart."""
+        t = np.asarray(when, dtype=float).ravel()
+        self._log("SOUND", json.dumps({"rain": [round(float(x), 4) for x in np.sort(t[np.isfinite(t)])], "name": name,
+                                       "db": float(db), "pitches": [float(p) for p in pitches], "every": int(every)}))
+
+    def music(self, spec: dict[str, Any], db: float = -15.0) -> None:
+        """The video's music, as an ``amanim.sound.score`` spec, `db` against the voice. Call it once. The times in its
+        ``layers`` are the video's seconds, so they move when the picture is retimed only if you compute them from the
+        scene: call this at the end, with the section starts you kept."""
+        self._log("MUSIC", json.dumps({"spec": spec, "db": float(db)}))
 
     def say(self, text: str) -> None:
         """A line of voiceover, starting now. Nothing shows: it becomes a pink marker, a line of the timed script and
         a draft caption (amanim.cues). Write it beside the play it narrates, so the picture and the words are timed
-        together; a line that needs more seconds than the picture gives is flagged in the script."""
+        together; a line that needs more seconds than the picture gives is flagged in the script. ``line()`` is this
+        plus the waiting, and is usually what you want."""
+        self._check_voice()
         self.cue(text, kind="say")
+        self._said = _Said(text, self.renderer.time, self._recorded.next(text) if self._recorded else None)
+
+    # -- the voice leads: how long a line lasts, and filling it --
+
+    def line_length(self, guess: float | None = None) -> float:
+        """Seconds the line just said lasts. With a recording (``AMANIM_VOICE``), its own length there plus the pause
+        the speaker left. Without one, `guess`, or an estimate from the words."""
+        if self._said is None:
+            return 0.0
+        return self._said.recorded() or (_estimate(self._said.text) if guess is None else guess)
+
+    def line(self, text: str) -> None:
+        """Say `text`, after waiting out whatever is left of the line before. Then fill it: give a play
+        ``run_time=self.room()``, spread several over it with ``beats()``, or leave it, and the next line (or section)
+        holds the picture until the voice is done."""
+        self.finish_line()
+        self.say(text)
+        self._voice_until = self.renderer.time + self.line_length()
+
+    def room(self, at_least: float = 0.0) -> float:
+        """Seconds left in the current line, at least `at_least`: a run_time that ends a move with the voice."""
+        return max(at_least, (self._voice_until or 0.0) - self.renderer.time)
+
+    def hold(self, seconds: float) -> None:
+        """Let `seconds` pass. Override it to keep a long hold alive (a slow camera drift, say)."""
+        if seconds > 1 / config.frame_rate:
+            self._stretching = False             # already the voice's own seconds
+            self.wait(seconds)
+            self._stretching = True
+
+    def finish_line(self) -> None:
+        """Hold until the current line has been said. Whatever the scene holds after this is its own choice, so a
+        picture that ran past the voice is judged (and reported) here."""
+        if self._voice_until is not None:
+            self._check_voice()
+            self.hold(self.room())
+            self._voice_until = None
+
+    def beats(self, *steps: tuple[Any, float]) -> None:
+        """Spread one line's moves over it, so the picture moves while the voice talks instead of finishing early and
+        sitting still. A step is (animation or list of them, run_time), or (a function that plays, run_time); spare
+        time is shared out as a hold after each step. If a recording says the line faster than the steps need, the
+        animations tighten to fit, down to STRETCH's lower bound; a function plays at its own length."""
+        need = sum(t for _, t in steps)
+        tight = self._said is not None and self._said.recorded() > 0 and self.room() < need
+        k = max(self.room() / need, STRETCH[0]) if tight and need else 1.0
+        for i, (step, run_time) in enumerate(steps):
+            if callable(step) and not isinstance(step, (Animation, _AnimationBuilder)):
+                step()
+            else:
+                self._stretching = False         # fitted here already
+                self.play(*(step if isinstance(step, (list, tuple)) else (step,)), run_time=run_time * k)
+                self._stretching = True
+            to_come = sum(t * k for _, t in steps[i + 1:])
+            self.hold((self.room() - to_come) / (len(steps) - i))
+
+    def _pace(self) -> float:
+        """How much longer the current line is than the estimate its run_times were written for, within STRETCH."""
+        s = self._said
+        if not (self.voice_stretch and self._stretching and s is not None and s.recorded()):
+            return 1.0
+        return min(max(s.recorded() / _estimate(s.text), STRETCH[0]), STRETCH[1])
+
+    def _stretched(self, args: Sequence[Any], kwargs: dict[str, Any]) -> tuple[Sequence[Any], dict[str, Any]]:
+        """A play at the voice's pace. Eased moves and holds stretch; anything with a linear rate_func is left alone,
+        because linear is how physics is drawn, and physics keeps its own rate (so does all on ``clock()``)."""
+        k = self._pace()
+        if k == 1.0 or kwargs.get("rate_func") is linear:
+            return args, kwargs
+        if "run_time" in kwargs:
+            return args, {**kwargs, "run_time": kwargs["run_time"] * k}
+        anims = [prepare_animation(a) for a in args]
+        for a in anims:
+            if isinstance(a, Wait):
+                a.duration = a.run_time = a.run_time * k
+            elif a.rate_func is not linear:
+                a.run_time *= k
+        return anims, kwargs
+
+    def _check_voice(self) -> None:
+        """Report a recorded line whose picture ran on after it: the next line starts late, after a silence."""
+        s, self._said = self._said, None
+        if s is None or s.span is None:
+            return
+        late = self.renderer.time - s.at - s.recorded()
+        if s.span.start is None:
+            self._log("VOICE", f"[{self._section}] not in the recording, timed by estimate: {s.text[:60]}")
+        elif late > LATE_OK:
+            self._log("VOICE", f"[{self._section}] the picture runs {late:.1f} s past the voice "
+                               f"({s.recorded():.1f} s): {s.text[:60]}")
 
     def mark(self, label: str) -> None:
         """A note to the editor, now: "punch in here", "music drops". A fuchsia marker, nothing on screen."""

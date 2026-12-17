@@ -85,3 +85,9 @@ def test_a_light_brand_turns_off_the_glow() -> None:
     assert Brand(name="l", mode="light", bg="#FFFFFF", ink="#000000", muted="#666666", accent="#500000",
                  flow="#3B99CA", warm="#732F2F", struct="#D1D1D1").look_name == "none"
     assert NEUTRAL.look_name == "ethereal"
+
+
+def test_neutral_can_be_asked_for_by_name(monkeypatch) -> None:
+    from amanim.brands import NEUTRAL, load_brand
+    monkeypatch.setenv("AMANIM_BRAND", "neutral")
+    assert load_brand() is NEUTRAL

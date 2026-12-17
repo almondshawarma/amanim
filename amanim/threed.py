@@ -316,7 +316,7 @@ def vec3(v: Vec, start: Vec = ORIGIN, *, color=WHITE, style: str = "line", strok
     - ``"flat"``: ManimCE's Arrow. Same cost, but its flat tip vanishes when the
       camera looks along the tip's plane.
     - ``"solid"``: Arrow3D, a shaded cylinder and cone of about a thousand faces
-      (its cone ignores ``resolution``). Measured on the Obelisk at 720p30 with the
+      (its cone ignores ``resolution``). Measured on a six-core desktop at 720p30 with the
       camera moving: about 12 s of rendering per second of video *per arrow*,
       against 0.03 for ``"line"``. Avoid it. Extra keywords go to Arrow3D."""
     s = np.asarray(start, dtype=float).reshape(3)

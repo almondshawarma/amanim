@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "amanim"                        # aman + manim; check PyPI before publishing
 version = "0.4.0"
-description = "Brand-agnostic Manim technique: genuinely-calculated fields, equipotentials, Feynman diagrams, natural motion, and Blender compositing tracks."
+description = "Physics animations in Manim, where the motion is calculated and the timing follows your voice."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -14,7 +14,9 @@ dependencies = ["manim>=0.19", "numpy>=1.24"]
 [project.optional-dependencies]
 # equipotential extraction leans on matplotlib's contour engine
 contours = ["matplotlib>=3.7"]
-dev = ["pytest"]
+# synthesized effects, music and the finished mix (amanim.sound)
+sound = ["scipy>=1.10", "soundfile>=0.12"]
+dev = ["pytest", "scipy>=1.10", "soundfile>=0.12"]
 
 # Registers as a Manim plugin so `manim --plugins` lists it (optional; plain
 # `from amanim import ...` works without this).
