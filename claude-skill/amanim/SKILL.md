@@ -185,6 +185,19 @@ Make the kit from the final `-qh` render: timecodes are in the probed video's fr
 Course and university video usually **must be captioned** (accessibility rules). The look pass, for a dark brand:
 `python -m amanim.post in.mp4 out.mp4 --look ethereal`.
 
+## After the voiceover is recorded
+
+Kairos (github.com/almondshawarma/kairos) times every word of the take, and `amanim.voice` lays each line on its
+marker. Don't drag lines by hand, and don't time captions by hand.
+
+1. In Kairos's repo, with its models environment (its `setup.md`): `python -m kairos.transcribe take.wav`, which
+   writes `take.words.json` beside the take.
+2. `uv run --with-editable <amanim> python -m amanim.voice render.log --voice take.wav --video Scene.mp4 --out ..\editing\ring --slug ring`
+
+It writes `ring-voice.wav` (drop it at the timeline start, like a stem) and `ring-voice-captions.srt` (the script's
+spelling at the voice's times; this replaces the draft captions). Use the same render's log and video the script came
+from. Read every line it prints: `NOT HEARD`, `TOO LONG`, `LATE`, `EXTRA` and `CHECK CUT` each need a person.
+
 ## Harvest
 
 A helper that a second scene wants moves into amanim with a test (mark it `# harvest:` first). A finding about how
