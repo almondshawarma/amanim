@@ -3,7 +3,8 @@
 The kit (``amanim.cues``) writes a script whose every line has a time: where its ``self.say(...)`` fires. Record it in
 one take, at any pace, with any pauses. Kairos (github.com/almondshawarma/kairos) then finds when each word was said::
 
-    python -m kairos.transcribe take.wav                # writes take.words.json, in kairos's models environment
+    kairos index take.wav                               # finds every word
+    kairos words take.wav                               # writes take.words.json
     python -m amanim.voice render.log --voice take.wav --video Scene.mp4 --out editing/dq --slug dq
 
 and this writes, beside the rest of the kit:
@@ -210,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     words_file = a.words or a.voice.with_suffix(".words.json")
     if not words_file.exists():
-        ap.error(f"no {words_file}: run `python -m kairos.transcribe \"{a.voice}\"` first")
+        ap.error(f"no {words_file}: run `kairos index \"{a.voice}\"`, then `kairos words \"{a.voice}\"`")
     got = probe(a.video)
     if got is None:
         ap.error(f"ffprobe can't read {a.video}")

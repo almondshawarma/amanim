@@ -190,7 +190,7 @@ Course and university video usually **must be captioned** (accessibility rules).
 Kairos (github.com/almondshawarma/kairos) times every word of the take, and `amanim.voice` lays each line on its
 marker. Don't drag lines by hand, and don't time captions by hand.
 
-1. In Kairos's repo, with its models environment (its `setup.md`): `python -m kairos.transcribe take.wav`, which
+1. `kairos index take.wav`, then `kairos words take.wav` (Kairos's `setup.md` installs the command), which
    writes `take.words.json` beside the take.
 2. `uv run --with-editable <amanim> python -m amanim.voice render.log --voice take.wav --video Scene.mp4 --out ..\editing\ring --slug ring`
 
