@@ -254,7 +254,10 @@ uv run --with manim==0.21.0 --with-editable "<amanim>[sound]" python -m amanim.r
 (`PAUSE`): ask whether each was meant, and add `--longest-pause 1` only if they say it wasn't.
 Add `--check` first: in about a minute, with no rendering, it says whether the take is usable. Kairos
 (github.com/almondshawarma/kairos; its `setup.md` installs the command) times every word. Without it, any tool's
-`take.words.json` beside the take works: a list of `{"text", "start", "end"}` in seconds.
+`take.words.json` beside the take works: a list of `{"text", "start", "end"}` in seconds. `retime` uses that file
+whenever it's newer than the take, so make it yourself when the voice isn't English or you have the exact words:
+`kairos index take.wav --language fr --script script.txt`, then `kairos words take.wav`. If one word is timed wrong,
+fix its times in the file and run `retime` again; nothing else needs redoing.
 
 You get the whole kit again at the voice's pace, plus `ring-voice.wav`, `ring-voice-captions.srt` (the script's
 spelling at the voice's times), `ring-mix.wav` (voice, effects and music at -14 LUFS) and `ring-preview.mp4` to watch, with the
